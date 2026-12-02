@@ -138,6 +138,10 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
 .rv-l{transform:translateX(-46px)} .rv-r{transform:translateX(46px)} .rv-z{transform:scale(.88)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+  .gtab{width:100%;border-collapse:collapse;font-size:11.5px;line-height:1.35}
+  .gtab th,.gtab td{border:1px solid rgba(255,255,255,.14);padding:4px 7px;text-align:center;white-space:nowrap}
+  .gtab th{background:rgba(255,196,0,.16);color:var(--yel);font-weight:600}
+  .gtab tr.tot td{background:rgba(255,255,255,.06);font-weight:700}
 </style>
 </head>
 <body>
@@ -151,23 +155,23 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
   <div class="role rv" style="--d:.32s">Менеджер по управлению товарным запасом · Краснодар, Новороссийск, Владикавказ</div>
   <div class="chips rv" style="--d:.42s">
     <span class="chip">Отдел САД</span>
-    <span class="chip org">Цель 1 · Гамма</span><span class="chip warn">Цель 2 · УТО</span><span class="chip good">Цель 3 · Сток</span>
+    <span class="chip org">Цель 3 · Гамма</span><span class="chip warn">Цель 2 · УТО</span><span class="chip good">Цель 1 · Сток</span>
   </div>
   <div class="mouse"></div>
   <div class="foot"><span>Итоги года 2026</span><span class="fnum"></span></div>
 </section>
 
 <!-- 3. ЦЕЛЬ 3 -->
-<section class="slide goal" data-t="ЦЕЛЬ 3 · Эффективность стока">
+<section class="slide goal" data-t="ЦЕЛЬ 1 · Эффективность стока">
   <div class="col" style="flex:1;justify-content:center">
-    <span class="kick g rv">Цель 3 из оценки</span>
+    <span class="kick g rv">Цель 1 · в оценке — Цель 3</span>
     <h2 class="tt rv" style="--d:.08s">«Я обеспечиваю рост эффективности стока объектов ЦС»</h2>
     <details class="goaldet rv" style="--d:.2s">
       <summary>Из чего состоит цель</summary>
       <div class="detbody">
-        <div class="detrow"><span class="dl">Финрез товарного запаса</span><span class="dv">008 — <b>−1 119</b> (−0,29%) · 092 — <b>−1 683</b> (−0,53%) · 147 — <b>−2 117</b> (−0,59%) · 165 — <b>−4 013</b> (−1,25%) · 150 — <b>−647</b> (−0,24%)</span></div>
-        <div class="detrow"><span class="dl">Оборачиваемость в днях</span><span class="dv">008 — <b>83</b> · 092 — <b>105</b> · 147 Адыгея — <b>99</b> · 165 — <b>107</b> · 150 — <b>92</b></span></div>
-        <div class="detrow"><span class="dl">Скидки от поставщиков 2025</span><span class="dv">008 — <b>0,234%</b> · 092 — <b>0,30%</b> · 147 — <b>0,245%</b> · 165 — <b>0,429%</b> · 150 — <b>0,279%</b></span></div>
+        <div class="detrow"><span class="dl">Финрез товарного запаса</span><span class="dv">008 — <b>−966</b> (−0,9%) · 092 — <b>−1 218</b> (−1,1%) · 147 — <b>−942</b> (−0,7%) · итого <b>−3 127</b> (−0,9%)</span></div>
+        <div class="detrow"><span class="dl">Оборачиваемость в днях</span><span class="dv">008 — <b>158</b> · 092 — <b>173</b> · 147 Адыгея — <b>147</b></span></div>
+        <div class="detrow"><span class="dl">Скидки от поставщиков 2025</span><span class="dv">008 — <b>0,234%</b> · 092 — <b>0,30%</b> · 147 — <b>0,245%</b></span></div>
         <div class="detrow"><span class="dl">ТС · цель &lt;25%</span><span class="dv">Страна <b>27,8%</b> · Регион <b>27,5%</b> · Краснодар <b>25,8%</b></span></div>
         <div class="detrow"><span class="dl">МС · цель &lt;30%</span><span class="dv">Страна <b>32,7%</b> · Регион <b>32,95%</b> · Краснодар <b>30,56%</b></span></div>
         <div class="detrow"><span class="dl">Доверие Алмаз</span><span class="dv">норматив <b>&gt;68%</b></span></div>
@@ -179,11 +183,11 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
 
 <!-- 4. ФИНРЕЗ -->
 <section class="slide" data-t="Финрез">
-  <div class="head"><span class="kick rv">Цель 3 · Финансовый результат · товарный запас</span><h2 class="tt rv" style="--d:.06s">ФИНРЕЗ: факт KPI 2025 → 2026</h2>
+  <div class="head"><span class="kick rv">Цель 1 · Финансовый результат · товарный запас</span><h2 class="tt rv" style="--d:.06s">ФИНРЕЗ: факт KPI 2025 → 2026</h2>
   <div class="sub rv" style="--d:.12s">Сумма, тыс ₽ · минус = перерасход против плана по товарному запасу</div></div>
   <div class="cols2">
     <div class="col rv-l rv" style="--d:.18s">
-      <div class="leg"><span><i style="background:#5aa2ff"></i>2025 (3 маг.)</span><span><i style="background:#ffc400"></i>2026 (5 маг.)</span></div>
+      <div class="leg"><span><i style="background:#5aa2ff"></i>2025 (3 маг.)</span><span><i style="background:#ffc400"></i>2026 (3 маг.)</span></div>
       <div class="chart" data-chart="finrez"></div>
     </div>
     <div class="col rv-r rv" style="--d:.26s">
@@ -202,13 +206,11 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
           </div></div>
       </div>
       <div class="chips rv" style="--d:.16s"><span class="chip good">Выполнение цели GMV выросло у всех магазинов: <b>+5,8</b> / <b>+6,7</b> / <b>+10,8 п.п.</b> к 2025</span></div>
-      <div class="card rv" style="--d:.22s"><h4>Ранги по ФИНРЕЗу</h4>
+      <div class="card rv" style="--d:.22s"><h4>Финрез 4100 · сумма, %GMV · ранг</h4>
         <div class="rows" style="margin-top:4px">
-          <div class="row" style="padding:8px 14px"><span class="nm">008 Краснодар 1</span><span class="vl">96 <span class="rk old">2025: 70</span></span></div>
-          <div class="row" style="padding:8px 14px"><span class="nm">092 Краснодар 3</span><span class="vl">107 <span class="rk old">2025: 91</span></span></div>
-          <div class="row" style="padding:8px 14px"><span class="nm">147 Краснодар 2</span><span class="vl">89 <span class="rk old">2025: 73</span></span></div>
-          <div class="row" style="padding:8px 14px"><span class="nm">165 Новороссийск</span><span class="vl">104</span></div>
-          <div class="row" style="padding:8px 14px"><span class="nm">150 Владикавказ</span><span class="vl">101</span></div>
+          <div class="row" style="padding:8px 14px"><span class="nm">008 Краснодар 1</span><span class="vl">−966 · −0,9% · <b>100</b> <span class="rk old">2025: −858 · −0,6% · 70</span></span></div>
+          <div class="row" style="padding:8px 14px"><span class="nm">092 Краснодар 3</span><span class="vl">−1 218 · −1,1% · <b>106</b> <span class="rk old">2025: −1 145 · −0,9% · 90</span></span></div>
+          <div class="row" style="padding:8px 14px"><span class="nm">147 Краснодар 2</span><span class="vl">−942 · −0,7% · <b>92</b> <span class="rk old">2025: −943 · −0,6% · 72</span></span></div>
         </div></div>
     </div>
   </div>
@@ -217,7 +219,7 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
 
 <!-- 5. ОБОРАЧИВАЕМОСТЬ -->
 <section class="slide" data-t="Оборачиваемость">
-  <div class="head"><span class="kick rv">Цель 3 · Структура стока</span><h2 class="tt rv" style="--d:.06s">Оборачиваемость всего запаса, дней</h2>
+  <div class="head"><span class="kick rv">Цель 1 · Структура стока</span><h2 class="tt rv" style="--d:.06s">Оборачиваемость всего запаса, дней</h2>
   <div class="sub rv" style="--d:.12s">Кластер Краснодар по месяцам · 2026 против 2025</div></div>
   <div class="cols2">
     <div class="col rv-l rv" style="--d:.18s">
@@ -225,16 +227,26 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
       <div class="chart" data-chart="obor"></div>
     </div>
     <div class="col rv-r rv" style="--d:.26s">
-      <div class="grid2">
-        <div class="mini rv"><div class="t">Страна</div><div class="v">116 дн</div><div class="s">2025: 114</div></div>
-        <div class="mini rv" style="--d:.08s"><div class="t">Регион</div><div class="v">111,4 дн</div><div class="s">2025: 104</div></div>
+      <div class="grid3">
+        <div class="mini rv"><div class="t">Страна</div><div class="v">153 дн</div><div class="s">2025: 182</div></div>
+        <div class="mini rv" style="--d:.08s"><div class="t">Регион</div><div class="v">155 дн</div><div class="s">2025: 172</div></div>
+        <div class="mini rv" style="--d:.16s"><div class="t">Краснодар</div><div class="v" style="color:var(--yel)">159 дн</div><div class="s">2025: 156</div></div>
       </div>
+      <div class="card rv" style="--d:.14s;padding:14px 16px"><h4>Оборачиваемость · 2025 → 2026, дней</h4>
+        <div class="chart" data-chart="oborY" style="height:230px"></div></div>
       <div class="rows">
-        <div class="row rv"><span class="nm">008 Краснодар 1</span><span class="vl">111,3 дн <span class="rk">87</span><span class="rk old">2025: 97 · 45</span></span></div>
-        <div class="row rv" style="--d:.1s"><span class="nm">092 Краснодар 3</span><span class="vl">123 дн <span class="rk">74</span><span class="rk old">2025: 120 · 69</span></span></div>
-        <div class="row rv" style="--d:.2s"><span class="nm">147 Краснодар 2</span><span class="vl">108 дн <span class="rk">68</span><span class="rk old">2025: 108 · 57</span></span></div>
+        <div class="row rv"><span class="nm">008 Краснодар 1</span><span class="vl">158 дн <span class="rk">81</span><span class="rk old">2025: 144 · 17</span></span></div>
+        <div class="row rv" style="--d:.1s"><span class="nm">092 Краснодар 3</span><span class="vl">173 дн <span class="rk">89</span><span class="rk old">2025: 174 · 53</span></span></div>
+        <div class="row rv" style="--d:.2s"><span class="nm">147 Краснодар 2</span><span class="vl">147 дн <span class="rk">65</span><span class="rk old">2025: 153 · 29</span></span></div>
       </div>
-      <div class="quote rv" style="--d:.34s">Сезонная волна: <b>пик в феврале (193 дн)</b> — зимний несезон сада, минимум <b>80 дн в июне</b>. Кластер Краснодар очень зависит от температуры и погодных условий — это влияет на оборачиваемость (продаваемость товара).</div>
+      <div class="chips rv" style="--d:.28s">
+        <span class="chip">147: запас <b>−6 дн</b>, но место хуже на 36</span>
+        <span class="chip">008: запас <b style="color:var(--org)">+14 дн</b>, место хуже на 64</span>
+        <span class="chip">092: запас <b>−1 дн</b>, место хуже на 36</span>
+      </div>
+      <div class="chips rv" style="--d:.34s"><span class="chip">Для сравнения · <b>Кластер Ростов</b> (ранги): магазин <b>7</b> — <b>66</b> · магазин <b>94</b> — <b>76</b> · магазин <b>14</b> — <b>96</b></span></div>
+      <div class="quote rv" style="--d:.34s">Сезонная волна: <b>пик в феврале (193 дн)</b> — зимний несезон сада, минимум <b>80 дн в июне</b>. Кластер очень зависит от погоды — это влияет на продаваемость.</div>
+      <div class="chips rv" style="--d:.4s"><span class="chip good">🤝 Обмен практиками: методика STOCKWISE и портала передана коллегам из <b>Ростова, Воронежа, Екатеринбурга, Челябинска</b></span></div>
     </div>
   </div>
   <div class="foot"><span>Итоги года 2026 · Отдел САД</span><span class="fnum"></span></div>
@@ -242,7 +254,7 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
 
 <!-- 6. МС ИТОГ -->
 <section class="slide" data-t="МС — итог">
-  <div class="head"><span class="kick rv">Цель 3 · Мёртвый сток · МС</span><h2 class="tt rv" style="--d:.06s">МС: 2025 → 2026, % к теоретическому стоку</h2>
+  <div class="head"><span class="kick rv">Цель 1 · Мёртвый сток · МС</span><h2 class="tt rv" style="--d:.06s">МС: 2025 → 2026, % к теоретическому стоку</h2>
   <div class="sub rv" style="--d:.12s">Цель — менее 30% · ранг — место среди магазинов направления</div></div>
   <div class="cols2">
     <div class="col rv-l rv" style="--d:.18s">
@@ -280,7 +292,7 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
 
 <!-- 7. ТС ИТОГ -->
 <section class="slide" data-t="ТС — итог">
-  <div class="head"><span class="kick rv">Цель 3 · Токсичный сток · ТС</span><h2 class="tt rv" style="--d:.06s">ТС: 2025 → 2026, из чего состоит и подотделы</h2>
+  <div class="head"><span class="kick rv">Цель 1 · Токсичный сток · ТС</span><h2 class="tt rv" style="--d:.06s">ТС: 2025 → 2026, из чего состоит и подотделы</h2>
   <div class="sub rv" style="--d:.12s">Слева — % к стоку (Краснодар — 23,5%) · в центре — из чего состоит ТС · справа — доля по подотделам</div></div>
   <div class="rv" style="--d:.18s;flex:1;min-height:0;display:grid;grid-template-columns:1.08fr .88fr .88fr .96fr;gap:18px">
     <div class="col">
@@ -322,7 +334,7 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
 
 <!-- 8. ТС ДИНАМИКА -->
 <section class="slide" data-t="ТС — динамика">
-  <div class="head"><span class="kick rv">Цель 3 · Токсичный сток · понедельно</span><h2 class="tt rv" style="--d:.06s">ТС: динамика по неделям — % и драс</h2>
+  <div class="head"><span class="kick rv">Цель 1 · Токсичный сток · понедельно</span><h2 class="tt rv" style="--d:.06s">ТС: динамика по неделям — % и драс</h2>
   <div class="sub rv" style="--d:.12s">Реальные недельные данные BI (ТС Краснодар) · н47 — последняя закрытая неделя 2026</div></div>
   <div class="cols2 even rv rv-z" style="--d:.2s">
     <div class="col">
@@ -340,7 +352,7 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
 
 <!-- 7b. ТС НОВОРОССИЙСК И ВЛАДИКАВКАЗ — ГРАФИКИ -->
 <section class="slide" data-t="ТС — 165 и 150">
-  <div class="head"><span class="kick rv">Цель 3 · Токсичный сток · Новороссийск и Владикавказ</span><h2 class="tt rv" style="--d:.06s">ТС: Владикавказ и Новороссийск</h2>
+  <div class="head"><span class="kick rv">Цель 1 · Токсичный сток · Новороссийск и Владикавказ</span><h2 class="tt rv" style="--d:.06s">ТС: Владикавказ и Новороссийск</h2>
   <div class="sub rv" style="--d:.12s">Недельные данные BI, контрольные точки по месяцам · <i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#ffc400;vertical-align:-1px"></i> 2026 · <i style="display:inline-block;width:14px;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,#5aa2ff 0 4px,transparent 4px 8px);vertical-align:-1px"></i> Г-1 · вверху — драс, внизу — доля от теор. стока</div></div>
   <div class="rv" style="--d:.18s;flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:14px 18px">
     <div class="card" style="display:flex;flex-direction:column;padding:12px 14px 8px"><h4 style="margin-bottom:2px">🪑 150 Владикавказ · 950 — в драс, млн</h4>
@@ -361,7 +373,7 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
 
 <!-- 8. СКИДКИ -->
 <section class="slide" data-t="Скидки">
-  <div class="head"><span class="kick rv">Цель 3 · Переговорная позиция</span><h2 class="tt rv" style="--d:.06s">Скидки поставщиков: 2025 → 2026</h2>
+  <div class="head"><span class="kick rv">Цель 1 · Переговорная позиция</span><h2 class="tt rv" style="--d:.06s">Скидки поставщиков: 2025 → 2026</h2>
   <div class="sub rv" style="--d:.12s">Сумма полученных скидок, тыс ₽ · ❤️‍🔥 — лучшая пятёрка по % скидок</div></div>
   <div class="cols2">
     <div class="col rv-l rv" style="--d:.18s">
@@ -393,7 +405,7 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
 
 <!-- 10. ПОДИУМ -->
 <section class="slide" data-t="Подиум">
-  <div class="head"><span class="kick rv">Цель 3 · Сезонная активность</span><h2 class="tt rv" style="--d:.06s">ПОДИУМ «Скашивание газона» · 28.04 — 27.07.2026</h2>
+  <div class="head"><span class="kick rv">Цель 1 · Сезонная активность</span><h2 class="tt rv" style="--d:.06s">ПОДИУМ «Скашивание газона» · 28.04 — 27.07.2026</h2>
   <div class="sub rv" style="--d:.12s">Отдел 9 САД · выполнение: все регионы / регион 2 / Краснодар / магазины</div></div>
   <div class="cols2 rev">
     <div class="col rv-l rv" style="--d:.18s">
@@ -419,21 +431,28 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
 
 <!-- 11. ВОЗВРАТЫ · ДОВЕРИЕ АЛМАЗ -->
 <section class="slide" data-t="Возвраты · Доверие Алмаз">
-  <div class="head"><span class="kick rv">Цель 3 · Возврат товара · Доверие Алмаз</span><h2 class="tt rv" style="--d:.06s">Возвраты · Доверие Алмаз</h2>
+  <div class="head"><span class="kick rv">Цель 1 · Возврат товара · Доверие Алмаз</span><h2 class="tt rv" style="--d:.06s">Возвраты · Доверие Алмаз</h2>
   <div class="sub rv" style="--d:.12s">Возвраты 2026 · доверие по месяцам для Краснодара (сводная статистика Алмаз)</div></div>
   <div class="cols2">
     <div class="col rv-l rv" style="--d:.18s">
       <div class="grid2">
-        <div class="mini"><div class="t">Возврат Краснодар 2026</div><div class="v">2,3 млн ₽</div><div class="s">Регион 2026: 14,7 млн ₽</div></div>
+        <div class="mini"><div class="t">Возврат Краснодар 2026</div><div class="v" style="font-size:19px">6 259 165 ₽</div><div class="s">итог по 3 магазинам</div></div>
         <div class="mini"><div class="t">Тренд DPAC</div><div class="v" style="font-size:19px;line-height:1.5"><span class="arr dn">−21,92%</span> 24→25<br><span class="arr dn">−25,79%</span> 25→26</div></div>
       </div>
-      <div class="card"><h4>Доверие Алмаз — годовые показатели</h4>
+      <div class="card"><h4>Возврат по магазинам 2026, ₽</h4>
         <div class="rows" style="margin-top:4px">
-          <div class="row"><span class="nm">008 Краснодар 1</span><span class="vl">71%</span></div>
-          <div class="row"><span class="nm">092 Краснодар 3</span><span class="vl">70%</span></div>
-          <div class="row"><span class="nm">147 Краснодар 2</span><span class="vl">69%</span></div>
+          <div class="row"><span class="nm">008 Краснодар 1</span><span class="vl">1 371 265</span></div>
+          <div class="row"><span class="nm">092 Краснодар 3</span><span class="vl">1 738 878</span></div>
+          <div class="row"><span class="nm">147 Краснодар 2</span><span class="vl">3 149 022</span></div>
         </div>
-        <div class="sm">Средний процент доверия региона 2 — <b style="color:var(--yel)">72%</b> · норматив &gt;68% выполнен</div></div>
+        <div class="sm">Наибольшая сумма — <b>147 Краснодар 2</b> (3 149 022 ₽)</div></div>
+      <div class="card" style="--d:.1s"><h4>Доверие Алмаз — годовые</h4>
+        <div class="rows" style="margin-top:4px">
+          <div class="row"><span class="nm">008 Краснодар 1</span><span class="vl" style="color:var(--grn)">71%</span></div>
+          <div class="row"><span class="nm">092 Краснодар 3</span><span class="vl" style="color:var(--grn)">70%</span></div>
+          <div class="row"><span class="nm">147 Краснодар 2</span><span class="vl" style="color:var(--grn)">69%</span></div>
+        </div>
+        <div class="sm">Норматив &gt;68% выполнен всеми магазинами</div></div>
     </div>
     <div class="col rv-r rv" style="--d:.26s">
       <div class="leg"><span><i style="background:#1f9d55"></i>Автозаказы поставщиков</span><span><i style="background:#8fdc9c"></i>Артикулы без изменений</span><span>цель &gt;68%</span></div>
@@ -495,7 +514,6 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
           <div class="row"><span class="nm">092 Краснодар 3</span><span class="vl">23</span></div>
           <div class="row"><span class="nm">008 Краснодар 1</span><span class="vl">29</span></div>
         </div></div>
-      <div class="card"><h4>Best Seller УТО</h4><div class="sm" style="font-size:14px">Краснодар — <b style="color:var(--yel)">11,6%</b> · Регион 9,5% · цель 6% · амбиция 5,5% — главная зона роста внутри цели 2.</div></div>
     </div>
   </div>
   <div class="foot"><span>Итоги года 2026 · Отдел САД</span><span class="fnum"></span></div>
@@ -571,13 +589,7 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
           <div class="row"><span class="nm">147</span><span class="vl"><b style="color:var(--grn)">13,8%</b> <span class="rk">49</span> <span class="rk old">17,6 · 68</span></span></div>
         </div>
         <div class="sm">2026: Страна 15,5% · Регион 13,4% ← 2025: Страна 15,6% · Регион 17,4%</div></div>
-      <div class="card"><h4>Best Seller · % (ранг)</h4>
-        <div class="rows" style="margin-top:4px">
-          <div class="row"><span class="nm">008</span><span class="vl">5,1% <span class="rk">65</span> <span class="rk old">4,8 · 54</span></span></div>
-          <div class="row"><span class="nm">092</span><span class="vl">5,3% <span class="rk">60</span> <span class="rk old">5,3 · 44</span></span></div>
-          <div class="row"><span class="nm">147</span><span class="vl">6,1% <span class="rk">36</span> <span class="rk old">5,0 · 49</span></span></div>
-        </div>
-        <div class="sm">2026: Страна 5,5% · Регион 6,0% ← 2025: Страна 5,0% · Регион 5,4%</div></div>
+      <div class="quote" style="margin-top:2px">Бесты с запасом &lt; 3 дней — <b>топ-позиции, которые продаются быстрее всего</b>. Следим, чтобы они не выпадали из наличия в пик спроса. Динамика по месяцам — на графике справа.</div>
     </div>
     <div class="col rv-r rv" style="--d:.26s">
       <div class="leg"><span><i style="background:#31d584"></i>2026</span><span class="dsh" style="color:#ff5c5c"><i></i>2025</span></div>
@@ -588,9 +600,9 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
 </section>
 
 <!-- 17. ЦЕЛЬ 1 -->
-<section class="slide goal" data-t="ЦЕЛЬ 1 · Товарное предложение">
+<section class="slide goal" data-t="ЦЕЛЬ 3 · Товарное предложение">
   <div class="col" style="flex:1;justify-content:center">
-    <span class="kick g rv">Цель 1 из оценки</span>
+    <span class="kick g rv">Цель 3 · в оценке — Цель 1</span>
     <h2 class="tt rv" style="--d:.08s">«Я влияю на формирование эффективного товарного предложения в объектах ЦС»</h2>
     <details class="goaldet rv" style="--d:.2s">
       <summary>Из чего состоит цель</summary>
@@ -606,7 +618,7 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
 
 <!-- 18. ГАММА -->
 <section class="slide" data-t="Гамма">
-  <div class="head"><span class="kick rv">Цель 1 · Гамма · новинки</span><h2 class="tt rv" style="--d:.06s">Присутствие гаммы и новинки</h2>
+  <div class="head"><span class="kick rv">Цель 3 · Гамма · новинки</span><h2 class="tt rv" style="--d:.06s">Присутствие гаммы и новинки</h2>
   <div class="sub rv" style="--d:.12s">Нормативы цели: присутствие А+А0 &gt;95% · равномерность &gt;95% · НК и новинки в наличии</div></div>
   <div class="cols2">
     <div class="col rv-l rv" style="--d:.18s">
@@ -616,9 +628,23 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
     <div class="col rv-r rv" style="--d:.26s;justify-content:center">
       <div class="grid2">
         <div class="mini"><div class="t">Присутствие новинок, Краснодар</div><div class="v" style="color:var(--grn)">100%</div><div class="s">все новинки в наличии</div></div>
-        <div class="mini"><div class="t">Присутствие гаммы А0</div><div class="v">92%</div><div class="s">2 артикула не заказано — жидкость для розжига в пути → 95%</div></div>
+        <div class="mini"><div class="t">Присутствие НК</div><div class="v">92%</div><div class="s">2 артикула не заказано — жидкость для розжига в пути → 95%</div></div>
       </div>
-      <div class="quote rv" style="--d:.36s">Задача цели — присутствие гаммы <b>А+А0 &gt; 95%</b> и равномерность &gt; 95%. Новинки в кластере представлены на <b>100%</b>; по А0 не заказаны 2 артикула (жидкость для розжига) — после поставки будет <b>95%</b>.</div>
+      <div class="rv" style="--d:.3s"><div class="sm" style="margin-bottom:4px;color:var(--yel);font-weight:700">Присутствие гаммы А0</div>
+        <table class="gtab"><tr><th>Регион</th><th>Магазин</th><th>Присутствие гаммы % (без новинок)</th><th>Присутствие новинок %</th></tr>
+          <tr><td>Регион 2</td><td>008 Краснодар 1</td><td>98%</td><td>100%</td></tr>
+          <tr><td>Регион 2</td><td>092 Краснодар 3</td><td>98%</td><td>100%</td></tr>
+          <tr><td>Регион 2</td><td>147 Краснодар 2 Адыгея</td><td>98%</td><td>100%</td></tr>
+          <tr class="tot"><td></td><td>Регион 2</td><td>97%</td><td>93%</td></tr>
+        </table></div>
+      <div class="rv" style="--d:.38s"><div class="sm" style="margin:8px 0 4px;color:var(--yel);font-weight:700">Присутствие гаммы А+А0</div>
+        <table class="gtab"><tr><th>Регион</th><th>Магазин</th><th>Присутствие гаммы % (без новинок)</th><th>Присутствие новинок %</th></tr>
+          <tr><td>Регион 2</td><td>008 Краснодар 1</td><td>98%</td><td>100%</td></tr>
+          <tr><td>Регион 2</td><td>092 Краснодар 3</td><td>98%</td><td>100%</td></tr>
+          <tr><td>Регион 2</td><td>147 Краснодар 2 Адыгея</td><td>98%</td><td>100%</td></tr>
+          <tr class="tot"><td></td><td>Регион 2</td><td>97%</td><td>93%</td></tr>
+        </table></div>
+      <div class="quote rv" style="--d:.36s">Задача цели — присутствие гаммы <b>А+А0 &gt; 95%</b> и равномерность &gt; 95%. Присутствие гаммы по магазинам — <b>98%</b>, новинки — на <b>100%</b>.</div>
     </div>
   </div>
   <div class="foot"><span>Итоги года 2026 · Отдел САД</span><span class="fnum"></span></div>
@@ -626,7 +652,7 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
 
 <!-- 19. ОДНОРОДНОСТЬ -->
 <section class="slide" data-t="Однородность">
-  <div class="head"><span class="kick rv">Цель 1 · Гамма · однородность</span><h2 class="tt rv" style="--d:.06s">Однородность гаммы по месяцам, %</h2>
+  <div class="head"><span class="kick rv">Цель 3 · Гамма · однородность</span><h2 class="tt rv" style="--d:.06s">Однородность гаммы по месяцам, %</h2>
   <div class="sub rv" style="--d:.12s">Сентябрь 2025 → октябрь 2026 · плюс ассортимент и снимки подотделов</div></div>
   <div class="cols2">
     <div class="col rv-l rv" style="--d:.18s">
@@ -635,12 +661,12 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
     </div>
     <div class="col rv-r rv" style="--d:.26s">
       <div class="grid3">
-        <div class="mini"><div class="t">09</div><div class="v">92%</div><div class="s">присутствие</div></div>
-        <div class="mini"><div class="t">925</div><div class="v">89,8% <span class="rk">▲4,44</span></div><div class="s">к прошлой неделе</div></div>
-        <div class="mini"><div class="t">930</div><div class="v">99,0% <span class="rk">▲2,17</span></div><div class="s">к прошлой неделе</div></div>
-        <div class="mini"><div class="t">925–930</div><div class="v">98,1% <span class="rk">▲2,70</span></div><div class="s">сводно</div></div>
-        <div class="mini"><div class="t">950</div><div class="v">96,0% <span class="rk">▲6,42</span></div><div class="s">к прошлой неделе</div></div>
-        <div class="mini"><div class="t">955</div><div class="v" style="color:var(--org)">60,0%</div><div class="s">▲10,0 — растём</div></div>
+        <div class="mini"><div class="t">920</div><div class="v" style="color:var(--grn)">99%</div><div class="s">итог года</div></div>
+        <div class="mini"><div class="t">925</div><div class="v" style="color:var(--grn)">98,1%</div><div class="s">итог года</div></div>
+        <div class="mini"><div class="t">930</div><div class="v" style="color:var(--org)">92,9%</div><div class="s">итог года</div></div>
+        <div class="mini"><div class="t">950</div><div class="v" style="color:var(--org)">70%</div><div class="s">итог года</div></div>
+        <div class="mini"><div class="t">955</div><div class="v" style="color:var(--grn)">96%</div><div class="s">итог года</div></div>
+        <div class="mini"><div class="t">Отдел</div><div class="v" style="color:var(--yel)">96,4%</div><div class="s">сводно по отделу</div></div>
       </div>
       <div class="card" style="flex:1;display:flex;flex-direction:column"><h4>Ассортимент общий, артикулов</h4><div class="chart" data-chart="assort"></div>
       <div class="sm">Стабильное ядро ~313–352 артикула · пересечение магазинов до 326 · уникальные позиции — до 7</div></div>
@@ -651,6 +677,32 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
 
 
 <!-- 19. ОБРАТНАЯ СВЯЗЬ ОТ КОЛЛЕГ -->
+
+<!-- 19b. ЦЕЛЬ 4 · ИПР 2026 (титульный) -->
+<section class="slide goal" data-t="ЦЕЛЬ 4 · ИПР 2026">
+  <div class="col" style="flex:1;justify-content:center">
+    <span class="kick g rv">Цель 4 · ИПР 2026 · развивающие действия</span>
+    <h2 class="tt rv" style="--d:.08s">ИПР 2026: путь и достижения</h2>
+    <div class="sm rv" style="--d:.14s;margin-top:10px">От Excel-формул до собственных цифровых продуктов · выполнено полностью</div>
+    <details class="goaldet rv" style="--d:.22s;margin-top:18px">
+      <summary>Цель ИПР 2026 · Обратная связь — план и результат</summary>
+      <div class="detbody">
+        <div class="detrow"><span class="dl">Действие</span><span class="dv">другое взаимодействие с опытными людьми в выбранной компетенции · срок — 12 месяцев</span></div>
+        <div class="detrow"><span class="dl">Детали</span><span class="dv">практиковаться давать обратную связь · ежемесячные выступления перед командой (СТМ / ЛЦ / НК / сплит-корзины) · после каждого выступления запрашивать у руководителя и одного опытного коллеги короткую ОС: «Что улучшить в моих выступлениях?»</span></div>
+        <div class="detrow"><span class="dl">Результат (KPI)</span><span class="dv">провести не менее <b>6</b> коротких бесед-ОС в течение года · получить ОС от <b>2</b> коллег по итогам года — касаемо выступлений в рабочей группе</span></div>
+      </div>
+    </details>
+    <details class="goaldet rv" style="--d:.3s;margin-top:10px">
+      <summary>Цель ИПР 2026 · Ориентация на непрерывное улучшение — план и результат</summary>
+      <div class="detbody">
+        <div class="detrow"><span class="dl">Действие</span><span class="dv">реализация проекта · срок — 12 месяцев</span></div>
+        <div class="detrow"><span class="dl">Детали</span><span class="dv">самостоятельно вносить изменения в портал (структура, навигация, контент, автоматизация) · каждое изменение привязывать к конкретной проблеме пользователя («убрал лишний клик — быстрее переход к сток-листу») · после каждого изменения замерять эффект через Яндекс.Метрику (целевое действие, глубина просмотра, отказы) · если проект эффективен — готов поделиться методикой ведения портала с другими подразделениями компании</span></div>
+        <div class="detrow"><span class="dl">Результат (KPI)</span><span class="dv">внедрить не менее <b>6</b> улучшений за год · запрос ОС от коллег раз в полугодие о работе портала</span></div>
+      </div>
+    </details>
+  </div>
+  <div class="foot"><span>Итоги года 2026 · Отдел САД</span><span class="fnum"></span></div>
+</section>
 <section class="slide" data-t="Обратная связь от коллег">
   <div class="head"><span class="kick rv">Команда · обратная связь 360</span><h2 class="tt rv" style="--d:.06s">Обратная связь от коллег — 2026</h2>
   <div class="sub rv" style="--d:.12s">Менеджеры по управлению товарным запасом · ноябрь 2026 · «что сохранить» и «что делать по-другому»</div></div>
@@ -760,17 +812,17 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
   <div class="head"><span class="kick rv">Планы</span><h2 class="tt rv" style="--d:.06s">ИПР 2027: развивающие действия</h2>
   <div class="sub rv" style="--d:.12s">Две компетенции в развитии · действие — «Реализация проекта» · срок — 12 месяцев (весь 2027 год)</div></div>
   <div class="grid2" style="flex:1;align-content:stretch">
-    <div class="card rv" style="display:flex;flex-direction:column;gap:10px"><h4>🤝 Компетенция 1 · Сотрудничество</h4>
-      <div class="big" style="font-size:clamp(19px,1.8vw,26px)">Обучение новых МТЗ</div>
-      <div class="sm" style="font-size:14.5px;line-height:1.6"><b style="color:var(--tx)">Что делаю:</b> вводные обучения для новых МТЗ, ежемесячные разборы кейсов, обратная связь после каждого цикла адаптации.</div>
+    <div class="card rv" style="display:flex;flex-direction:column;gap:10px"><h4>🤝 Компетенция 1 · Обратная связь</h4>
+      <div class="big" style="font-size:clamp(19px,1.8vw,26px)">Другое взаимодействие с опытными людьми</div>
+      <div class="sm" style="font-size:14.5px;line-height:1.6"><b style="color:var(--tx)">Что делаю:</b> практикуюсь давать обратную связь. Ежемесячные выступления перед командой (СТМ / ЛЦ / НК / сплит-корзины). После каждого выступления — короткая ОС от руководителя и одного опытного коллеги: «Что улучшить?»</div>
       <div class="chips" style="margin-top:auto">
-        <span class="chip good"><b>28</b> обучающих сессий за год</span>
-        <span class="chip good"><b>≥2</b> новых МТЗ — до самостоятельной работы</span>
-        <span class="chip">ОС раз в полугодие</span>
+        <span class="chip good"><b>≥6</b> коротких бесед-ОС за год</span>
+        <span class="chip good">ОС от <b>2</b> коллег по итогам года</span>
+        <span class="chip">Помогает: Екатерина Строгина</span>
       </div></div>
     <div class="card rv" style="--d:.12s;display:flex;flex-direction:column;gap:10px"><h4>📈 Компетенция 2 · Ориентация на непрерывное улучшение</h4>
       <div class="big" style="font-size:clamp(19px,1.8vw,26px)">Развитие портала и ИИ-сценариев</div>
-      <div class="sm" style="font-size:14.5px;line-height:1.6"><b style="color:var(--tx)">Что делаю:</b> гайд по внедрению портала/приложения (выполнение обещания из ИПР-2026), подключить ≥2 подразделения/магазина, внедрить ≥3 ИИ-сценария (прогноз спроса, черновики отчётов, автосводки) с замером эффекта. ОС от пользователей раз в полугодие.</div>
+      <div class="sm" style="font-size:14.5px;line-height:1.6"><b style="color:var(--tx)">Что делаю:</b> самостоятельно вношу изменения в портал (структура, навигация, контент, автоматизация). Каждое изменение — привязано к конкретной проблеме пользователя («убрал лишний клик — быстрее переход к сток-листу»). Эффект замеряю через Яндекс.Метрику (целевое действие, глубина просмотра, отказы). Готов делиться методикой ведения портала с другими подразделениями. Плюс: гайд по внедрению (обещание из ИПР-2026), ≥2 подразделения/магазина, ≥3 ИИ-сценария с замером эффекта.</div>
       <div class="chips" style="margin-top:auto">
         <span class="chip good">Гайд опубликован</span>
         <span class="chip good"><b>2</b> подразделения работают с инструментом</span>
@@ -1140,11 +1192,16 @@ function weeklyChart(box,DATA,AVGS,opts){
 /* ================= КОНФИГИ ГРАФИКОВ ================= */
 const MONTHS=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
 const CHARTS={
-  finrez:b=>renderBars(b,{labels:['008','092','147','165','150'],
+  finrez:b=>renderBars(b,{labels:['008','092','147'],
     series:[
-      {color:'#5aa2ff',v:[-943,-1281,-1065,null,null],fmt:v=>fr(v)},
-      {color:'#ffc400',v:[-2405,-2724,-2246,-2679,-2052],fmt:v=>fr(v)}
-    ],yMax:0,yMin:-3300,yFmt:v=>fr(Math.round(v))}),
+      {color:'#5aa2ff',v:[-858,-1145,-943],fmt:v=>fr(v)},
+      {color:'#ffc400',v:[-966,-1218,-942],fmt:v=>fr(v)}
+    ],yMax:0,yMin:-1500,yFmt:v=>fr(Math.round(v))}),
+  oborY:b=>renderBars(b,{labels:['Страна','Регион','Краснодар'],
+    series:[
+      {color:'#5aa2ff',v:[182,172,156],fmt:v=>fr(v,1)},
+      {color:'#ffc400',v:[153,155,159],fmt:v=>fr(v,1)}
+    ],yMin:120,yMax:200,yFmt:v=>fr(Math.round(v))}),
   obor:b=>renderLine(b,{labels:MONTHS,yMin:60,yMax:205,
     series:[
       {color:'#ffc400',v:[129,193,120,96,89,80,81,104,116,135,132,null],lab:true,labPos:'top',labEvery:1,w:3.6},
