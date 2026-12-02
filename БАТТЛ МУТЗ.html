@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>БАТТЛ МУТЗ — Викторина 2.1</title>
+<style>
+:root{--g0:#062a18;--g1:#07552e;--g2:#08743b;--g3:#0b8d49;--gold:#ffb323;--gold2:#ffda70;--line:#4b9b64;--white:#f7fff5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#83bd4c 0,#2c722d 27%,#082d1b 75%);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid #78b987;border-radius:10px;padding:10px 14px;background:#0b5730;color:white;font-weight:700}button:hover{filter:brightness(1.16)}button:disabled{opacity:.4;cursor:not-allowed}
+header{max-width:1500px;margin:auto;padding:20px clamp(12px,3vw,34px);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:clamp(25px,4vw,43px);font-weight:1000;letter-spacing:.08em;text-shadow:0 3px 8px #001c0d}.logo span{color:var(--gold)}.subtitle{font-size:11px;letter-spacing:.2em;color:#d6f5cf;margin-top:3px}
+.header-actions,.toolbar{display:flex;gap:8px;flex-wrap:wrap}.goldbtn{background:linear-gradient(#ffca54,#e99a16);color:#163a20;border-color:#ffe08c}.soft{background:#063b22}.danger{background:#7a1f1f;border-color:#c46a6a}
+main{max-width:1500px;margin:auto;padding:0 clamp(10px,2.4vw,30px) 40px}
+.notice{text-align:center;color:#e3f7df;font-size:13px;margin:0 0 12px}
+.board-shell{padding:clamp(6px,1.3vw,16px);border:4px solid #1b542c;border-radius:23px;background:linear-gradient(145deg,#168442,#034321);box-shadow:0 20px 55px #00190dbb,inset 0 0 0 2px #a5e17c55}
+.board{display:grid;gap:5px;grid-template-columns:minmax(170px,2.2fr) repeat(var(--cols,4),minmax(64px,1fr))}
+.cell{min-height:clamp(68px,9vw,112px);display:flex;align-items:center;justify-content:center;text-align:center;border:2px solid var(--line);border-radius:5px;background:linear-gradient(145deg,#08723c,#07542f);box-shadow:inset 0 1px 5px #c1ffbd22,0 2px 3px #002b1644}
+.head{font-weight:900;color:var(--gold2);font-size:clamp(11px,1.7vw,21px);text-transform:uppercase;padding:7px}
+.category{font-weight:900;color:var(--gold);font-size:clamp(14px,2vw,27px);padding:8px;text-shadow:0 2px 2px #543000;overflow-wrap:anywhere}
+.tile{font-size:clamp(22px,3.8vw,48px);font-weight:900;color:var(--gold);text-shadow:0 2px 2px #633600;padding:4px;transition:.15s}
+.tile:not(.used):hover{background:linear-gradient(145deg,#0da252,#08713b);transform:scale(1.025);border-color:#d0f0b4}
+.tile.used{background:linear-gradient(145deg,#174a30,#103b27);color:#8eae98;text-shadow:none;opacity:.72}
+.tile.used:after{content:"✓";font-size:.5em;margin-left:7px;color:#b8e4c2}
+.modal{position:fixed;inset:0;background:#00180ee8;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}.modal.open{display:flex}
+.dialog{width:min(1000px,100%);max-height:94vh;overflow:auto;border:3px solid #d59a2c;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#167443,#064126 72%);box-shadow:0 25px 100px #000b;padding:clamp(20px,4vw,52px);text-align:center;display:flex;flex-direction:column;align-items:center}
+.qcat{color:#ffcf62;font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(12px,2vw,18px)}.qpoints{font-size:clamp(32px,6vw,65px);font-weight:900;color:var(--gold);margin:7px 0 18px}.qtext{font-size:clamp(23px,4.2vw,46px);font-weight:800;line-height:1.2;white-space:pre-wrap;max-width:850px}
+.qimage{display:none;max-width:min(100%,700px);max-height:36vh;object-fit:contain;border-radius:12px;margin:18px auto 0;border:1px solid #ffffff44}.qimage.show{display:block}
+.img-error{display:none;color:#ffb3b3;background:#4a1717;border:1px solid #a34b4b;border-radius:8px;padding:10px 14px;margin-top:15px;font-size:14px;font-weight:600;max-width:600px;width:100%}
+.answer{display:none;font-size:clamp(21px,3.2vw,34px);color:#fff0b0;font-weight:800;border-top:1px solid #ffffff55;padding-top:20px;margin-top:22px;white-space:pre-wrap}.answer.show{display:block}
+.pass-note{display:none;font-size:clamp(15px,2vw,21px);color:#bfe3ff;background:#0a3550;border:1px solid #4d9cc9;border-radius:12px;padding:12px 18px;margin-top:18px;font-weight:700}.pass-note.show{display:block}
+.dialog-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}.dialog-actions button{padding:13px 20px}
+.admin{margin-top:22px;background:#073b24eF;border:1px solid #65a977;border-radius:16px;padding:16px}
+.admin-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.admin h2{margin:0;font-size:20px}.admin-body{display:none;margin-top:16px}.admin-body.open{display:block}
+.editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{background:#052b1a;border:1px solid #4d9660;color:white;border-radius:9px;padding:10px;width:100%;min-width:0}.field::placeholder{color:#a7c7ae}label{display:block;font-size:12px;color:#cce9ce;margin-bottom:5px}.formrow{margin-bottom:10px}.cat-editor{border:1px solid #4c8f5d;border-radius:12px;padding:12px;margin:12px 0;background:#0a4829}.cat-title{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cat-title input{flex:1}.q-editor{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.q-editor textarea{min-height:68px;resize:vertical}.small{font-size:12px;padding:7px 10px}.muted{color:#c2dec5;font-size:12px}
+/* ==== Рулетка ==== */
+.rchoices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
+.rchoice{font-size:clamp(16px,2.4vw,23px);padding:12px 22px}
+.rchoice[data-c="black"]{background:#111827;border-color:#6b7280}
+.rchoice[data-c="red"]{background:#b91c1c;border-color:#f87171}
+.rchoice[data-c="zero"]{background:#15803d;border-color:#4ade80}
+.rchoice.picked{outline:3px solid var(--gold);outline-offset:2px}
+.rwheel{width:min(190px,42vw);height:min(190px,42vw);border-radius:50%;margin:16px auto 8px;display:flex;align-items:center;justify-content:center;font-size:clamp(40px,7vw,58px);font-weight:900;color:#fff;background:#2e2e2e;border:6px solid #d59a2c;box-shadow:0 10px 30px #000a,inset 0 0 22px #0009;transition:background .12s}
+.rwheel.win{animation:rpulse .7s ease infinite alternate}
+@keyframes rpulse{from{transform:scale(1)}to{transform:scale(1.07)}}
+.rverdict{font-size:clamp(17px,2.6vw,25px);font-weight:800;min-height:1.3em;line-height:1.5}
+.rrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.rrow .rname{width:min(180px,42vw);flex:none;padding:8px}
+.rrow .rchoice{padding:9px 14px;font-size:clamp(13px,1.8vw,17px)}
+.rrow-note{font-size:12px;color:#c2dec5;margin:10px 0 0}
+/* ==== Блитц-матрёшка ==== */
+.blitz-count{color:var(--gold2);font-weight:900;letter-spacing:.14em;font-size:clamp(11px,1.7vw,15px);text-transform:uppercase}
+.blitz-dolls{display:flex;gap:7px;justify-content:center;font-size:clamp(21px,3.2vw,32px);margin:8px 0 12px}
+.blitz-dolls span{opacity:.3;filter:grayscale(1);transition:.2s}
+.blitz-dolls span.done{opacity:.95;filter:none}
+.blitz-dolls span.cur{opacity:1;filter:none;transform:scale(1.3)}
+.btimer{font-size:clamp(36px,6.5vw,60px);font-weight:900;color:var(--gold2);margin:2px 0 4px;letter-spacing:.04em}
+.btimer.zero{color:#ff6b6b;animation:rpulse .5s ease infinite alternate}
+.b-pair{width:100%;border:1px dashed #4c8f5d;border-radius:10px;padding:9px;margin-top:9px;background:#052b1a80}
+/* ==== Модификатор ==== */
+.mod-badge{display:inline-block;font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(13px,2vw,19px);border-radius:999px;padding:7px 20px;margin:4px 0 2px;border:2px solid}
+.mod-badge.plus{color:#7ef29a;border-color:#2e8b57;background:#0d3a22}
+.mod-badge.minus{color:#ff9a9a;border-color:#b34444;background:#3a1414}
+.mod-badge.risk{color:#ffd977;border-color:#c99b2e;background:#3a2e0d}
+.qpoints.win{animation:rpulse .6s ease infinite alternate}
+.rank-dialog{width:min(860px,100%)}
+.rank-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.rank-table{width:100%;border-collapse:collapse;font-size:clamp(15px,2vw,22px)}
+.rank-table th{color:var(--gold2);text-transform:uppercase;font-size:.75em;letter-spacing:.08em;padding:8px;border-bottom:2px solid #4b9b64;text-align:left}
+.rank-table td{padding:8px;border-bottom:1px solid #2f6b45;vertical-align:middle}
+.rank-table td.pos{font-weight:900;color:var(--gold);width:90px;text-align:center;white-space:nowrap}
+.rank-table td.score{width:130px}
+.rank-table input{width:100%;padding:8px;border-radius:8px;border:1px solid #4d9660;background:#052b1a;color:white;font-weight:700}
+.rank-table input.score-input{text-align:center}
+.rank-empty{text-align:center;color:#bfe0c2;padding:18px 0}
+.rank-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.rank-table tr.gold   {background:linear-gradient(90deg,#5c4a0e55,#0000)}
+.rank-table tr.silver {background:linear-gradient(90deg,#3f3f4655,#0000)}
+.rank-table tr.bronze {background:linear-gradient(90deg,#5a3a1a55,#0000)}
+.rank-table tr.gold   td.pos{color:#ffd700}
+.rank-table tr.silver td.pos{color:#d8d8d8}
+.rank-table tr.bronze td.pos{color:#e39a5c}
+.import-area{width:100%;min-height:260px;font-family:Consolas,monospace;font-size:13px;white-space:pre}
+@media(max-width:700px){header{padding:14px 10px}.board{grid-template-columns:minmax(105px,1.6fr) repeat(var(--cols,4),minmax(42px,1fr));gap:3px}.cell{min-height:66px;border-width:1px}.category{font-size:clamp(11px,2.8vw,16px);padding:4px}.head{font-size:10px;padding:3px}.tile{font-size:clamp(18px,4.8vw,27px)}.board-shell{padding:5px;border-width:2px;border-radius:12px}.editor-grid,.q-editor{grid-template-columns:1fr}.admin{padding:11px}.rank-table td.pos{width:64px}.rank-table td.score{width:90px}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="logo">БАТТЛ <span>МУТЗ</span></div><div class="subtitle">ВИКТОРИНА 2.1 · БЛИТЦ-МАТРЁШКА · РУЛЕТКА · СЮРПРИЗЫ</div></div>
+ <div class="header-actions">
+  <select id="editionSelect" class="field" style="width:auto;max-width:190px" onchange="switchEdition(this.value)"></select>
+  <button class="danger" onclick="resetBoard()">♻ Сбросить поле</button>
+  <button onclick="toggleFullscreen()">⛶ На весь экран</button>
+  <button onclick="openRank()">🏆 Турнирная таблица</button>
+  <button class="goldbtn" onclick="openNewEdition()">＋ Новый выпуск</button>
+ </div>
+</header>
+<main>
+<p class="notice">Выбери категорию и стоимость. Вопрос и ответ открываются последовательно. 🎰 Рулетка — правильный ответ только один. ⚡ Блитц — матрёшка: вопросы открываются по очереди. 🎁 Сюрпризы спрятаны внутри отдельных вопросов.</p>
+<div class="board-shell"><section class="board" id="board"></section></div>
+
+<section class="admin">
+ <div class="admin-top">
+   <div><h2>⚙ Конструктор поля</h2><div class="muted">Категории, номиналы, вопросы, ответы, картинки, типы: обычный · рулетка · блитц · модификатор</div></div>
+   <div class="toolbar">
+     <button onclick="toggleEditor()">Открыть редактор</button>
+     <button class="goldbtn" onclick="openImport()">📥 Массовый импорт</button>
+     <button class="goldbtn" onclick="saveEdition()">Сохранить выпуск</button>
+   </div>
+ </div>
+ <div class="admin-body" id="editor">
+  <div class="editor-grid">
+   <div class="formrow"><label>Название выпуска</label><input id="editionName" class="field"></div>
+   <div class="formrow"><label>Стоимость вопросов через запятую</label><input id="pointsInput" class="field"></div>
+  </div>
+  <div id="categoriesEditor"></div>
+  <div class="toolbar">
+    <button class="goldbtn" onclick="addCategory()">＋ Добавить категорию</button>
+    <button onclick="applyEditor()">Применить к полю</button>
+    <button class="soft" onclick="copyEdition()">⧉ Дублировать выпуск</button>
+  </div>
+  <div class="toolbar" style="margin-top:10px">
+   <button class="soft" onclick="exportData()">⭳ Экспорт JSON</button>
+   <button class="soft" onclick="document.getElementById('importFile').click()">⭱ Импорт JSON</button>
+   <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(this)">
+  </div>
+  <p class="muted">Картинки — прямая ссылка на изображение (.jpg/.png/.webp). Для «🖼️ Узнай мем» и «🏷️ Узнай бренд» вставь ссылку на фото в поле «Ссылка на картинку» у каждого вопроса.</p>
+ </div>
+</section>
+</main>
+
+<!-- Модалка вопроса -->
+<div class="modal" id="questionModal" onclick="if(event.target===this)closeQuestion(false)">
+ <div class="dialog">
+  <div class="qcat" id="modalCategory"></div><div class="qpoints" id="modalPoints"></div>
+  <div class="qtext" id="modalQuestion"></div>
+  <img class="qimage" id="modalImage" alt="Изображение к вопросу">
+  <div class="img-error" id="imgError">⚠️ Не удалось загрузить изображение. Проверьте прямую ссылку.</div>
+  <div class="pass-note" id="passNote">↪ Ход переходит следующему участнику. Ответ откроется по кнопке «Показать ответ».</div>
+  <div class="answer" id="modalAnswer"></div>
+  <div class="dialog-actions">
+   <button class="goldbtn" id="showAnswerBtn" onclick="revealAnswer()">Показать ответ</button>
+   <button onclick="passTurn()">↪ Передать другому</button>
+   <button class="goldbtn" onclick="closeQuestion(true)">✅ Закрыть (балл)</button>
+   <button onclick="closeQuestion(false)">Закрыть без балла</button>
+  </div>
+ </div>
+</div>
+
+<!-- Модалка рулетки: ведущий загадывает — игроки угадывают -->
+<div class="modal" id="rouletteModal" onclick="if(event.target===this)closeRoulette()">
+ <div class="dialog">
+  <div class="qcat">🎰 РУЛЕТКА · ЧЁРНОЕ / КРАСНОЕ / ЗЕРО</div>
+  <div class="qtext" id="rouletteQ" style="font-size:clamp(17px,2.4vw,24px);margin-top:10px"></div>
+  <div id="rPhaseSet">
+   <p class="muted" style="margin:12px 0 0">🎲 Ведущий загадывает цвет. Игроки, отвернитесь от экрана! Ведущий жмёт одну из кнопок — ответ скрыт.</p>
+   <div class="rchoices">
+    <button class="rchoice" data-c="black" onclick="setSecret('black')">⬛ Чёрное</button>
+    <button class="rchoice" data-c="red" onclick="setSecret('red')">🟥 Красное</button>
+    <button class="rchoice" data-c="zero" onclick="setSecret('zero')">🟢 ЗЕРО</button>
+   </div>
+   <div class="dialog-actions">
+    <button class="soft" onclick="setSecretRandom()">🎲 Загадать случайно</button>
+    <button onclick="closeRoulette()">Скрыть</button>
+   </div>
+  </div>
+  <div id="rPhaseGuess" style="display:none">
+   <p class="muted" style="margin:12px 0 0">🔒 Цвет загадан! Игроки по очереди называют цвета — ведущий жмёт кнопку под именем игрока. Когда два цвета заняты, третий определяется методом исключения.</p>
+   <div id="rRows" style="width:100%"></div>
+   <div class="dialog-actions">
+    <button class="goldbtn" onclick="revealSecret()">🔓 Открыть ответ</button>
+    <button onclick="closeRoulette()">Скрыть</button>
+   </div>
+  </div>
+  <div id="rPhaseResult" style="display:none">
+   <div class="rwheel" id="rouletteWheel">?</div>
+   <div class="rverdict" id="rVerdict"></div>
+   <div class="dialog-actions">
+    <button class="goldbtn" onclick="closeRoulette(true)">✅ Закрыть (балл)</button>
+    <button onclick="closeRoulette(false)">Закрыть без балла</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- Модалка блица-матрёшки -->
+<div class="modal" id="blitzModal" onclick="if(event.target===this)hideBlitz()">
+ <div class="dialog">
+  <div class="qcat">⚡ БЛИТЦ · 🪆 МАТРЁШКА</div>
+  <div id="blitzRules">
+   <div class="qpoints" id="blitzRulePoints" style="font-size:clamp(20px,3.6vw,38px)"></div>
+   <div class="qtext" id="blitzRuleIntro" style="font-size:clamp(16px,2.4vw,24px)"></div>
+   <div class="qpoints" id="blitzRuleLine" style="font-size:clamp(20px,3.4vw,34px)"></div>
+   <p class="muted" style="margin:6px 0 0">Правило: на каждый вопрос — таймер. Пока идёт время — думают все. Время вышло — балл можно не давать.</p>
+   <div class="dialog-actions">
+    <button class="goldbtn" onclick="startBlitzRun()">▶ Начать</button>
+    <button onclick="hideBlitz()">🫥 Скрыть</button>
+   </div>
+  </div>
+  <div id="blitzPlay" style="display:none">
+   <div class="qpoints" id="blitzPoints" style="font-size:clamp(20px,3.6vw,38px)"></div>
+   <div class="blitz-count" id="blitzCount"></div>
+   <div class="btimer" id="blitzTimer"></div>
+   <div class="blitz-dolls" id="blitzDolls"></div>
+   <div class="qtext" id="blitzIntro" style="font-size:clamp(15px,2.2vw,21px);color:#cfe9d2"></div>
+   <div class="qtext" id="blitzQuestion"></div>
+   <div class="answer" id="blitzAnswer"></div>
+   <div class="dialog-actions">
+    <button class="goldbtn" id="blitzReveal" onclick="revealBlitzAnswer()">Показать ответ</button>
+    <button class="goldbtn" id="blitzNext" onclick="nextBlitz()" style="display:none">🪆 Открыть следующий</button>
+    <button class="goldbtn" id="blitzFinishY" onclick="finishBlitz(true)" style="display:none">✅ Завершить блиц (балл)</button>
+    <button id="blitzFinishN" onclick="finishBlitz(false)" style="display:none">Завершить без балла</button>
+    <button onclick="hideBlitz()">🫥 Скрыть (вернуться позже)</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- Модалка модификатора: колесо приколюшек -->
+<div class="modal" id="modModal" onclick="if(event.target===this)closeMod()">
+ <div class="dialog">
+  <div class="qcat">🎁 МОДИФИКАТОР · ЧТО ВЫПАДЕТ — НЕ ЗНАЕТ НИКТО</div>
+  <div class="qpoints" id="modTitle" style="font-size:clamp(24px,4vw,40px)">…</div>
+  <div id="modBadge" class="mod-badge" style="display:none"></div>
+  <div class="qtext" id="modDesc" style="font-size:clamp(18px,2.6vw,26px)"></div>
+  <div class="btimer" id="modTimerEl" style="display:none"></div>
+  <div class="pass-note" id="modNote" style="display:none;margin-top:20px"></div>
+  <div class="dialog-actions" id="modActions"></div>
+ </div>
+</div>
+
+<!-- Модалка массового импорта -->
+<div class="modal" id="importModal" onclick="if(event.target===this)closeImport()">
+ <div class="dialog" style="align-items:stretch;text-align:left">
+  <div class="qcat" style="text-align:center">📥 МАССОВЫЙ ИМПОРТ ВОПРОСОВ</div>
+  <p class="muted" style="margin:10px 0">Формат строки: <code>баллы | вопрос | ответ | ссылка_на_картинку | тип</code>. Ссылка и тип необязательны. Тип: пусто / <code>roulette</code> / <code>blitz</code> / <code>modifier</code>. Блитц — пары «вопрос :: ответ» через <code>;;</code>. Начало темы: <code>[КАТЕГОРИЯ] Название</code>.</p>
+  <textarea id="importArea" class="field import-area" placeholder="[КАТЕГОРИЯ] 🏆 Спорт
+100 | Сколько игроков в футбольной команде? | 11 | |
+300 | Рулетка: чёрное, красное или зеро? | | | roulette
+[КАТЕГОРИЯ] 🌍 Блитц
+400 | ⚡ Пять быстрых вопросов | Сколько минут в четверти часа? :: 15 ;; Сколько ног у паука? :: 8 ;; Столица Австралии? :: Канберра | | blitz"></textarea>
+  <div class="dialog-actions" style="justify-content:flex-start">
+   <button class="goldbtn" onclick="runImport(false)">Заменить текущий выпуск</button>
+   <button onclick="runImport(true)">Создать новый выпуск</button>
+   <button onclick="closeImport()">Отмена</button>
+  </div>
+ </div>
+</div>
+
+<!-- Турнирная таблица -->
+<div class="modal" id="rankModal" onclick="if(event.target===this)closeRank()">
+ <div class="dialog rank-dialog">
+  <div class="qcat">🏆 Турнирная таблица</div>
+  <div class="qpoints" style="font-size:clamp(24px,4vw,40px)">Личный рейтинг</div>
+  <div id="rankBody"></div>
+  <div class="rank-actions">
+   <button class="goldbtn" onclick="addRankRow()">＋ Добавить участника</button>
+   <button class="goldbtn" onclick="copyRankToChat()">📋 Скопировать итоги</button>
+   <button class="danger" onclick="resetRank()">Сбросить таблицу</button>
+   <button onclick="closeRank()">Закрыть</button>
+  </div>
+ </div>
+</div>
+
+<!-- Универсальная модалка -->
+<div class="modal" id="promptModal" onclick="if(event.target===this)cancelPrompt()">
+ <div class="dialog" style="width:min(520px,100%)">
+  <div class="qcat" id="promptTitle"></div>
+  <div class="qtext" id="promptMessage" style="font-size:clamp(18px,2.6vw,24px)"></div>
+  <input id="promptInput" class="field" style="display:none;margin-top:16px;font-size:18px;text-align:center"/>
+  <div class="dialog-actions">
+   <button class="goldbtn" id="promptOk" onclick="confirmPrompt()">ОК</button>
+   <button onclick="cancelPrompt()">Отмена</button>
+  </div>
+ </div>
+</div>
+
+<script>
+/* ============ СТАРТОВЫЙ НАБОР ============ */
+const starter={
+ name:"Выпуск № 01 · Викторина 2.1",
+ points:[100,200,300,400],
+ categories:[
+ {name:"🎵 Музыка",questions:[
+  {q:"Сколько струн у стандартной шестиструнной гитары?",a:"6",img:"",type:""},
+  {q:"Как называется человек, который управляет оркестром?",a:"Дирижёр",img:"",type:""},
+  {q:"Какая группа исполнила песню «Bohemian Rhapsody»?",a:"Queen",img:"",type:""},
+  {q:"Какой инструмент называют «королём» оркестра?",a:"Скрипка",img:"",type:""}]},
+ {name:"🎬 Кино",questions:[
+  {q:"Как зовут мальчика из фильма «Один дома»?",a:"Кевин",img:"",type:""},
+  {q:"Как называется корабль из «Титаника»?",a:"Титаник",img:"",type:""},
+  {q:"Какую таблетку выбирает Нео в «Матрице»?",a:"Красную",img:"",type:""},
+  {q:"Как называется машина времени из «Назад в будущее»?",a:"DeLorean",img:"",type:""}]},
+ {name:"🏆 Спорт",questions:[
+  {q:"Сколько игроков одной команды одновременно находится на поле в футболе?",a:"11",img:"",type:""},
+  {q:"Раз в сколько лет проходят летние Олимпийские игры?",a:"Раз в 4 года",img:"",type:""},
+  {q:"Чёрное, красное или зеро?",a:"",img:"",type:"roulette"},
+  {q:"",a:"",img:"",type:"modifier",sq:"Какова точная длина марафонской дистанции в метрах?",sa:"42 195 метров"}]},
+ {name:"🖼️ Узнай мем по картинке",questions:[
+  {q:"Что за мем на фото?",a:"Доге (Doge) — пёс породы сиба-ину",img:"",type:""},
+  {q:"Что за мем на фото?",a:"«Женщина кричит на кота» — Тейлор Армстронг и кот Смадж",img:"",type:""},
+  {q:"Что за мем на фото?",a:"«Дрейк» (Drakeposting) — два кадра с рэпером Дрейком",img:"",type:""},
+  {q:"Что за мем на фото?",a:"«Скрывающий боль Гарольд» (Hide the Pain Harold)",img:"",type:""}]},
+ {name:"🌍 Все обо всем",questions:[
+  {q:"Сколько цветов в радуге по классическому счёту?",a:"7",img:"",type:""},
+  {q:"Какая планета Солнечной системы самая большая?",a:"Юпитер",img:"",type:""},
+  {q:"Кто написал роман «Мастер и Маргарита»?",a:"Михаил Булгаков",img:"",type:""},
+  {q:"⚡ Блитц-матрёшка: 5 быстрых вопросов",a:"",img:"",type:"blitz",time:12,chain:[
+    {q:"Сколько минут в четверти часа?",a:"15"},
+    {q:"Какого цвета нет в радуге: оранжевого, бирюзового или фиолетового?",a:"Бирюзового"},
+    {q:"Столица Австралии?",a:"Канберра (не Сидней!)"},
+    {q:"Сколько ног у паука?",a:"8"},
+    {q:"Самая высокая гора в мире?",a:"Эверест"}]}]},
+ {name:"🏷️ Узнай бренд по фото",questions:[
+  {q:"Чей логотип на фото?",a:"Nike — знаменитый «свуш»",img:"",type:""},
+  {q:"Чей логотип на фото?",a:"Apple — надкусанное яблоко",img:"",type:""},
+  {q:"Чей логотип на фото?",a:"Starbucks — зелёная русалка-сирена",img:"",type:""},
+  {q:"Чей логотип на фото?",a:"Lacoste — зелёный крокодил",img:"",type:""}]}
+]};
+
+/* ============ СОСТОЯНИЕ ============ */
+let editions=[],activeId="",current=null,editorOpen=false,rank=[],promptState=null,blitz=null,roulette=null,modCur=null;
+let blitzTimer=null,blitzLeft=0,modTimer=null,modQTimer=null,modLeft=0,modSecret=null;
+const clone=x=>JSON.parse(JSON.stringify(x));
+const uid=()=> "e"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ============ ИНИЦИАЛИЗАЦИЯ ============ */
+function init(){
+ try{let s=JSON.parse(localStorage.getItem("battle20-editions")||"null");
+  if(s&&s.editions?.length){editions=s.editions;activeId=s.activeId||editions[0].id}
+  else{editions=[{id:uid(),data:clone(starter),played:{}}];activeId=editions[0].id}
+ }catch(e){editions=[{id:uid(),data:clone(starter),played:{}}];activeId=editions[0].id}
+ try{let r=JSON.parse(localStorage.getItem("battle20-rank")||"null");if(Array.isArray(r))rank=r}catch(e){rank=[]}
+ renderAll();
+}
+const active=()=>editions.find(e=>e.id===activeId)||editions[0];
+function persist(){localStorage.setItem("battle20-editions",JSON.stringify({editions,activeId}))}
+function persistRank(){localStorage.setItem("battle20-rank",JSON.stringify(rank))}
+function renderAll(){renderEditionSelect();renderBoard();loadEditor();persist()}
+
+function renderEditionSelect(){
+ let s=document.getElementById("editionSelect");
+ s.innerHTML=editions.map(e=>`<option value="${e.id}" ${e.id===activeId?"selected":""}>${esc(e.data.name)}</option>`).join("");
+}
+
+/* ============ ПОЛЕ ============ */
+function renderBoard(){
+ const d=active().data,pts=d.points,b=document.getElementById("board");
+ b.style.setProperty("--cols",pts.length);
+ let h='<div class="cell head">Категория</div>'+pts.map(v=>`<div class="cell head">${v}</div>`).join("");
+ d.categories.forEach((c,ci)=>{
+  h+=`<div class="cell category">${esc(c.name)}</div>`;
+  pts.forEach((v,qi)=>{
+   const k=ci+"-"+qi,used=!!active().played[k];
+   h+=`<button class="cell tile ${used?"used":""}" ${used?"disabled":""} onclick="openQuestion(${ci},${qi})">${v}</button>`;
+  });
+ });
+ b.innerHTML=h;
+}
+
+/* ============ ВОПРОС ============ */
+function openQuestion(ci,qi){
+ const d=active().data,c=d.categories[ci],q=c.questions[qi];if(!q)return;
+ current={ci,qi,key:ci+"-"+qi};
+ if(q.type==="roulette"){showRoulette(q);return}
+ if(q.type==="blitz"){openBlitz(ci,qi);return}
+ if(q.type==="modifier"){openModifier();return}
+ renderQuestionModal(c,q,d.points[qi]);
+}
+function renderQuestionModal(c,q,points){
+ document.getElementById("modalCategory").textContent=c.name;
+ document.getElementById("modalPoints").textContent=points+" БАЛЛОВ";
+ document.getElementById("modalQuestion").textContent=q.q;
+ document.getElementById("modalAnswer").textContent="Ответ: "+q.a;
+ document.getElementById("modalAnswer").classList.remove("show");
+ document.getElementById("passNote").classList.remove("show");
+ document.getElementById("showAnswerBtn").style.display="inline-block";
+ const im=document.getElementById("modalImage"),er=document.getElementById("imgError");
+ im.classList.remove("show");im.removeAttribute("src");er.style.display="none";
+ if(q.img){im.src=q.img;im.onload=()=>{im.classList.add("show");er.style.display="none"};im.onerror=()=>{im.classList.remove("show");er.style.display="block"}}
+ document.getElementById("questionModal").classList.add("open");
+}
+function revealAnswer(){
+ document.getElementById("modalAnswer").classList.add("show");
+ document.getElementById("showAnswerBtn").style.display="none";
+ document.getElementById("passNote").classList.remove("show");
+}
+function passTurn(){
+ document.getElementById("modalAnswer").classList.remove("show");
+ document.getElementById("showAnswerBtn").style.display="inline-block";
+ document.getElementById("passNote").classList.add("show");
+}
+function closeQuestion(scored){
+ if(!current)return;
+ active().played[current.key]=true;
+ document.getElementById("questionModal").classList.remove("open");
+ document.getElementById("passNote").classList.remove("show");
+ document.getElementById("imgError").style.display="none";
+ current=null;
+ renderBoard();persist();
+}
+function resetBoard(){
+ showPrompt({title:"Сбросить поле?",message:"Все открытые вопросы снова станут доступны.",input:false,okText:"Сбросить",onOk:()=>{active().played={};active().blitzProgress={};renderBoard();persist();}});
+}
+
+/* ============ РУЛЕТКА · ВЕДУЩИЙ ЗАГАДЫВАЕТ — ИГРОКИ УГАДЫВАЮТ ============ */
+const rColors=["black","red","zero"];
+const rLabels={black:"ЧЁРНОЕ",red:"КРАСНОЕ",zero:"ЗЕРО"};
+function showRoulette(q){
+ roulette={secret:null,guesses:[null,null,null],names:["","",""]};
+ document.getElementById("rouletteQ").textContent=q.q||"Чёрное, красное или зеро?";
+ document.getElementById("rPhaseSet").style.display="block";
+ document.getElementById("rPhaseGuess").style.display="none";
+ document.getElementById("rPhaseResult").style.display="none";
+ document.getElementById("rouletteModal").classList.add("open");
+}
+function setSecret(c){
+ if(!roulette)return;
+ roulette.secret=c;
+ startGuessPhase();
+}
+function setSecretRandom(){
+ if(!roulette)return;
+ roulette.secret=rColors[Math.floor(Math.random()*3)];
+ startGuessPhase();
+}
+function startGuessPhase(){
+ if(Array.isArray(rank)&&rank.length){
+  roulette.names=roulette.names.map((n,i)=>n||String(rank[i]?.name||""));
+ }
+ document.getElementById("rPhaseSet").style.display="none";
+ document.getElementById("rPhaseGuess").style.display="block";
+ buildGuessRows();
+}
+function buildGuessRows(){
+ const rows=document.getElementById("rRows");
+ rows.innerHTML=[0,1,2].map(pi=>`
+  <div class="rrow" data-pi="${pi}">
+   <input class="field rname" placeholder="Игрок ${pi+1}" value="${esc(roulette.names[pi]||"")}" oninput="updateRName(${pi},this.value)">
+   ${rColors.map(c=>`<button class="rchoice ${roulette.guesses[pi]===c?"picked":""}" data-c="${c}" onclick="pickGuess(${pi},'${c}')">${c==="black"?"⬛":c==="red"?"🟥":"🟢"} ${rLabels[c]}</button>`).join("")}
+  </div>`).join("")+`<p class="rrow-note">Один цвет на игрока. Играть может 1–3 участника: последние цвета определяются методом исключения.</p>`;
+}
+function updateRName(i,v){if(roulette)roulette.names[i]=v}
+function pickGuess(pi,c){
+ if(!roulette||roulette.secret===null)return;
+ roulette.guesses[pi]=c;
+ const used=[...new Set(roulette.guesses.filter(x=>x))];
+ const empty=[0,1,2].filter(i=>!roulette.guesses[i]);
+ if(used.length===2&&empty.length===1){
+  roulette.guesses[empty[0]]=rColors.find(x=>!used.includes(x));
+ }
+ buildGuessRows();
+}
+function revealSecret(){
+ if(!roulette||roulette.secret===null)return;
+ const w=document.getElementById("rouletteWheel");
+ w.style.background={black:"#111827",red:"#dc2626",zero:"#16a34a"}[roulette.secret];
+ w.textContent=roulette.secret==="red"?"К":roulette.secret==="black"?"Ч":"0";
+ let v=`<b style="color:#ffda70">БЫЛО ЗАГАДАНО: ${rLabels[roulette.secret]}</b>`;
+ const played=[0,1,2].filter(pi=>roulette.guesses[pi]);
+ if(played.length){
+  v+="<br>"+played.map(pi=>{
+    const g=roulette.guesses[pi];
+    const name=roulette.names[pi]||("Игрок "+(pi+1));
+    return `${esc(name)} — ${rLabels[g]} ${g===roulette.secret?"✅":"❌"}`;
+  }).join("<br>");
+  const winners=played.filter(pi=>roulette.guesses[pi]===roulette.secret).length;
+  v+=`<br>${winners?`🏆 Угадали: ${winners} — ведущий начисляет баллы`:"😅 Никто не угадал"}`;
+  if(winners)w.classList.add("win");else w.classList.remove("win");
+ }else{
+  v+="<br>Ставок не было — просто открыли загаданный цвет.";
+ }
+ document.getElementById("rVerdict").innerHTML=v;
+ document.getElementById("rPhaseGuess").style.display="none";
+ document.getElementById("rPhaseResult").style.display="block";
+}
+function closeRoulette(mark){
+ if(mark===true||mark===false){if(current)active().played[current.key]=true}
+ document.getElementById("rouletteModal").classList.remove("open");
+ roulette=null;renderBoard();persist();
+}
+
+/* ============ БЛИТЦ-МАТРЁШКА · ПРАВИЛА + ТАЙМЕР ============ */
+function stopBlitzTimer(){if(blitzTimer){clearInterval(blitzTimer);blitzTimer=null}}
+function tickBlitzTimer(){
+ const t=document.getElementById("blitzTimer");if(!t)return;
+ if(blitzLeft<=0){stopBlitzTimer();t.textContent="⏰ ВРЕМЯ!";t.classList.add("zero");return}
+ t.textContent="⏱ "+blitzLeft;blitzLeft--;
+}
+function startBlitzTimer(){
+ stopBlitzTimer();
+ const t=document.getElementById("blitzTimer");
+ if(!blitz||!blitz.time||blitz.time<=0){t.textContent="";t.classList.remove("zero");return}
+ t.classList.remove("zero");
+ blitzLeft=blitz.time;
+ tickBlitzTimer();
+ blitzTimer=setInterval(tickBlitzTimer,1000);
+}
+function openBlitz(ci,qi){
+ const d=active().data,c=d.categories[ci],q=c.questions[qi];if(!q)return;
+ let chain=Array.isArray(q.chain)?q.chain.filter(x=>x&&(String(x.q).trim()||String(x.a).trim())):[];
+ if(!chain.length)chain=[{q:q.q||"Вопрос блица",a:q.a||""}];
+ const key=ci+"-"+qi;
+ const saved=(active().blitzProgress&&active().blitzProgress[key])||0;
+ blitz={chain,idx:Math.min(saved,chain.length-1),key,intro:q.q||"",points:d.points[qi],time:Number(q.time)||12};
+ stopBlitzTimer();
+ // Сначала — экран правил: вопросы пока не показываются
+ document.getElementById("blitzRulePoints").textContent=blitz.points+" БАЛЛОВ · БЛИТЦ";
+ document.getElementById("blitzRuleIntro").textContent=blitz.intro||"";
+ document.getElementById("blitzRuleIntro").style.display=blitz.intro?"block":"none";
+ document.getElementById("blitzRuleLine").textContent=`🪆 Вопросов: ${blitz.chain.length} · ⏱ ${blitz.time} секунд на вопрос`;
+ document.getElementById("blitzRules").style.display="block";
+ document.getElementById("blitzPlay").style.display="none";
+ document.getElementById("blitzModal").classList.add("open");
+}
+function startBlitzRun(){
+ if(!blitz)return;
+ document.getElementById("blitzRules").style.display="none";
+ document.getElementById("blitzPlay").style.display="block";
+ showBlitzStep();
+}
+function showBlitzStep(){
+ const b=blitz;if(!b)return;
+ const n=b.chain.length,cur=b.chain[b.idx]||{q:"",a:""};
+ document.getElementById("blitzPoints").textContent=b.points+" БАЛЛОВ · БЛИТЦ";
+ document.getElementById("blitzCount").textContent=`Матрёшка ${b.idx+1} из ${n}`;
+ document.getElementById("blitzDolls").innerHTML=b.chain.map((_,i)=>`<span class="${i<b.idx?"done":(i===b.idx?"cur":"")}">🪆</span>`).join("");
+ const intro=document.getElementById("blitzIntro");
+ intro.textContent=b.intro||"";intro.style.display=b.intro?"block":"none";
+ document.getElementById("blitzQuestion").textContent=cur.q;
+ const ans=document.getElementById("blitzAnswer");
+ ans.textContent="Ответ: "+cur.a;ans.classList.remove("show");
+ document.getElementById("blitzReveal").style.display="inline-block";
+ document.getElementById("blitzNext").style.display="none";
+ document.getElementById("blitzFinishY").style.display="none";
+ document.getElementById("blitzFinishN").style.display="none";
+ startBlitzTimer();
+}
+function revealBlitzAnswer(){
+ const b=blitz;if(!b)return;
+ stopBlitzTimer();
+ document.getElementById("blitzAnswer").classList.add("show");
+ document.getElementById("blitzReveal").style.display="none";
+ if(b.idx<b.chain.length-1)document.getElementById("blitzNext").style.display="inline-block";
+ else{document.getElementById("blitzFinishY").style.display="inline-block";document.getElementById("blitzFinishN").style.display="inline-block"}
+}
+function nextBlitz(){const b=blitz;if(!b)return;b.idx++;saveBlitzProgress();showBlitzStep()}
+function saveBlitzProgress(){
+ if(!blitz)return;
+ const ed=active();ed.blitzProgress=ed.blitzProgress||{};
+ ed.blitzProgress[blitz.key]=blitz.idx;persist();
+}
+function hideBlitz(){
+ if(!blitz)return;
+ stopBlitzTimer();
+ saveBlitzProgress();blitz=null;
+ document.getElementById("blitzModal").classList.remove("open");
+}
+function finishBlitz(scored){
+ if(blitz){
+  const ed=active();
+  if(ed.blitzProgress)delete ed.blitzProgress[blitz.key];
+  if(scored)ed.played[blitz.key]=true;
+ }
+ stopBlitzTimer();blitz=null;
+ document.getElementById("blitzModal").classList.remove("open");
+ renderBoard();persist();
+}
+
+/* ============ МОДИФИКАТОР · КОЛЕСО ПРИКОЛЮШЕК ============ */
+const modifiers=[
+ {t:"+300 баллов",d:"Ведущий начисляет участнику +300 баллов в турнирную таблицу.",n:"Награда за смелость!",kind:"plus"},
+ {t:"−150 баллов",d:"Подстава: ведущий снимает 150 баллов у участника.",n:"Не всё то золото...",kind:"minus"},
+ {t:"Обмен очками",d:"Участник меняется очками с текущим лидером турнирной таблицы.",n:"Рискни!",kind:"risk"},
+ {t:"Двойной вопрос",d:"Следующий вопрос засчитывается ×2.",n:"Удвой или потеряй.",kind:"plus"},
+ {t:"Пропуск хода",d:"Участник пропускает следующий раунд.",n:"Пауза.",kind:"minus"},
+ {t:"Вопрос-секрет",d:"Очень сложный вопрос и таймер 10 секунд. Верный ответ — +400, неверный — −100.",n:"Только вперёд. Вопрос ведущий готовит заранее!",kind:"risk"},
+ {t:"Ставка",d:"Участник ставит свои баллы (от 50 до 300) и отвечает на сложный вопрос. Верно — удвоение, нет — потеря ставки.",n:"Игра на все.",kind:"risk"},
+ {t:"Подсказка",d:"Ведущий даёт подсказку к следующему вопросу.",n:"Маленькая помощь.",kind:"plus"},
+ {t:"Кэшбэк от судьбы",d:"Ведущий начисляет участнику +200 баллов просто так. Без вопросов и условий.",n:"Просто повезло!",kind:"plus"},
+ {t:"Пиратский налог",d:"Ведущий снимает 250 баллов. Налоги никто не отменял — даже на викторинах.",n:"Таковы правила моря.",kind:"minus"},
+ {t:"Брат за брата",d:"Участник называет любого коллегу — и они оба получают по −100 баллов. Страдать лучше компанией.",n:"Вместе веселее.",kind:"minus"},
+ {t:"Щедрая душа",d:"Участник называет любого коллегу — и они оба получают по +150 баллов. Щедрость спасёт мир.",n:"Красивый жест!",kind:"plus"}
+];
+const modBadgeText={plus:"ПЛЮШКА",minus:"ПОДСТАВА",risk:"ЛОТЕРЕЯ 🎲"};
+function stopModSpin(){if(modTimer){clearInterval(modTimer);modTimer=null}}
+function openModifier(){
+ stopModSpin();stopModQTimer();modCur=null;modSecret=null;
+ const title=document.getElementById("modTitle"),badge=document.getElementById("modBadge"),
+       desc=document.getElementById("modDesc"),note=document.getElementById("modNote"),acts=document.getElementById("modActions");
+ title.classList.remove("win");title.textContent="…";
+ badge.style.display="none";desc.textContent="";
+ note.classList.remove("show");note.style.display="none";
+ const mt=document.getElementById("modTimerEl");
+ mt.style.display="none";mt.textContent="";mt.classList.remove("zero");
+ acts.innerHTML=`<button onclick="closeMod()">🫥 Скрыть</button>`;
+ document.getElementById("modModal").classList.add("open");
+ let t=0;
+ modTimer=setInterval(()=>{
+  const m=modifiers[Math.floor(Math.random()*modifiers.length)];
+  title.textContent=m.t;
+  if(++t>22){stopModSpin();landModifier()}
+ },90);
+}
+function landModifier(){
+ modCur=modifiers[Math.floor(Math.random()*modifiers.length)];
+ const title=document.getElementById("modTitle");
+ title.classList.add("win");
+ title.textContent=modCur.t;
+ const badge=document.getElementById("modBadge");
+ badge.textContent=modBadgeText[modCur.kind]||"ПЛЮШКА";
+ badge.className="mod-badge "+(modCur.kind||"plus");
+ badge.style.display="inline-block";
+ document.getElementById("modDesc").textContent=modCur.d;
+ const note=document.getElementById("modNote");
+ note.textContent=modCur.n;note.classList.add("show");note.style.display="block";
+ // Особый случай: выпал «Вопрос-секрет» — показываем заранее прописанный вопрос
+ const q=current?active().data.categories[current.ci].questions[current.qi]:null;
+ const hasSecret=q&&String(q.sq||"").trim()&&String(q.sa||"").trim();
+ if(modCur.t==="Вопрос-секрет"&&hasSecret){
+  startSecretQuestion(q.sq,q.sa);return;
+ }
+ if(modCur.t==="Вопрос-секрет"){
+  document.getElementById("modActions").innerHTML=`
+   <button class="goldbtn" onclick="modLiveSecret()">✍️ Ввести вопрос сейчас</button>
+   <button class="goldbtn" onclick="modTake()">✅ Взять себе</button>
+   <button class="goldbtn" onclick="modPass()">↪ Передать коллеге</button>
+   <button onclick="closeMod()">🫥 Скрыть</button>`;
+  return;
+ }
+ document.getElementById("modActions").innerHTML=`
+  <button class="goldbtn" onclick="modTake()">✅ Взять себе</button>
+  <button class="goldbtn" onclick="modPass()">↪ Передать коллеге</button>
+  <button onclick="closeMod()">🫥 Скрыть</button>`;
+}
+function modResolve(text){
+ const note=document.getElementById("modNote");
+ note.textContent=text;note.classList.add("show");note.style.display="block";
+ document.getElementById("modActions").innerHTML=`<button class="goldbtn" onclick="closeMod(true)">Готово ✅</button>`;
+}
+function modTake(){
+ if(!modCur||!current)return;
+ modResolve(`➜ Игрок забирает себе: «${modCur.t}». Ведущий применяет эффект в таблице.`);
+ active().played[current.key]=true;
+ renderBoard();persist();
+}
+function modPass(){
+ if(!modCur||!current)return;
+ showPrompt({title:"Передать модификатор",message:"Кому отдаём приколюшку?",input:true,value:"",okText:"Передать",onOk:name=>{
+   if(!name||!modCur||!current)return;
+   modResolve(`➜ Передано: ${name}. Ему достаётся «${modCur.t}». Ведущий применяет эффект в таблице.`);
+   active().played[current.key]=true;
+   renderBoard();persist();
+ }});
+}
+function closeMod(mark){
+ stopModSpin();stopModQTimer();
+ if(mark===true&&current)active().played[current.key]=true;
+ document.getElementById("modModal").classList.remove("open");
+ modCur=null;modSecret=null;renderBoard();persist();
+}
+
+/* --- Секретный вопрос внутри «Вопрос-секрета»: таймер 10 секунд --- */
+function stopModQTimer(){if(modQTimer){clearInterval(modQTimer);modQTimer=null}}
+function startModQTimer(){
+ stopModQTimer();
+ const t=document.getElementById("modTimerEl");
+ modLeft=10;
+ t.style.display="block";
+ t.classList.remove("zero");
+ const tick=()=>{
+  if(modLeft<=0){stopModQTimer();t.textContent="⏰ ВРЕМЯ!";t.classList.add("zero");return}
+  t.textContent="⏱ "+modLeft;modLeft--;
+ };
+ tick();
+ modQTimer=setInterval(tick,1000);
+}
+function startSecretQuestion(sq,sa){
+ modSecret={sq,sa};
+ const note=document.getElementById("modNote");
+ note.classList.remove("show");note.style.display="none";
+ const mt=document.getElementById("modTimerEl");
+ mt.style.display="none";mt.classList.remove("zero");
+ document.getElementById("modDesc").textContent="🔐 "+sq;
+ document.getElementById("modActions").innerHTML=`
+  <button class="goldbtn" onclick="revealSecretAnswer()">Показать ответ</button>
+  <button onclick="closeMod()">🫥 Скрыть</button>`;
+ startModQTimer();
+}
+function modLiveSecret(){
+ showPrompt({title:"Секретный вопрос",message:"Введи вопрос — игроки читают его с экрана:",input:true,value:"",okText:"Далее",onOk:sq=>{
+  if(!sq||!current)return;
+  showPrompt({title:"Ответ",message:"Теперь введи правильный ответ (игроки отвернулись):",input:true,value:"",okText:"Готово",onOk:sa=>{
+   if(!sa||!current)return;
+   startSecretQuestion(sq,sa);
+  }});
+ }});
+}
+function revealSecretAnswer(){
+ stopModQTimer();
+ if(!modSecret)return;
+ const note=document.getElementById("modNote");
+ note.textContent="Правильный ответ: "+modSecret.sa;
+ note.classList.add("show");note.style.display="block";
+ document.getElementById("modTimerEl").style.display="none";
+ document.getElementById("modActions").innerHTML=`
+  <button class="goldbtn" onclick="modSecretVerdict(true)">✅ Верно — +400</button>
+  <button class="goldbtn" onclick="modSecretVerdict(false)">❌ Неверно — −100</button>`;
+}
+function modSecretVerdict(correct){
+ if(!current)return;
+ modResolve(correct?"➜ Верный ответ! Ведущий начисляет +400 баллов.":"➜ Неверный ответ. Ведущий снимает 100 баллов.");
+ active().played[current.key]=true;
+ renderBoard();persist();
+}
+
+/* ============ РЕДАКТОР ============ */
+function toggleEditor(){editorOpen=!editorOpen;document.getElementById("editor").classList.toggle("open",editorOpen);if(editorOpen)loadEditor()}
+function loadEditor(){
+ const d=active().data;
+ document.getElementById("editionName").value=d.name;
+ document.getElementById("pointsInput").value=d.points.join(", ");
+ document.getElementById("categoriesEditor").innerHTML=d.categories.map((c,ci)=>`
+  <div class="cat-editor" data-ci="${ci}">
+   <div class="cat-title">
+     <input class="field cat-name" value="${esc(c.name)}">
+     <button class="small danger" onclick="removeCategory(${ci})">Удалить категорию</button>
+   </div>
+   ${d.points.map((p,qi)=>{
+     const q=c.questions[qi]||{q:"",a:"",img:"",type:""};
+     const type=q.type||"";
+     const typeSelect=`<label>Тип вопроса</label>
+       <select class="field q-type" data-qi="${qi}" onchange="changeType(this,${ci},${qi})">
+         <option value="" ${type===""?"selected":""}>Обычный</option>
+         <option value="roulette" ${type==="roulette"?"selected":""}>🎰 Рулетка (чёрное/красное/зеро)</option>
+         <option value="blitz" ${type==="blitz"?"selected":""}>⚡ Блитц (матрёшка из вопросов)</option>
+         <option value="modifier" ${type==="modifier"?"selected":""}>🎁 Модификатор (случайное событие)</option>
+       </select>`;
+     let left="",right="";
+     if(type==="blitz"){
+       const chain=(Array.isArray(q.chain)&&q.chain.length)?q.chain:[{q:"",a:""}];
+       left=`<div class="blitz-block" data-qi="${qi}">
+         <label>${p} · Вводная над блицем (необязательно)</label>
+         <input class="field b-intro" value="${esc(q.q||"")}" placeholder="⚡ 5 быстрых вопросов — отвечаем сходу!">
+         <label style="margin-top:8px">⏱ Секунд на вопрос (правило блица)</label>
+         <input class="field b-time" style="max-width:120px" value="${esc(String(q.time??12))}">
+         <label style="margin-top:10px">🪆 Вопросы блица — открываются по очереди</label>
+         ${chain.map((pr,i)=>`
+          <div class="b-pair">
+           <div class="q-editor">
+            <div><label>Вопрос ${i+1}</label><textarea class="field b-q">${esc(pr.q||"")}</textarea></div>
+            <div><label>Ответ ${i+1}</label><textarea class="field b-a">${esc(pr.a||"")}</textarea></div>
+           </div>
+           <button class="small danger" onclick="removeBlitzPair(${ci},${qi},${i})">✕ Убрать вопрос ${i+1}</button>
+          </div>`).join("")}
+         <button class="small goldbtn" onclick="addBlitzPair(${ci},${qi})" style="margin-top:9px">＋ Добавить вопрос блица</button>
+       </div>`;
+       right=typeSelect+`<p class="muted">Матрёшка: сначала игроки видят правила и кнопку «Начать», затем по таймеру открываются вопросы по одному. Блиц можно скрыть и вернуться позже — прогресс сохранится.</p>`;
+     }else if(type==="modifier"){
+       left=`<p class="muted">🎁 Случайное событие: крутится слово «МОДИФИКАТОР» — выпадает приколюшка (плюшка или подстава). Игрок берёт её себе или передаёт коллеге. Обычный вопрос сюда писать не нужно.</p>
+         <label style="margin-top:10px">🔐 Секретный вопрос — для приколюшки «Вопрос-секрет» (необязательно)</label>
+         <textarea class="field sq-text" data-qi="${qi}">${esc(q.sq||"")}</textarea>
+         <label>Ответ на секретный вопрос</label>
+         <textarea class="field sa-text" data-qi="${qi}">${esc(q.sa||"")}</textarea>
+         <p class="muted">Если вписан — при выпадении «Вопрос-секрета» вопрос появится с таймером 10 секунд: верно +400, неверно −100. Если не вписан — ведущий введёт его прямо в игре.</p>`;
+       right=typeSelect+`<p class="muted">Можно назначить на любые баллы — внутри будет случайный эффект.</p>`;
+     }else{
+       left=`<label>${p} · Вопрос</label><textarea class="field q-text" data-qi="${qi}">${esc(q.q)}</textarea>`;
+       right=`<label>Ответ</label><textarea class="field a-text" data-qi="${qi}">${esc(q.a)}</textarea>
+         <label>Ссылка на картинку</label><input class="field img-url" data-qi="${qi}" value="${esc(q.img||"")}" placeholder="https://...jpg">
+         ${typeSelect}`;
+     }
+     return `<div class="q-editor"><div>${left}</div><div>${right}</div></div>`;
+   }).join("")}
+  </div>`).join("");
+}
+function collectEditor(){
+ let pts=document.getElementById("pointsInput").value.split(",").map(x=>Number(x.trim())).filter(x=>Number.isFinite(x)&&x>0);
+ if(!pts.length)pts=[100,200,300,400];
+ const cats=[...document.querySelectorAll(".cat-editor")].map(el=>{
+  const name=el.querySelector(".cat-name").value.trim()||"Новая категория";
+  const qs=pts.map((_,qi)=>{
+   const type=el.querySelector(`.q-type[data-qi="${qi}"]`)?.value||"";
+   if(type==="blitz"){
+    const blk=el.querySelector(`.blitz-block[data-qi="${qi}"]`);
+    const chain=blk?[...blk.querySelectorAll(".b-pair")].map(pp=>({
+      q:pp.querySelector(".b-q")?.value||"",
+      a:pp.querySelector(".b-a")?.value||""
+    })):[{q:"",a:""}];
+    const tv=Number(blk?.querySelector(".b-time")?.value);
+    const time=Number.isFinite(tv)&&tv>0?Math.round(tv):12;
+    return {q:blk?.querySelector(".b-intro")?.value||"",a:"",img:"",type:"blitz",time,chain};
+   }
+   if(type==="modifier"){
+    return {q:"",a:"",img:"",type:"modifier",
+      sq:el.querySelector(`.sq-text[data-qi="${qi}"]`)?.value||"",
+      sa:el.querySelector(`.sa-text[data-qi="${qi}"]`)?.value||""};
+   }
+   return {
+    q:el.querySelector(`.q-text[data-qi="${qi}"]`)?.value||"",
+    a:el.querySelector(`.a-text[data-qi="${qi}"]`)?.value||"",
+    img:el.querySelector(`.img-url[data-qi="${qi}"]`)?.value.trim()||"",
+    type};
+  });
+  return {name,questions:qs};
+ });
+ return {name:document.getElementById("editionName").value.trim()||"Новый выпуск",points:pts,categories:cats};
+}
+function changeType(sel,ci,qi){
+ const d=collectEditor();
+ const q=d.categories[ci]?.questions[qi];if(!q)return;
+ const old=q.type;
+ q.type=sel.value;
+ if(q.type==="blitz"){if(!Array.isArray(q.chain)||!q.chain.length)q.chain=[{q:q.q||"",a:q.a||""}]}
+ else if(old==="blitz"){const c0=q.chain?.[0];q.q=c0?.q||q.q;q.a=c0?.a||"";delete q.chain}
+ if(q.type==="modifier"){q.q="";q.a="";q.img="";delete q.chain}
+ if(old==="modifier"&&q.type!=="modifier"){delete q.sq;delete q.sa}
+ active().data=d;loadEditor();
+}
+function addBlitzPair(ci,qi){
+ const d=collectEditor();const q=d.categories[ci]?.questions[qi];if(!q)return;
+ q.chain.push({q:"",a:""});active().data=d;loadEditor();
+}
+function removeBlitzPair(ci,qi,i){
+ const d=collectEditor();const q=d.categories[ci]?.questions[qi];if(!q)return;
+ if(q.chain.length>1)q.chain.splice(i,1);else q.chain=[{q:"",a:""}];
+ active().data=d;loadEditor();
+}
+function applyEditor(){active().data=collectEditor();active().played={};active().blitzProgress={};renderAll();document.getElementById("editor").classList.add("open");editorOpen=true}
+function saveEdition(){active().data=collectEditor();renderAll();document.getElementById("editor").classList.add("open");editorOpen=true}
+function addCategory(){const d=collectEditor();d.categories.push({name:"Новая категория",questions:d.points.map(()=>({q:"",a:"",img:"",type:""}))});active().data=d;loadEditor()}
+function removeCategory(ci){
+ showPrompt({title:"Удалить категорию?",message:"Все вопросы категории будут удалены.",input:false,okText:"Удалить",onOk:()=>{
+   const d=collectEditor();d.categories.splice(ci,1);active().data=d;active().played={};active().blitzProgress={};loadEditor();renderBoard();persist();
+ }});
+}
+function openNewEdition(){
+ showPrompt({title:"Новый выпуск",message:"Введите название.",input:true,value:"Выпуск № "+String(editions.length+1).padStart(2,"0"),okText:"Создать",onOk:name=>{
+   if(!name)return;const e={id:uid(),data:clone(starter),played:{}};e.data.name=name;editions.push(e);activeId=e.id;renderAll();
+ }});
+}
+function switchEdition(v){activeId=v;renderAll()}
+function copyEdition(){const e={id:uid(),data:clone(active().data),played:{}};e.data.name=active().data.name+" — копия";editions.push(e);activeId=e.id;renderAll()}
+function toggleFullscreen(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()}
+
+/* ============ МАССОВЫЙ ИМПОРТ ============ */
+function openImport(){document.getElementById("importModal").classList.add("open")}
+function closeImport(){document.getElementById("importModal").classList.remove("open")}
+
+function parseBulk(text){
+ const lines=text.split(/\r?\n/);
+ const cats=[];let cur=null;
+ for(const raw of lines){
+  const line=raw.trim();
+  if(!line)continue;
+  const catMatch=line.match(/^\[КАТЕГОРИЯ\]\s*(.+)$/i);
+  if(catMatch){cur={name:catMatch[1].trim(),questions:[]};cats.push(cur);continue}
+  if(!cur)continue;
+  const parts=line.split("|").map(s=>s.trim());
+  if(parts.length<2)continue;
+  const points=Number(parts[0]);if(!Number.isFinite(points))continue;
+  const type=(parts[4]||"").toLowerCase();
+  if(type==="blitz"){
+   const chain=(parts[2]||"").split(";;").map(s=>{const pr=s.split("::");return{q:(pr[0]||"").trim(),a:(pr[1]||"").trim()}}).filter(x=>x.q);
+   cur.questions.push({points,q:parts[1]||"",a:"",img:"",type:"blitz",time:12,chain});
+   continue;
+  }
+  cur.questions.push({
+    points,
+    q:parts[1]||"",
+    a:parts[2]||"",
+    img:parts[3]||"",
+    type:(type==="roulette"||type==="modifier")?type:""
+  });
+ }
+ const allPoints=[...new Set(cats.flatMap(c=>c.questions.map(q=>q.points)))].sort((a,b)=>a-b);
+ const finalCats=cats.map(c=>{
+   const qs=allPoints.map(p=>{
+     const found=c.questions.find(x=>x.points===p);
+     return found?{q:found.q,a:found.a,img:found.img,type:found.type||"",...(found.type==="blitz"?{chain:found.chain||[{q:"",a:""}]}:{})}:{q:"",a:"",img:"",type:""};
+   });
+   return {name:c.name,questions:qs};
+ });
+ return {name:"Импорт "+new Date().toLocaleString("ru-RU"),points:allPoints,categories:finalCats};
+}
+function runImport(asNew){
+ const text=document.getElementById("importArea").value;
+ if(!text.trim()){alert("Вставь текст вопросов.");return}
+ const data=parseBulk(text);
+ if(!data.categories.length){alert("Не удалось распознать ни одной категории. Проверь формат: [КАТЕГОРИЯ] Название");return}
+ if(asNew){
+   const e={id:uid(),data,played:{}};editions.push(e);activeId=e.id;
+ }else{
+   active().data=data;active().played={};active().blitzProgress={};
+ }
+ closeImport();renderAll();
+ if(!editorOpen)toggleEditor();
+}
+
+/* ============ ЭКСПОРТ / ИМПОРТ JSON ============ */
+function exportData(){
+ const payload={app:"battle20",version:3,editions,activeId,rank};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="battle20-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function importData(input){
+ const f=input.files?.[0];if(!f)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const p=JSON.parse(reader.result);
+   if(!p||!Array.isArray(p.editions)||!p.editions.length)throw new Error("bad");
+   showPrompt({title:"Импорт",message:"Текущие данные будут заменены.",input:false,okText:"Импортировать",onOk:()=>{
+     editions=p.editions;activeId=p.activeId&&editions.find(e=>e.id===p.activeId)?p.activeId:editions[0].id;
+     rank=Array.isArray(p.rank)?p.rank:[];
+     renderAll();persistRank();renderRank();
+   }});
+  }catch(e){showPrompt({title:"Ошибка",message:"Не удалось прочитать файл.",input:false,okText:"Понятно",onOk:()=>{}})}
+  input.value="";
+ };
+ reader.readAsText(f);
+}
+
+/* ============ ТУРНИРНАЯ ТАБЛИЦА ============ */
+function openRank(){document.getElementById("rankModal").classList.add("open");renderRank()}
+function closeRank(){document.getElementById("rankModal").classList.remove("open")}
+function rankSorted(){
+ const arr=rank.map((r,i)=>({...r,idx:i})).sort((a,b)=>b.score-a.score);
+ let place=0,prev=null;
+ arr.forEach((r,i)=>{if(prev===null||r.score!==prev){place=i+1;prev=r.score}r.place=place});
+ return arr;
+}
+function renderRank(){
+ const body=document.getElementById("rankBody");
+ if(!rank.length){body.innerHTML='<div class="rank-empty">Пока нет участников.</div>';return}
+ body.innerHTML=`<table class="rank-table">
+  <thead><tr><th style="text-align:center">Место</th><th>Имя</th><th style="text-align:center">Очки</th><th></th></tr></thead>
+  <tbody>${
+   rankSorted().map(r=>{
+     const medal=r.place===1?"🥇":r.place===2?"🥈":r.place===3?"🥉":"";
+     const cls=r.place===1?"gold":r.place===2?"silver":r.place===3?"bronze":"";
+     return `<tr class="${cls}">
+       <td class="pos">${r.place} ${medal}</td>
+       <td><input value="${esc(r.name)}" oninput="updateRankName(${r.idx},this.value)" placeholder="Имя"></td>
+       <td class="score"><input class="score-input" type="number" value="${Number(r.score)||0}" oninput="updateRankScore(${r.idx},this.value)"></td>
+       <td style="text-align:center"><button class="small danger" onclick="removeRankRow(${r.idx})">✕</button></td>
+     </tr>`;
+   }).join("")
+  }</tbody></table>`;
+}
+function addRankRow(){rank.push({name:"",score:0});persistRank();renderRank()}
+function updateRankName(i,v){if(rank[i]){rank[i].name=v;persistRank()}}
+function updateRankScore(i,v){if(rank[i]){rank[i].score=Number(v)||0;persistRank();renderRank()}}
+function removeRankRow(i){if(rank[i]){rank.splice(i,1);persistRank();renderRank()}}
+function resetRank(){showPrompt({title:"Сбросить таблицу?",message:"Все имена и очки будут удалены.",input:false,okText:"Сбросить",onOk:()=>{rank=[];persistRank();renderRank()}})}
+
+function copyRankToChat(){
+ const arr=rankSorted();
+ if(!arr.length){alert("Таблица пуста.");return}
+ const lines=arr.map(r=>{
+   const medal=r.place===1?"🥇":r.place===2?"🥈":r.place===3?"🥉":`${r.place}.`;
+   return `${medal} ${r.name||"Без имени"} — ${r.score}`;
+ });
+ const text="🏆 Итоги викторины:\n"+lines.join("\n");
+ if(navigator.clipboard?.writeText){
+   navigator.clipboard.writeText(text).then(
+     ()=>alert("Итоги скопированы в буфер. Вставьте в чат."),
+     ()=>fallbackCopy(text)
+   );
+ }else fallbackCopy(text);
+}
+function fallbackCopy(text){
+ const ta=document.createElement("textarea");
+ ta.value=text;document.body.appendChild(ta);ta.select();
+ try{document.execCommand("copy");alert("Итоги скопированы в буфер.")}catch(e){alert("Не удалось скопировать. Текст:\n\n"+text)}
+ ta.remove();
+}
+
+/* ============ УНИВЕРСАЛЬНАЯ МОДАЛКА ============ */
+function showPrompt(opts){
+ promptState=opts;
+ document.getElementById("promptTitle").textContent=opts.title||"";
+ document.getElementById("promptMessage").textContent=opts.message||"";
+ const inp=document.getElementById("promptInput");
+ if(opts.input){inp.style.display="block";inp.value=opts.value||"";setTimeout(()=>inp.focus(),50)}else{inp.style.display="none";inp.value=""}
+ document.getElementById("promptOk").textContent=opts.okText||"ОК";
+ document.getElementById("promptModal").classList.add("open");
+}
+function confirmPrompt(){const s=promptState;if(!s)return;const val=document.getElementById("promptInput").value;document.getElementById("promptModal").classList.remove("open");promptState=null;s.onOk?.(val)}
+function cancelPrompt(){document.getElementById("promptModal").classList.remove("open");promptState=null}
+
+init();
+</script>
+</body></html>
