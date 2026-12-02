@@ -100,6 +100,7 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
 .hero .chips{justify-content:center;margin-top:30px}
 .mouse{width:26px;height:42px;border:2px solid rgba(255,255,255,.35);border-radius:14px;position:absolute;bottom:64px;left:50%;transform:translateX(-50%)}
 .mouse::after{content:'';position:absolute;left:50%;top:8px;width:4px;height:9px;border-radius:3px;background:var(--yel);transform:translateX(-50%);animation:wheel 1.6s infinite}
+.fhint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.38);white-space:nowrap}
 @keyframes wheel{0%{opacity:1;top:8px}70%{opacity:0;top:22px}100%{opacity:0;top:8px}}
 /* ==== ЦЕЛИ ==== */
 .goal{justify-content:center}
@@ -158,6 +159,7 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
     <span class="chip org">Цель 3 · Гамма</span><span class="chip warn">Цель 2 · УТО</span><span class="chip good">Цель 1 · Сток</span>
   </div>
   <div class="mouse"></div>
+  <div class="fhint rv" style="--d:.55s">Для полноэкранного режима щёлкните 2 раза левой кнопкой мыши · выход — Esc</div>
   <div class="foot"><span>Итоги года 2026</span><span class="fnum"></span></div>
 </section>
 
@@ -224,7 +226,9 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
   <div class="cols2">
     <div class="col rv-l rv" style="--d:.18s">
       <div class="leg"><span><i style="background:#ffc400"></i>2026</span><span class="dsh" style="color:#5aa2ff"><i></i>2025</span></div>
-      <div class="chart" data-chart="obor"></div>
+      <div class="chart" data-chart="obor" style="min-height:340px"></div>
+      <div class="quote rv" style="--d:.3s;margin-top:10px">Сезонная волна: <b>пик в феврале (193 дн)</b> — зимний несезон сада, минимум <b>80 дн в июне</b>. Кластер очень зависит от погоды — это влияет на продаваемость.</div>
+      <div class="chips rv" style="--d:.34s"><span class="chip">Для сравнения · <b>Кластер Ростов</b> (ранги): магазин <b>7</b> — <b>66</b> · магазин <b>94</b> — <b>76</b> · магазин <b>14</b> — <b>96</b></span></div>
     </div>
     <div class="col rv-r rv" style="--d:.26s">
       <div class="grid3">
@@ -244,8 +248,6 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
         <span class="chip">008: запас <b style="color:var(--org)">+14 дн</b>, место хуже на 64</span>
         <span class="chip">092: запас <b>−1 дн</b>, место хуже на 36</span>
       </div>
-      <div class="chips rv" style="--d:.34s"><span class="chip">Для сравнения · <b>Кластер Ростов</b> (ранги): магазин <b>7</b> — <b>66</b> · магазин <b>94</b> — <b>76</b> · магазин <b>14</b> — <b>96</b></span></div>
-      <div class="quote rv" style="--d:.34s">Сезонная волна: <b>пик в феврале (193 дн)</b> — зимний несезон сада, минимум <b>80 дн в июне</b>. Кластер очень зависит от погоды — это влияет на продаваемость.</div>
       <div class="chips rv" style="--d:.4s"><span class="chip good">🤝 Обмен практиками: методика STOCKWISE и портала передана коллегам из <b>Ростова, Воронежа, Екатеринбурга, Челябинска</b></span></div>
     </div>
   </div>
@@ -264,7 +266,7 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
         <span class="chip good">Краснодар: 30,56% → 29,6% (−0,96 п.п.) — цель &lt;30% выполнена</span>
         <span class="chip">Ранги 2026: 008 — 63 (39) · 092 — 82 (43) · 147 — 68 (50)</span>
       </div>
-      <div class="quote rv" style="--d:.36s"><b>МС &lt; 30% — выполнено: 29,6%</b> (было 30,56%). Ранги ниже прошлогодних — общий уровень сети растёт. Зона формирования МС — подотделы <b>950–955</b> (бассейны и отдых) — приоритет 2027.</div>
+      <div class="quote rv" style="--d:.36s"><b>МС &lt; 30% — выполнено: 29,6%</b> (было 30,56%).</div>
     </div>
     <div class="col rv-r rv" style="--d:.26s">
       <div class="grid2" style="flex:1">
@@ -300,7 +302,7 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
       <div class="chart" data-chart="tcA"></div>
       <div class="chips" style="font-size:12.5px">
         <span class="chip good">Краснодар: <b>23,5%</b> (−2,3 п.п.)</span>
-        <span class="chip">Лидеры: 69 · 147 · 92 · 008</span>
+        <span class="chip">Лидеры: 69 · 147 · 92</span>
         <span class="chip bad">Флоп: 7, 8, 21</span>
       </div>
     </div>
@@ -430,9 +432,9 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
 </section>
 
 <!-- 11. ВОЗВРАТЫ · ДОВЕРИЕ АЛМАЗ -->
-<section class="slide" data-t="Возвраты · Доверие Алмаз">
-  <div class="head"><span class="kick rv">Цель 1 · Возврат товара · Доверие Алмаз</span><h2 class="tt rv" style="--d:.06s">Возвраты · Доверие Алмаз</h2>
-  <div class="sub rv" style="--d:.12s">Возвраты 2026 · доверие по месяцам для Краснодара (сводная статистика Алмаз)</div></div>
+<section class="slide" data-t="Работа с возвратами">
+  <div class="head"><span class="kick rv">Цель 1 · Работа с возвратами</span><h2 class="tt rv" style="--d:.06s">Возвраты товара: 2026</h2>
+  <div class="sub rv" style="--d:.12s">Общая сумма возврата Краснодар 26г — 6 259 165 ₽ · структура по магазинам</div></div>
   <div class="cols2">
     <div class="col rv-l rv" style="--d:.18s">
       <div class="grid2">
@@ -445,23 +447,44 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
           <div class="row"><span class="nm">092 Краснодар 3</span><span class="vl">1 738 878</span></div>
           <div class="row"><span class="nm">147 Краснодар 2</span><span class="vl">3 149 022</span></div>
         </div>
-        <div class="sm">Наибольшая сумма — <b>147 Краснодар 2</b> (3 149 022 ₽)</div></div>
-      <div class="card" style="--d:.1s"><h4>Доверие Алмаз — годовые</h4>
+        <div class="sm">Наибольшая сумма — <b>147 Краснодар 2</b> (3 149 022 ₽ — половина возврата кластера)</div></div>
+    </div>
+    <div class="col rv-r rv" style="--d:.26s">
+      <div class="card" style="padding:14px 16px"><h4>Структура возврата по магазинам</h4>
+        <div class="chart" data-chart="vosvrB" style="height:280px"></div></div>
+      <div class="chips">
+        <span class="chip">147 — <b>50,3%</b> возврата кластера</span>
+        <span class="chip">092 — <b>27,8%</b></span>
+        <span class="chip">008 — <b>21,9%</b></span>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Итоги года 2026 · Отдел САД</span><span class="fnum"></span></div>
+</section>
+
+<!-- 11b. ДОВЕРИЕ АЛМАЗ -->
+<section class="slide" data-t="Доверие Алмаз">
+  <div class="head"><span class="kick rv">Цель 1 · Доверие Алмаз</span><h2 class="tt rv" style="--d:.06s">Доверие Алмаз: 2026</h2>
+  <div class="sub rv" style="--d:.12s">Автозаказы поставщиков + артикулы без изменений · норматив &gt;68% (сводная статистика Алмаз)</div></div>
+  <div class="cols2">
+    <div class="col rv-l rv" style="--d:.18s">
+      <div class="card"><h4>Доверие Алмаз — годовые</h4>
         <div class="rows" style="margin-top:4px">
           <div class="row"><span class="nm">008 Краснодар 1</span><span class="vl" style="color:var(--grn)">71%</span></div>
           <div class="row"><span class="nm">092 Краснодар 3</span><span class="vl" style="color:var(--grn)">70%</span></div>
           <div class="row"><span class="nm">147 Краснодар 2</span><span class="vl" style="color:var(--grn)">69%</span></div>
         </div>
         <div class="sm">Норматив &gt;68% выполнен всеми магазинами</div></div>
-    </div>
-    <div class="col rv-r rv" style="--d:.26s">
-      <div class="leg"><span><i style="background:#1f9d55"></i>Автозаказы поставщиков</span><span><i style="background:#8fdc9c"></i>Артикулы без изменений</span><span>цель &gt;68%</span></div>
-      <div class="chart" data-chart="dover"></div>
-      <div class="chips">
+      <div class="chips" style="margin-top:10px">
         <span class="chip good">58% → 95% за год</span>
         <span class="chip good">цель 68% — стабильно выше с мая</span>
         <span class="chip">ноя: автозаказы 93% + без изменений 2%</span>
       </div>
+    </div>
+    <div class="col rv-r rv" style="--d:.26s">
+      <div class="leg"><span><i style="background:#1f9d55"></i>Автозаказы поставщиков</span><span><i style="background:#8fdc9c"></i>Артикулы без изменений</span><span>цель &gt;68%</span></div>
+      <div class="chart" data-chart="dover"></div>
+      <div class="chips"></div>
     </div>
   </div>
   <div class="foot"><span>Итоги года 2026 · Отдел САД</span><span class="fnum"></span></div>
@@ -542,7 +565,6 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
       </details>
       <div class="chips rv" style="--d:.36s">
         <span class="chip good">Полив, Насосы, Техника, Мебель, Отдых — Краснодар лучше страны по всем подотделам</span>
-        <span class="chip bad">Техника 7,61% — хуже региона (8,52 у региона ниже) — фокус 2027</span>
       </div>
     </div>
     <div class="col rv-r rv" style="--d:.26s">
@@ -812,22 +834,22 @@ h2.tt{font-size:clamp(24px,3.1vw,42px);font-weight:800;margin:6px 0 2px;letter-s
   <div class="head"><span class="kick rv">Планы</span><h2 class="tt rv" style="--d:.06s">ИПР 2027: развивающие действия</h2>
   <div class="sub rv" style="--d:.12s">Две компетенции в развитии · действие — «Реализация проекта» · срок — 12 месяцев (весь 2027 год)</div></div>
   <div class="grid2" style="flex:1;align-content:stretch">
-    <div class="card rv" style="display:flex;flex-direction:column;gap:10px"><h4>🤝 Компетенция 1 · Обратная связь</h4>
-      <div class="big" style="font-size:clamp(19px,1.8vw,26px)">Другое взаимодействие с опытными людьми</div>
-      <div class="sm" style="font-size:14.5px;line-height:1.6"><b style="color:var(--tx)">Что делаю:</b> практикуюсь давать обратную связь. Ежемесячные выступления перед командой (СТМ / ЛЦ / НК / сплит-корзины). После каждого выступления — короткая ОС от руководителя и одного опытного коллеги: «Что улучшить?»</div>
+    <div class="card rv" style="display:flex;flex-direction:column;gap:10px"><h4>🤝 Компетенция 1 · Сотрудничество</h4>
+      <div class="big" style="font-size:clamp(19px,1.8vw,26px)">Обучение новых МТЗ</div>
+      <div class="sm" style="font-size:14.5px;line-height:1.6"><b style="color:var(--tx)">Что делаю:</b> вводные обучения для новых МТЗ, ежемесячные разборы кейсов, ОС после каждого цикла адаптации.</div>
       <div class="chips" style="margin-top:auto">
-        <span class="chip good"><b>≥6</b> коротких бесед-ОС за год</span>
-        <span class="chip good">ОС от <b>2</b> коллег по итогам года</span>
-        <span class="chip">Помогает: Екатерина Строгина</span>
+        <span class="chip good"><b>28</b> обучающих сессий за год</span>
+        <span class="chip good"><b>≥2</b> новых МТЗ доведены до самостоятельной работы</span>
+        <span class="chip">ОС раз в полугодие</span>
       </div></div>
     <div class="card rv" style="--d:.12s;display:flex;flex-direction:column;gap:10px"><h4>📈 Компетенция 2 · Ориентация на непрерывное улучшение</h4>
       <div class="big" style="font-size:clamp(19px,1.8vw,26px)">Развитие портала и ИИ-сценариев</div>
-      <div class="sm" style="font-size:14.5px;line-height:1.6"><b style="color:var(--tx)">Что делаю:</b> самостоятельно вношу изменения в портал (структура, навигация, контент, автоматизация). Каждое изменение — привязано к конкретной проблеме пользователя («убрал лишний клик — быстрее переход к сток-листу»). Эффект замеряю через Яндекс.Метрику (целевое действие, глубина просмотра, отказы). Готов делиться методикой ведения портала с другими подразделениями. Плюс: гайд по внедрению (обещание из ИПР-2026), ≥2 подразделения/магазина, ≥3 ИИ-сценария с замером эффекта.</div>
+      <div class="sm" style="font-size:14.5px;line-height:1.6"><b style="color:var(--tx)">Что делаю:</b> написать гайд по внедрению портала/приложения (выполнение обещания из ИПР-2026), подключить ≥2 подразделения/магазина, внедрить ≥3 ИИ-сценария (прогноз спроса, черновики отчётов, автосводки) с замером эффекта. ОС от пользователей раз в полугодие.</div>
       <div class="chips" style="margin-top:auto">
         <span class="chip good">Гайд опубликован</span>
         <span class="chip good"><b>2</b> подразделения работают с инструментом</span>
         <span class="chip good"><b>3</b> ИИ-сценария с замером экономии времени</span>
-        <span class="chip"><b>6+</b> улучшений за год</span>
+        <span class="chip good"><b>6+</b> улучшений за год</span>
       </div></div>
   </div>
   <div class="foot"><span>Итоги года 2026 · Отдел САД</span><span class="fnum"></span></div>
@@ -1202,6 +1224,10 @@ const CHARTS={
       {color:'#5aa2ff',v:[182,172,156],fmt:v=>fr(v,1)},
       {color:'#ffc400',v:[153,155,159],fmt:v=>fr(v,1)}
     ],yMin:120,yMax:200,yFmt:v=>fr(Math.round(v))}),
+  vosvrB:b=>renderBars(b,{labels:['147','092','008'],
+    series:[
+      {color:'#ffc400',v:[3.15,1.74,1.37],fmt:v=>fr(v,2)}
+    ],yMax:3.5,yMin:0,yFmt:v=>fr(Math.round(v))}),
   obor:b=>renderLine(b,{labels:MONTHS,yMin:60,yMax:205,
     series:[
       {color:'#ffc400',v:[129,193,120,96,89,80,81,104,116,135,132,null],lab:true,labPos:'top',labEvery:1,w:3.6},
@@ -1350,6 +1376,23 @@ addEventListener('scroll',()=>{
   const h=document.documentElement;
   $('#prog').style.width=(h.scrollTop/Math.max(h.scrollHeight-h.clientHeight,1)*100)+'%';
 },{passive:true});
+// ПОЛНОЭКРАННЫЙ РЕЖИМ: двойной клик по титульному слайду, выход — Esc
+document.querySelectorAll('.hero, .slide')[0] && (function(){
+  var hero = document.querySelector('.hero');
+  if (hero && hero.addEventListener) {
+    hero.addEventListener('dblclick', function () {
+      if (!document.fullscreenElement) {
+        var r = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+        if (r) { try { r.call(document.documentElement); } catch (e) {} }
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+    });
+  }
+})();
 </script>
 </body>
 </html>
