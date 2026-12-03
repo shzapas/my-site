@@ -1358,7 +1358,7 @@
 <body>
 <div class="app-container" id="appContainer">
     <div class="header">
-        <h1>📊 STOCKWISE <small>Умный анализ запасов</small> <span style="font-size:0.55em;background:#1B5E20;color:#fff;border-radius:10px;padding:2px 10px;vertical-align:middle">v2.13.3</span></h1>
+        <h1>📊 STOCKWISE <small>Умный анализ запасов</small> <span style="font-size:0.55em;background:#1B5E20;color:#fff;border-radius:10px;padding:2px 10px;vertical-align:middle">v2.13.4</span></h1>
         <div class="header-controls">
             <button id="helpToggleBtn" class="help-toggle-btn">❓ Инструкция</button>
             <button id="themeToggleBtn" class="theme-toggle-btn">🌙 Тёмная</button>
@@ -4751,10 +4751,12 @@ function calculateRow(gammaItem) {
 
     let maxMinValue = 0;
     let maxMinType = "";
+    let maxMinEndDate = null; // 🆕 v2.13.4: срок действия наибольшего мина
     for (const min of allMinData) {
         if (min.count > maxMinValue) {
             maxMinValue = min.count;
             maxMinType = min.type;
+            maxMinEndDate = min.endDate || null;
         }
     }
 
@@ -4782,7 +4784,12 @@ function calculateRow(gammaItem) {
     }
 
         const displayName = MIN_TYPE_TO_DISPLAY[maxMinType] || maxMinType;
-    const naibolshiyRezervMin = maxMinValue > 0 ? `${displayName} (${maxMinValue})` : "";
+    // 🆕 v2.13.4: срок действия мина — «441 ПМ (23) (до 02.03.2027)»
+    let maxMinEndStr = "";
+    if (maxMinEndDate) {
+        maxMinEndStr = String(maxMinEndDate.getDate()).padStart(2, '0') + '.' + String(maxMinEndDate.getMonth() + 1).padStart(2, '0') + '.' + maxMinEndDate.getFullYear();
+    }
+    const naibolshiyRezervMin = maxMinValue > 0 ? `${displayName} (${maxMinValue})` + (maxMinEndStr ? ` (до ${maxMinEndStr})` : "") : "";
     const naibolshiyRezervMinNumber = maxMinValue;
 
     const activeMin = getActiveMinData(store, artikul);
@@ -9877,6 +9884,7 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('🆕 v2.13.1: "Получатель" на вкладке ПУТО/УТО синхронизируется с фильтром магазина сразу');
     console.log('🆕 v2.13.1: новая вкладка "🔁 МС/ТС" — обмен мёртвым/токсичным стоком между магазинами (замена макроса); «➕» добавляет в общую заявку ПУТО/УТО');
     console.log('🛠 v2.13.3: багфикс «Мин» — целевой день = ЗАВТРА с перескоком через выходные (в пт/сб ищем ПН, а не СБ/ВС); матчатся любые сочетания дней из отчёта («СР», «ПН,СР», «ПН,СР,ПТ», «ВТ,ЧТ» …); регистронезависимо; повторный клик по чипу пересчитывает список');
+    console.log('🆕 v2.13.4: «Наибольший резерв MIN» показывает срок действия мина — «441 ПМ (23) (до 02.03.2027)»; голубая подсветка признака ПУТО = 1 в основной таблице; в МС/ТС колонки переименованы (остаток/покрытие получателя + будущий сток «после: N шт»); исправлена ошибка sum is not defined');
     console.log('🆕 v2.4: "Наименование" компактнее (0.55rem, max 190px, обрезка с ...)');
     console.log('🆕 v2.4: Ускорение фильтрации — debounce 150мс, прогресс-бар 5→25→35→65→80→100%, кэш DOM');
 });
