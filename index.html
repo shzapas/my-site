@@ -1358,7 +1358,7 @@
 <body>
 <div class="app-container" id="appContainer">
     <div class="header">
-        <h1>📊 STOCKWISE <small>Умный анализ запасов</small> <span style="font-size:0.55em;background:#1B5E20;color:#fff;border-radius:10px;padding:2px 10px;vertical-align:middle">v2.13.4</span></h1>
+        <h1>📊 STOCKWISE <small>Умный анализ запасов</small> <span style="font-size:0.55em;background:#1B5E20;color:#fff;border-radius:10px;padding:2px 10px;vertical-align:middle">v2.14 🎄</span></h1>
         <div class="header-controls">
             <button id="helpToggleBtn" class="help-toggle-btn">❓ Инструкция</button>
             <button id="themeToggleBtn" class="theme-toggle-btn">🌙 Тёмная</button>
@@ -2105,20 +2105,61 @@
                             <input type="number" id="minLead" value="14" min="0" max="365" style="width:58px; padding:3px 6px; border-radius:10px; border:1px solid var(--input-border); margin-left:4px;">
                         </label>
                     </div>
+                    <div style="font-weight:700; font-size:0.72rem; color:var(--text-secondary); margin:10px 0 6px;">📅 Даты действия минов по типам — попадают в колонки «Действует с/по» шаблона MIN</div>
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:6px;">
+                        <div style="display:flex; align-items:center; gap:8px; background:var(--bg-secondary); border:1px solid var(--input-border); border-radius:10px; padding:5px 10px;">
+                            <span style="background:#fbc02d; color:#3e2723; font-weight:800; border-radius:10px; padding:2px 9px; font-size:0.62rem;">441</span>
+                            <label style="font-size:0.6rem; display:flex; align-items:center; gap:4px;">С <input type="date" id="minExpFrom_441" onchange="setMinTypeDate('441','from',this.value)" style="padding:2px 4px; font-size:0.58rem; border:1px solid var(--input-border); border-radius:6px; background:var(--input-bg); color:inherit;"></label>
+                            <label style="font-size:0.6rem; display:flex; align-items:center; gap:4px;">ДО <input type="date" id="minExpTo_441" onchange="setMinTypeDate('441','to',this.value)" style="padding:2px 4px; font-size:0.58rem; border:1px solid var(--input-border); border-radius:6px; background:var(--input-bg); color:inherit;"></label>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px; background:var(--bg-secondary); border:1px solid var(--input-border); border-radius:10px; padding:5px 10px;">
+                            <span style="background:#ffa726; color:#3e2723; font-weight:800; border-radius:10px; padding:2px 9px; font-size:0.62rem;">500</span>
+                            <label style="font-size:0.6rem; display:flex; align-items:center; gap:4px;">С <input type="date" id="minExpFrom_500" onchange="setMinTypeDate('500','from',this.value)" style="padding:2px 4px; font-size:0.58rem; border:1px solid var(--input-border); border-radius:6px; background:var(--input-bg); color:inherit;"></label>
+                            <label style="font-size:0.6rem; display:flex; align-items:center; gap:4px;">ДО <input type="date" id="minExpTo_500" onchange="setMinTypeDate('500','to',this.value)" style="padding:2px 4px; font-size:0.58rem; border:1px solid var(--input-border); border-radius:6px; background:var(--input-bg); color:inherit;"></label>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px; background:var(--bg-secondary); border:1px solid var(--input-border); border-radius:10px; padding:5px 10px;">
+                            <span style="background:#66bb6a; color:#1b5e20; font-weight:800; border-radius:10px; padding:2px 9px; font-size:0.62rem;">401</span>
+                            <label style="font-size:0.6rem; display:flex; align-items:center; gap:4px;">С <input type="date" id="minExpFrom_401" onchange="setMinTypeDate('401','from',this.value)" style="padding:2px 4px; font-size:0.58rem; border:1px solid var(--input-border); border-radius:6px; background:var(--input-bg); color:inherit;"></label>
+                            <label style="font-size:0.6rem; display:flex; align-items:center; gap:4px;">ДО <input type="date" id="minExpTo_401" onchange="setMinTypeDate('401','to',this.value)" style="padding:2px 4px; font-size:0.58rem; border:1px solid var(--input-border); border-radius:6px; background:var(--input-bg); color:inherit;"></label>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px; background:var(--bg-secondary); border:1px solid var(--input-border); border-radius:10px; padding:5px 10px;">
+                            <span style="background:#90a4ae; color:#263238; font-weight:800; border-radius:10px; padding:2px 9px; font-size:0.62rem;">902</span>
+                            <label style="font-size:0.6rem; display:flex; align-items:center; gap:4px;">С <input type="date" id="minExpFrom_902" onchange="setMinTypeDate('902','from',this.value)" style="padding:2px 4px; font-size:0.58rem; border:1px solid var(--input-border); border-radius:6px; background:var(--input-bg); color:inherit;"></label>
+                            <label style="font-size:0.6rem; display:flex; align-items:center; gap:4px;">ДО <input type="date" id="minExpTo_902" onchange="setMinTypeDate('902','to',this.value)" style="padding:2px 4px; font-size:0.58rem; border:1px solid var(--input-border); border-radius:6px; background:var(--input-bg); color:inherit;"></label>
+                        </div>
+                    </div>
                     <div class="info-note" style="margin-top:6px;">
                         Логика: MIN 441 = вместимость × % полки. MIN 500 = продажи в день × дней (× сезонность × пики). Для статусов 20/80 и Бест — свой срок «20/80 и BEST».
                         Если продаж нет — рекомендация «снять MIN». Тип 441 выбирается, когда хватает полки, иначе 500.
                         🚚 «Учитывать запас и срок поставки»: если (запас + в пути) покрывает продажи дольше, чем срок подвоза + срок MIN, — MIN не нужен (избыток), рекомендация не меняет текущее значение.
+                        📅 <b>Даты действия (v2.13.7):</b> если ничего не менять — всё ставится автоматически (С — сегодня; ДО: 441 → 31.12.2049, 401 → С + 1 мес, 500/902 → С + 140 дн). При смене «С» дата «ДО» пересчитывается автоматически по правилу типа, а календарь «ДО» не даёт поставить дальше максимума (для 500/902 — С + 140 дн, для 401 — С + 1 мес, для 441 — 31.12.2049). Уменьшить «ДО» можно вручную, увеличить — нет.
                     </div>
                 </div>
 
                 <div id="minCalcSummary" class="stats-badge" style="display:none;"></div>
                 <div id="minStoreSummary" class="stats-badge" style="display:none;"></div>
 
+                <!-- 📥 v2.13.5: каскад-панель «Выгрузка минимумов» — как в эталонном инструменте -->
+                <details id="minExportPanel" style="margin:8px 0; border:1px solid var(--input-border); border-radius:12px; background:var(--bg-card); overflow:hidden;">
+                    <summary style="cursor:pointer; font-weight:800; font-size:0.8rem; padding:10px 14px; background:linear-gradient(135deg,#fff8e1,#ffe082); list-style:none; display:flex; align-items:center; gap:8px; user-select:none;">
+                        <span style="font-size:1rem;">📥</span>
+                        <span>Выгрузка минимумов <span style="font-weight:400; font-size:0.62rem; color:var(--text-secondary); margin-left:6px;">Изменённые позиции</span></span>
+                        <span style="margin-left:auto; font-size:0.7rem;">▼</span>
+                    </summary>
+                    <div style="padding:10px 14px;">
+                        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+                            <span style="display:inline-flex; align-items:center; gap:4px; background:var(--bg-secondary); border:1px solid var(--input-border); border-radius:10px; padding:4px 10px; font-size:0.65rem;">Изменённые минимумы: <b id="minExportCount">0</b></span>
+                            <button class="export-btn" onclick="resetMinExportDates()" title="Вернуть даты типов к значениям по умолчанию">🧹 Очистить</button>
+                            <button class="btn-export-all" onclick="exportMinTemplate()" style="background:#ffe082; color:#5d4037;" title="Сформировать шаблон минов: позиции из рекомендаций + выбранные даты">📤 Выгрузить</button>
+                        </div>
+                        <div style="font-size:0.55rem; color:var(--text-secondary);">📅 Даты действия С/ДО по типам мина (441/500/401/902) задаются в панели <b>«🎯 Настройки рекомендаций MIN»</b> выше — там же автоправила (441 → 31.12.2049; 401 → С + 1 мес; 500/902 → С + 140 дн, дальше календарь не даёт). Значения «-1» (снять MIN) выгружаются с проставленными датами этого типа. Счётчик — сколько строк попадёт в шаблон (рекомендации с изменениями).</div>
+                    </div>
+                </details>
+
                 <div class="analytics-section">
                     <h4>🎯 Рекомендации по MIN
                         <div class="section-actions">
-                            <button class="btn-export-all" onclick="exportMinTemplate()">📤 Выгрузить шаблон</button>
+                            <!-- 📥 v2.13.5: выгрузка переехала в каскад-панель «Выгрузка минимумов» выше -->
                         </div>
                     </h4>
                     <div id="minTypeFilter" style="display:flex; gap:6px; margin:0 0 8px; flex-wrap:wrap;">
@@ -2142,7 +2183,7 @@
                             <tbody id="minRecBody"></tbody>
                         </table>
                     </div>
-                    <div class="info-note" style="margin-top:4px;">Кнопка «✅» записывает рекомендацию как правку — она попадёт в «ВЫГРУЗИТЬ MIN Custom». 🚚 <b>Связка с ПУТО/УТО:</b> если артикул стоит в заявке на трансфер, строка подсвечивается голубым — MIN, возможно, не нужен. Подсветка появляется после «🧮 РАССЧИТАТЬ» на вкладке ПУТО/УТО (заявка хранится до очистки). «≈ N дн» в колонке Кол-во — на сколько дней продаж хватит рекомендуемого MIN.</div>
+                    <div class="info-note" style="margin-top:4px;">Кнопка «✅» записывает рекомендацию как правку — она попадёт в «ВЫГРУЗИТЬ MIN Custom». 🚚 <b>Связка с ПУТО/УТО:</b> если артикул стоит в заявке на трансфер, строка подсвечивается голубым — MIN, возможно, не нужен. Подсветка появляется после «🧮 РАССЧИТАТЬ» на вкладке ПУТО/УТО (заявка хранится до очистки). «≈ N дн» в колонке Кол-во — на сколько дней продаж хватит рекомендуемого MIN. 📅 <b>Даты С / ДО (v2.13.7):</b> построчная колонка дат убрана — даты действия задаются один раз по типам мина (441/500/401/902) в панели «🎯 Настройки рекомендаций MIN» и автоматически попадают в «Действует с/по» шаблона; без изменений всё считается как раньше (С — сегодня; ДО: 441 → 31.12.2049, 401 → С + 1 мес, 500/902 → С + 140 дн, дальше календарь не даёт).</div>
                 </div>
             </div>
             <div id="tab-transfer" class="tab-content">
@@ -2203,6 +2244,15 @@
                         <label style="font-size:0.65rem;">Локальная группа
                             <input type="text" id="trLocalGroup" value="8, 92, 147, 165, 258" style="width:150px; padding:3px 6px; border-radius:10px; border:1px solid var(--input-border); margin-left:4px;">
                         </label>
+                        <label class="filter-checkbox" style="margin:0;" title="Включить в расчёт кандидатов с УТО > 0 (факт упущенной выручки из отчёта)">
+                            <input type="checkbox" id="trUseUto" checked> УТО
+                        </label>
+                        <label class="filter-checkbox" style="margin:0;" title="Включить в расчёт кандидатов с признаком ПУТО = 1 (потенциальный УТО)">
+                            <input type="checkbox" id="trUsePuto" checked> ПУТО
+                        </label>
+                        <label class="filter-checkbox" style="margin:0;" title="Показывать УТО/ПУТО-позиции с остатком 0 (ждать поставки бессмысленно — закрываем трансфером с другого магазина). Если донора со свободным остатком сейчас нет, строка всё равно отображается с прочерком в колонках донора.">
+                            <input type="checkbox" id="trShowZero" checked> Показывать остаток 0
+                        </label>
                         <label class="filter-checkbox" style="margin:0;">
                             <input type="checkbox" id="trOnlyLocal"> Только локальные доноры
                         </label>
@@ -2243,7 +2293,8 @@
                                     <th data-k="art" title="Артикул">Артикул</th>
                                     <th data-k="name" title="Наименование">Наименование</th>
                                     <th data-k="gamma" title="Гамма товара">Гамма</th>
-                                    <th data-k="uto" title="УТО+ПУТО, руб.">УТО+ПУТО ₽</th>
+                                    <th data-k="uto" title="УТО, руб. — уже упущенная выручка (факт из отчёта УТО)">УТО, ₽</th>
+                                    <th data-k="putoRub" title="ПУТО, руб. — прогноз потерь за горизонт без трансфера: продажи/дн × дефицитные дни × Цена DPAC. Голубая подсветка = флаг ПУТО = 1 в отчёте">ПУТО, ₽</th>
                                     <th data-k="prio" title="Приоритет">Приоритет</th>
                                     <th data-k="stock" title="Остаток получателя, шт">Остаток</th>
                                     <th data-k="sdo" title="Среднедневные отгрузки, шт/дн">СДО</th>
@@ -2275,6 +2326,7 @@
                     <h3>🔁 МС/ТС — обмен мёртвым и токсичным стоком между магазинами</h3>
                     <div class="action-buttons">
                         <button id="computeMstsBtn" class="btn-compute">🔁 РАССЧИТАТЬ</button>
+                        <button id="exportMstsExcelBtn" class="btn-export-all" title="Выгрузить набранные «➕» позиции МС/ТС в Excel — группировка по магазинам-донорам с подытогами (как «📦 Быстрая сборка» на ПУТО/УТО) + лист «Сводка по донорам»">⬇️ Excel заявки</button>
                     </div>
                 </div>
 
@@ -2313,7 +2365,7 @@
                         1️⃣ Выберите <b>магазин-донор</b> — тот, у кого по товарам стоят метки <b>МС</b> (мёртвый сток) и/или <b>ТС</b> (токсичный сток). По умолчанию подставляется магазин из левого фильтра «Магазин» и обновляется при его смене.<br>
                         2️⃣ Для каждого такого товара таблица ищет <b>получателей</b> — другие загруженные магазины, где тот же артикул <b>продаётся</b> (СДО &gt; 0) и его запас <b>меньше</b> (покрытие ≤ «Макс. покрытие получателя, дн»). Сначала — где покрытие наименьшее.<br>
                         3️⃣ <b>«Передать, шт»</b> — сколько донор может отдать: min(запас донора; горизонт×СДО получателя − его запас − в пути), но не меньше 1. Число можно править вручную.<br>
-                        4️⃣ Кнопка «➕» добавляет позицию в <b>общую заявку на трансфер</b> (вкладка 🚚 ПУТО/УТО) — дальше «📦 Быстрая сборка» и «🧾 Сопроводиловка» работают как обычно, донором будет магазин с МС/ТС.<br>
+                        4️⃣ Кнопка «➕» добавляет позицию в <b>общую заявку на трансфер</b> (вкладка 🚚 ПУТО/УТО) — дальше «📦 Быстрая сборка» и «🧾 Сопроводиловка» работают как обычно, донором будет магазин с МС/ТС. Набрали «что куда отправить» — жмите <b>«⬇️ Excel заявки»</b> прямо здесь: Excel с группировкой по донорам, подытогами и листом «Сводка по донорам» (формат «📦 Быстрой сборки»).<br>
                         5️⃣ У мёртвого стока донора нет продаж, поэтому его покрытие после передачи показывается как «∞» — товар у него всё равно лежит без движения.<br>
                         6️⃣ Это замена ручного макроса «прогнать список МС/ТС по всем магазинам и посмотреть, где запас меньше» — теперь всё считается одной кнопкой.
                     </div>
@@ -2357,7 +2409,7 @@
 const trState = { allRows: [], rows: [], basket: new Set(), mainFilter: "", sortKey: 'cost', sortDir: -1 };
 
 // 🔽 сортировка кликом по заголовку таблицы трансферов
-const TR_SORT_NUMERIC = new Set(['idx','uto','stock','sdo','cover','give','cost','donorCover','donorAfter']);
+const TR_SORT_NUMERIC = new Set(['idx','uto','putoRub','stock','sdo','cover','give','cost','donorCover','donorAfter']);
 function trSetSort(k) {
     if (trState.sortKey === k) { trState.sortDir = -trState.sortDir; }
     else { trState.sortKey = k; trState.sortDir = (k === 'name' || k === 'store' || k === 'art') ? 1 : -1; } // числа: сначала большие, текст: А→Я
@@ -2369,9 +2421,9 @@ function trSortRows(rows) {
         let va, vb;
         if (k === 'idx') { va = trState.rows.indexOf(a); vb = trState.rows.indexOf(b); }
         else if (k === 'prio') { va = a.prio.indexOf('🔴') === 0 ? 1 : 0; vb = b.prio.indexOf('🔴') === 0 ? 1 : 0; }
-        else if (k === 'donor') { va = a.donor.store; vb = b.donor.store; } // 🆕 v2.13.1: донор — по номеру магазина
-        else if (k === 'donorCover') { va = a.donor.cover; vb = b.donor.cover; } // 🆕 v2.13.1: запас донора
-        else if (k === 'donorAfter') { va = a.donorAfter; vb = b.donorAfter; } // 🆕 v2.13.1: остаток донора после
+        else if (k === 'donor') { va = a.donor ? a.donor.store : ''; vb = b.donor ? b.donor.store : ''; } // 🆕 v2.13.1: донор — по номеру магазина; v2.13.6: строки без донора — вниз
+        else if (k === 'donorCover') { va = a.donor ? a.donor.cover : -1; vb = b.donor ? b.donor.cover : -1; } // 🆕 v2.13.1: запас донора
+        else if (k === 'donorAfter') { va = (a.donor && a.donorAfter !== undefined) ? a.donorAfter : -1; vb = (b.donor && b.donorAfter !== undefined) ? b.donorAfter : -1; } // 🆕 v2.13.1: остаток донора после
         else if (k === 'supplyDn') { const p = s => parseFloat(String(s)) || 999; va = p(a.supplyDn); vb = p(b.supplyDn); }
         else { va = a[k]; vb = b[k]; }
         if (num) return (vb - va) * (d === -1 ? 1 : -1);
@@ -2456,10 +2508,21 @@ function computeTransferRecommendations() {
     // Донор: СДО>0, один с наибольшим запасом шт.; оставляет max(2; 15*СДО), отдает не более 50%
     // К перемещению = min(15*СДО - запас - в пути; может дать)
     const out = [];
+    // 🛠 v2.13.6 (ОС п.3): флажки УТО / ПУТО в панели «Правила трансферов» —
+    // какими кандидатами занимается расчёт (можно включить только УТО, только ПУТО или оба).
+    const _useUtoEl = document.getElementById('trUseUto');
+    const _usePutoEl = document.getElementById('trUsePuto');
+    const useUto = _useUtoEl ? _useUtoEl.checked : true;
+    const usePuto = _usePutoEl ? _usePutoEl.checked : true;
+    if (!useUto && !usePuto) { showToast('⚠️ Включите хотя бы один флажок: УТО или ПУТО', 'warning'); return; }
+    // 🛠 v2.13.6 (ОС п.3): показывать позиции с остатком 0 (ждать нечего — закрываем трансфером),
+    // даже если донора со свободным остатком сейчас не найдено.
+    const _showZeroEl = document.getElementById('trShowZero');
+    const showZeroStock = _showZeroEl ? _showZeroEl.checked : true;
     for (const r of src) {
         const uto  = trNum(r["УТО, руб."]);
         const puto = trNum(r["ПУТО"]) === 1 || String(r["ПУТО"]).trim() === '1';
-        if (!uto && !puto) continue;
+        if (!((useUto && uto > 0) || (usePuto && puto))) continue;
 
         const store = String(r["№ магазина"] ?? '').trim();
         const art   = String(r["Артикул"] ?? '').trim();
@@ -2497,34 +2560,46 @@ function computeTransferRecommendations() {
             donors.push({ store: dStore, cover: dCover, stock: dStock, sdo: dSdo, local: localSet.has(dStore), maxGive: canGive });
         }
         donors.sort((a, b) => ((b.local ? 1 : 0) - (a.local ? 1 : 0)) || (b.stock - a.stock) || (b.maxGive - a.maxGive));
+        // 🛠 v2.13.6 (ОС п.3): ПУТО, руб. и приоритет считаем ДО выбора донора —
+        // чтобы показать их и у позиций с остатком 0, у которых донор сейчас не найден
+        const packSize = Math.max(1, Math.round(trNum(r["Размер упаковки"])) || 1);
+        const barcode = String(r["Штрихкод"] ?? '').trim();
+        const dpac = trNum(r["Цена DPAC"]);
+        // ПУТО, руб. — ПОТЕНЦИАЛЬНЫЙ УТО: сколько выручки потеряем за горизонт,
+        // если не перебросим товар: продажи/дн × (горизонт − текущее покрытие) × Цена DPAC
+        const putoRub = Math.round(sdo * Math.max(0, horizon - cover) * dpac);
+        const utoTotal = uto + putoRub; // суммарная упущенная выручка (факт + прогноз)
+        const prio = utoTotal >= hiFrom ? '🔴 высокий' : '🟡 средний';
         let best = donors.find(d => d.local);
         if (!best && !onlyLocal) best = donors[0];
-        if (!best) continue;
+        if (!best) {
+            // 🛠 v2.13.6 (ОС п.3): «Показывать остаток 0» — УТО/ПУТО-позиция с нулевым остатком
+            // остаётся в таблице даже без донора (ждать поставки бессмысленно — закрываем
+            // трансфером, когда донор появится). Донор в строке — прочерк, «➕» недоступна.
+            if (showZeroStock) {
+                out.push({ store, art, name, gamma: String(r["Гамма"] ?? '').trim(), uto, puto, putoRub, utoTotal, prio, stock, sdo, cover,
+                           supplyDn: (onWay > 0 ? ('в пути ' + (supplyDn || '?') + ' дн') : (supplyDn ? ('поставка ' + supplyDn + ' дн') : '—')),
+                           donor: null, give: 0, dpac, cost: 0, donorAfter: 0, donorAfterStock: 0,
+                           avs: String(r["Дата AVS"] || "").trim(), barcode, packSize, noDonor: true });
+            }
+            continue;
+        }
 
         const needQty = Math.ceil(horizon * sdo - stock - onWay);
         let give = Math.max(0, Math.min(needQty, best.maxGive));
         if (give <= 0) continue;
         // 📦 округление до целых упаковок (по «Размер упаковки» из ГАММА), вкл/выкл галочкой
-        const packSize = Math.max(1, Math.round(trNum(r["Размер упаковки"])) || 1);
         const roundPack = document.getElementById('trPackRound');
         if (roundPack && roundPack.checked && packSize > 1) {
             give = Math.min(best.maxGive, Math.max(packSize, Math.ceil(give / packSize) * packSize));
         }
-        const barcode = String(r["Штрихкод"] ?? '').trim();
-
-        const dpac = trNum(r["Цена DPAC"]);
-        // 🆕 ПУТО, руб. — ПОТЕНЦИАЛЬНЫЙ УТО: сколько выручки потеряем за горизонт,
-        // если не перебросим товар: продажи/дн × (горизонт − текущее покрытие) × Цена DPAC
-        const putoRub = Math.round(sdo * Math.max(0, horizon - cover) * dpac);
-        const utoTotal = uto + putoRub; // суммарная упущенная выручка (факт + прогноз)
-        const prio = utoTotal >= hiFrom ? '🔴 высокий' : '🟡 средний';
         // 🛡️ контроль донора: покрытие донора ПОСЛЕ передачи (защита от перекладывания УТО)
         const donorAfter = best.sdo > 0 ? (best.stock - give) / best.sdo : best.cover;
         const donorAfterStock = Math.max(0, best.stock - give); // 🆕 остаток донора в ШТ после передачи
         // ⚠️ AVS: у товара-получателя есть дата AVS
         const avs = String(r["Дата AVS"] || "").trim();
         out.push({ store, art, name, gamma: String(r["Гамма"] ?? '').trim(), uto, puto, putoRub, utoTotal, prio, stock, sdo, cover,
-                   supplyDn: (onWay > 0 ? ('в пути ' + (supplyDn || '?') + ' дн') : (supplyDn ? ('поставка ' + supplyDn + ' дн') : '—')), donor: best, give, dpac, cost: Math.round(give * dpac), donorAfter, donorAfterStock, avs, barcode, packSize });
+                   supplyDn: (onWay > 0 ? ('в пути ' + (supplyDn || '?') + ' дн') : (supplyDn ? ('поставка ' + supplyDn + ' дн') : '—')), donor: best, give, dpac, cost: Math.round(give * dpac), donorAfter, donorAfterStock, avs, barcode, packSize, noDonor: false });
     }
 
     out.sort((a, b) => ((b.prio.indexOf('🔴') === 0 ? 1 : 0) - (a.prio.indexOf('🔴') === 0 ? 1 : 0)) || (b.utoTotal - a.utoTotal));
@@ -2556,6 +2631,13 @@ function trApplyStoreFilter() {
     // ⚠️ AVS: опционально скрываем товары с датой AVS
     const hideAvs = document.getElementById('trHideAvs');
     if (hideAvs && hideAvs.checked) base = base.filter(r => !r.avs);
+    // 🛠 v2.13.6 (ОС п.3): флажки УТО / ПУТО / «Показывать остаток 0» действуют и после расчёта —
+    // переключать можно без повторного «🧮 РАССЧИТАТЬ»
+    const _useUto = (document.getElementById('trUseUto') || {}).checked !== false;
+    const _usePuto = (document.getElementById('trUsePuto') || {}).checked !== false;
+    if (!_useUto || !_usePuto) base = base.filter(r => (_useUto && r.uto > 0) || (_usePuto && r.puto));
+    const _showZero = (document.getElementById('trShowZero') || {}).checked !== false;
+    if (!_showZero) base = base.filter(r => !r.noDonor);
     if (sel) {
         const prev = sel.value; // 🆕 v2.13.1: помним выбор пользователя
         while (sel.options.length > 1) sel.remove(1);
@@ -2589,37 +2671,32 @@ function renderTransferTable() {
         });
     }
     if (!shown.length) {
-        body.innerHTML = '<tr><td colspan="17" style="text-align:center; padding:24px; color:var(--text-secondary);">Кандидатов не найдено (либо загрузите выгрузки и нажмите РАССЧИТАТЬ)</td></tr>';
+        body.innerHTML = '<tr><td colspan="18" style="text-align:center; padding:24px; color:var(--text-secondary);">Кандидатов не найдено (либо загрузите выгрузки и нажмите РАССЧИТАТЬ)</td></tr>';
     } else {
         body.innerHTML = shown.map((r, i) => {
             const key = r.store + '|' + r.art;
             const inB = trState.basket.has(key);
-            return '<tr>'
-                + '<td>' + (i + 1) + '</td><td>' + r.store + '</td>'
-                + '<td><a href="#" onclick="openProductInMagPortal(\'' + r.art + '\');return false;" style="color:#FF8C00;font-weight:700;text-decoration:underline;" title="Открыть в MagPortal">' + r.art + '</a>' + (r.avs ? ' <span style="color:#e53935;font-weight:700;font-size:0.55rem;" title="У товара есть дата AVS (' + r.avs + ')">⚠️AVS</span>' : '')
-                + (r.barcode ? '<div style="font-size:0.52rem; color:var(--text-secondary);" title="Штрихкод — для набора товара на складе">' + r.barcode + '</div>' : '')
-                + (r.packSize > 1 ? '<div style="font-size:0.52rem; color:var(--text-secondary);" title="Размер упаковки (ГАММА)">📦 упак. ' + r.packSize + '</div>' : '') + '</td>'
-                + '<td>' + r.name + '</td>'
-                + '<td style="font-size:0.55rem; color:var(--text-secondary); white-space:nowrap;" title="Гамма товара">' + (r.gamma || '—') + '</td>'
-                + '<td style="font-weight:700;' + (r.puto ? ' background:rgba(21,101,192,0.12); box-shadow:inset 3px 0 0 #1565c0;' : '') + '" title="УТО факт — уже упущенная выручка; ПУТО — прогноз потерь за горизонт без трансфера: продажи/дн × дефицитные дни × Цена DPAC'
+            const kEsc = key.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            const noD = !!r.noDonor || !r.donor; // 🛠 v2.13.6: строка без донора («Показывать остаток 0»)
+            // 🛠 v2.13.6 (ОС п.3): УТО и ПУТО — РАЗНЫЕ столбцы (раньше была одна сумма «УТО+ПУТО»)
+            // 🛠 v2.13.7 (ОС): столбец УТО подсвечивается ФИОЛЕТОВЫМ (как ПУТО — голубым)
+            const tdUto = '<td style="font-weight:700;' + (r.uto > 0 ? ' color:#7b1fa2; background:rgba(123,31,162,0.12); box-shadow:inset 3px 0 0 #7b1fa2;' : ' color:var(--text-secondary);') + '" title="УТО — уже упущенная выручка (факт из отчёта УТО). Фиолетовая подсветка = УТО > 0">'
+                + (r.uto > 0 ? r.uto.toLocaleString('ru') + ' ₽' : '—') + '</td>';
+            const tdPuto = '<td style="font-weight:700;' + (r.puto ? ' background:rgba(21,101,192,0.12); box-shadow:inset 3px 0 0 #1565c0; color:#1565c0;' : (r.putoRub > 0 ? ' color:#e65100;' : ' color:var(--text-secondary);')) + '" title="ПУТО — прогноз потерь за горизонт без трансфера: продажи/дн × дефицитные дни × Цена DPAC'
                 + (r.puto ? '. Голубая подсветка = признак ПУТО = 1 в отчёте (подтверждённый потенциальный УТО)' : '') + '">'
-                + r.utoTotal.toLocaleString('ru') + ' ₽'
-                + '<div style="font-size:0.52rem; font-weight:400;">'
-                + (r.uto > 0 ? '<span style="color:#7b1fa2;">УТО ' + r.uto.toLocaleString('ru') + '</span>' : '')
-                + (r.uto > 0 && r.putoRub > 0 ? ' + ' : '')
-                + (r.putoRub > 0 ? '<span style="color:#e65100;">ПУТО ' + r.putoRub.toLocaleString('ru') + '</span>' : '')
-                + (r.uto === 0 && r.putoRub === 0 ? '—' : '')
-                + '</div>'
-                + (r.puto ? '<div style="font-size:0.5rem; font-weight:800; color:#1565c0;" title="Признак ПУТО = 1 в отчёте — визуальное подтверждение">ПУТО = 1 ✓</div>' : '')
-                + '</td>'
-                + '<td>' + r.prio + '</td>'
-                + '<td>' + r.stock + '</td><td>' + r.sdo.toFixed(1) + '</td>'
-                + '<td style="color:' + (r.cover < 7 ? '#e53935' : 'inherit') + ';font-weight:700;">' + r.cover.toFixed(1) + '</td>'
-                + '<td>' + r.supplyDn + '</td>'
-                + '<td style="font-weight:700; white-space:nowrap;" title="Магазин-донор (откуда забираем товар)">' + r.donor.store + (r.donor.local ? '' : ' <span style="color:#e65100; font-size:0.55rem; font-weight:700;" title="Донор вне локальной группы">⚠️далеко</span>') + '</td>'
-                + '<td style="white-space:nowrap;" title="Запас донора СЕЙЧАС: покрытие ' + r.donor.cover.toFixed(0) + ' дн, остаток ' + r.donor.stock + ' шт">' + r.donor.cover.toFixed(0) + ' дн'
-                + '<div style="font-size:0.55rem; color:var(--text-secondary);">' + r.donor.stock + ' шт</div></td>'
-                + (() => {
+                + (r.puto ? '<div style="font-size:0.5rem; font-weight:800;" title="Признак ПУТО = 1 в отчёте — визуальное подтверждение">ПУТО = 1 ✓</div>' : '')
+                + (r.putoRub > 0 ? r.putoRub.toLocaleString('ru') + ' ₽' : (r.puto ? '0 ₽' : '—'))
+                + '</td>';
+            const tdDonor = noD
+                ? '<td style="color:var(--text-secondary);" title="Донора со свободным остатком сейчас не найдено. Позиция показана по галочке «Показывать остаток 0» — УТО видно, и его можно закрыть трансфером, когда донор появится">—</td>'
+                : '<td style="font-weight:700; white-space:nowrap;" title="Магазин-донор (откуда забираем товар)">' + r.donor.store + (r.donor.local ? '' : ' <span style="color:#e65100; font-size:0.55rem; font-weight:700;" title="Донор вне локальной группы">⚠️далеко</span>') + '</td>';
+            const tdDonorStock = noD
+                ? '<td style="color:var(--text-secondary);">—</td>'
+                : '<td style="white-space:nowrap;" title="Запас донора СЕЙЧАС: покрытие ' + r.donor.cover.toFixed(0) + ' дн, остаток ' + r.donor.stock + ' шт">' + r.donor.cover.toFixed(0) + ' дн'
+                    + '<div style="font-size:0.55rem; color:var(--text-secondary);">' + r.donor.stock + ' шт</div></td>';
+            const tdDonorAfter = noD
+                ? '<td style="color:var(--text-secondary);" title="Донора нет">—</td>'
+                : (() => {
                     // 🛡️ защита от перекладывания УТО: у донора после передачи должно оставаться ≥ 14 дн
                     const warn = r.donorAfter < 14;
                     const afterStock = (r.donorAfterStock !== undefined ? r.donorAfterStock : Math.max(0, r.donor.stock - r.give));
@@ -2628,22 +2705,52 @@ function renderTransferTable() {
                         + r.donorAfter.toFixed(1) + ' дн'
                         + '<div style="font-size:0.55rem;' + (warn ? ' font-weight:700;' : ' color:var(--text-secondary);') + '">' + afterStock + ' шт' + (warn ? ' 🛡️' : '') + '</div></td>';
                 })()
-                + '<td style="font-weight:800;color:#2e7d50;">'
-                + '<input type="number" min="1" value="' + r.give + '" '
-                + 'onchange="trSetGive(\'' + key + '\', this.value)" '
-                + 'style="width:52px; padding:1px 4px; font-weight:800; color:#2e7d50; border:1px solid var(--input-border); border-radius:6px; background:var(--input-bg); font-size:0.62rem;" '
-                + 'title="Можно изменить вручную — стоимость и покрытие донора пересчитаются. 📦 упак. ' + r.packSize + '">'
-                + '</td>'
+            const tdGive = '<td style="font-weight:800; color:#2e7d50; white-space:nowrap;">'
+                + '<button onclick="trStepGive(\'' + kEsc + '\',-1)" title="−1 шт — строка остаётся на своём месте, таблица не пересортировывается" style="padding:0 6px; border:1px solid var(--input-border); border-radius:6px; cursor:pointer; font-weight:800; background:var(--input-bg); color:#c62828;">−</button>'
+                + '<input type="number" min="1" value="' + r.give + '" data-tr-give="' + kEsc + '"' + (noD ? ' disabled' : '')
+                + ' onchange="trSetGive(\'' + kEsc + '\', this.value)" '
+                + 'style="width:46px; padding:1px 4px; font-weight:800; color:#2e7d50; border:1px solid var(--input-border); border-radius:6px; background:var(--input-bg); font-size:0.62rem; text-align:center;" '
+                + 'title="Можно изменить вручную или кнопками −/+ — стоимость и остаток донора пересчитаются на месте, без пересортировки. 📦 упак. ' + r.packSize + '">'
+                + '<button onclick="trStepGive(\'' + kEsc + '\',1)" title="+1 шт — строка остаётся на своём месте, таблица не пересортировывается" style="padding:0 6px; border:1px solid var(--input-border); border-radius:6px; cursor:pointer; font-weight:800; background:var(--input-bg); color:#2e7d50;">+</button>'
+                + '</td>';
+            const tdAdd = noD
+                ? '<td><button class="btn-compute" style="padding:2px 8px; font-size:0.6rem; opacity:0.4; cursor:not-allowed;" disabled title="Нет донора со свободным остатком — пока нечего добавить в заявку">➕</button></td>'
+                : '<td><button class="btn-compute" style="padding:2px 8px;font-size:0.6rem;" onclick="toggleTransferBasket(\'' + kEsc + '\')">' + (inB ? '✅' : '➕') + '</button></td>';
+            return '<tr>'
+                + '<td>' + (i + 1) + '</td><td>' + r.store + '</td>'
+                + '<td><a href="#" onclick="openProductInMagPortal(\'' + r.art + '\');return false;" style="color:#FF8C00;font-weight:700;text-decoration:underline;" title="Открыть в MagPortal">' + r.art + '</a>' + (r.avs ? ' <span style="color:#e53935;font-weight:700;font-size:0.55rem;" title="У товара есть дата AVS (' + r.avs + ')">⚠️AVS</span>' : '')
+                + (r.barcode ? '<div style="font-size:0.52rem; color:var(--text-secondary);" title="Штрихкод — для набора товара на складе">' + r.barcode + '</div>' : '')
+                + (r.packSize > 1 ? '<div style="font-size:0.52rem; color:var(--text-secondary);" title="Размер упаковки (ГАММА)">📦 упак. ' + r.packSize + '</div>' : '') + '</td>'
+                + '<td>' + r.name + '</td>'
+                + '<td style="font-size:0.55rem; color:var(--text-secondary); white-space:nowrap;" title="Гамма товара">' + (r.gamma || '—') + '</td>'
+                + tdUto
+                + tdPuto
+                + '<td>' + r.prio + '</td>'
+                + '<td style="font-weight:700; color:' + (r.stock === 0 ? '#e53935' : 'inherit') + ';" title="Остаток получателя, шт' + (r.stock === 0 ? ' — НОЛЬ: ждать поставки бессмысленно, закрываем трансфером (УТО)' : '') + '">' + r.stock + '</td><td>' + r.sdo.toFixed(1) + '</td>'
+                + '<td style="color:' + (r.cover < 7 ? '#e53935' : 'inherit') + ';font-weight:700;">' + r.cover.toFixed(1) + '</td>'
+                + '<td>' + r.supplyDn + '</td>'
+                + tdDonor
+                + tdDonorStock
+                + tdDonorAfter
+                + tdGive
                 + '<td style="font-weight:700;color:#1565c0;">' + (r.cost > 0 ? r.cost.toLocaleString('ru') + ' ₽' : '—') + '</td>'
-                + '<td><button class="btn-compute" style="padding:2px 8px;font-size:0.6rem;" onclick="toggleTransferBasket(\'' + key.replace(/'/g, "\\'") + '\')">' + (inB ? '✅' : '➕') + '</button></td>'
+                + tdAdd
                 + '</tr>';
         }).join('');
     }
+    updateTrSummary();
+    updateTrSummary();
+}
+
+// 🛠 v2.13.6: сводка вкладки ПУТО/УТО вынесена отдельно — обновляется и при точечной правке
+// «Передать, шт» без полной перерисовки таблицы
+function updateTrSummary() {
     const sum = document.getElementById('trSummary');
     if (sum) {
         sum.style.display = 'block';
         const costSum = trState.rows.reduce((s, r) => s + (r.cost || 0), 0);
         sum.innerHTML = '🚚 Кандидатов: <b>' + trState.rows.length + '</b> · с высоким приоритетом: <b>' + trState.rows.filter(r => r.prio.indexOf('🔴') === 0).length + '</b> · в заявке: <b>' + trState.basket.size + '</b>'
+            + ' · без донора (остаток 0): <b>' + trState.rows.filter(r => r.noDonor).length + '</b>'
             + ' · стоимость товара к перемещению (DPAC): <b style="color:#1565c0;">' + costSum.toLocaleString('ru') + ' ₽</b>'
             + (trState.mainFilter ? ' · <b>по магазину ' + trState.mainFilter + '</b> (фильтр панели; доноры - из всех загруженных магазинов)' : ' · по всем магазинам');
     }
@@ -2699,7 +2806,46 @@ function trSetGive(key, val) {
     r.cost = Math.round(n * (r.dpac || 0));
     r.donorAfter = r.donor.sdo > 0 ? (r.donor.stock - n) / r.donor.sdo : r.donor.cover;
     r.donorAfterStock = Math.max(0, r.donor.stock - n); // 🆕 остаток донора в шт
-    renderTransferTable();
+    // 🛠 v2.13.6 (ОС п.1): строка обновляется НА МЕСТЕ — таблица не пересобирается и
+    // не пересортировывается, значение больше не «улетает» в другую часть таблицы
+    if (!trUpdateGiveRowInPlace(key, r)) renderTransferTable();
+    updateTrSummary();
+}
+
+// 🛠 v2.13.6 (ОС п.1): кнопки −/+ для «Передать, шт» — шаг на 1 шт без пересортировки
+function trStepGive(key, delta) {
+    const r = trState.allRows.find(x => (x.store + '|' + x.art) === key);
+    if (!r || !r.donor) return;
+    trSetGive(key, (r.give || 0) + delta);
+}
+
+// 🛠 v2.13.6 (ОС п.1): точечное обновление ячеек строки (Передать/Стоимость/Остаток донора).
+// Возвращает false, если строка не найдена в DOM (тогда вызывается полная перерисовка).
+function trUpdateGiveRowInPlace(key, r) {
+    try {
+        const sel = 'input[data-tr-give="' + key.replace(/\\/g, '\\\\').replace(/"/g, '&quot;') + '"]';
+        const input = document.querySelector(sel);
+        if (!input) return false;
+        input.value = r.give;
+        const tr = input.closest('tr');
+        if (!tr) return true;
+        const tds = tr.children;
+        if (tds.length >= 17) {
+            // 14 — «Остаток донора», 15 — «Передать, шт», 16 — «Стоимость, ₽»
+            const warn = r.donorAfter < 14;
+            const afterStock = (r.donorAfterStock !== undefined ? r.donorAfterStock : Math.max(0, r.donor.stock - r.give));
+            const dtd = tds[14];
+            if (dtd) {
+                dtd.setAttribute('style', warn ? 'background:rgba(229,57,53,0.14);color:#e53935;font-weight:700;' : '');
+                dtd.setAttribute('title', 'Остаток у донора ПОСЛЕ передачи ' + r.give + ' шт: ' + r.donorAfter.toFixed(1) + ' дн / ' + afterStock + ' шт' + (warn ? ' — меньше 14 дн, донор сам попадёт в дефицит!' : ' — в норме'));
+                dtd.innerHTML = r.donorAfter.toFixed(1) + ' дн'
+                    + '<div style="font-size:0.55rem;' + (warn ? ' font-weight:700;' : ' color:var(--text-secondary);') + '">' + afterStock + ' шт' + (warn ? ' 🛡️' : '') + '</div>';
+            }
+            const ctd = tds[16];
+            if (ctd) ctd.textContent = (r.cost > 0 ? r.cost.toLocaleString('ru') + ' ₽' : '—');
+        }
+        return true;
+    } catch (e) { return false; }
 }
 
 // ==================== 🕘 v2.13: история заявок (localStorage) ====================
@@ -2887,21 +3033,23 @@ async function trExportCandidatesExcel() {
     let n = 0;
     for (const r of rows) {
         n++;
+        const noD = !!r.noDonor || !r.donor; // 🛠 v2.13.6: строки без донора («Показывать остаток 0»)
         const row = ws.addRow({
             n, store: r.store, art: r.art, barcode: r.barcode || '', name: r.name, gamma: r.gamma || '',
             uto: r.uto, putoRub: r.putoRub || 0, utoTotal: r.utoTotal, prio: r.prio,
             stock: r.stock, sdo: Math.round(r.sdo * 100) / 100, cover: Math.round(r.cover * 10) / 10,
-            supplyDn: r.supplyDn, donor: r.donor.store, dCover: Math.round(r.donor.cover * 10) / 10,
-            give: r.give, cost: r.cost,
-            dAfter: Math.round(r.donorAfter * 10) / 10,
-            dAfterStock: (r.donorAfterStock !== undefined ? r.donorAfterStock : Math.max(0, r.donor.stock - r.give)),
+            supplyDn: r.supplyDn, donor: noD ? '—' : r.donor.store, dCover: noD ? '' : Math.round(r.donor.cover * 10) / 10,
+            give: noD ? 0 : r.give, cost: noD ? 0 : r.cost,
+            dAfter: noD ? '' : Math.round(r.donorAfter * 10) / 10,
+            dAfterStock: noD ? '' : (r.donorAfterStock !== undefined ? r.donorAfterStock : Math.max(0, r.donor.stock - r.give)),
             packSize: r.packSize || 1, avs: r.avs || '',
             inB: trState.basket.has(r.store + '|' + r.art) ? '✅ да' : ''
         });
+        if (noD) row.getCell('prio').font = { color: { argb: 'FF607D8B' }, italic: true };
         if (r.utoTotal >= 10000) row.getCell('prio').font = { color: { argb: 'FFC62828' }, bold: true };
         if (r.uto > 0) row.getCell('uto').font = { color: { argb: 'FF7B1FA2' } };
         if (r.putoRub > 0) row.getCell('putoRub').font = { color: { argb: 'FFE65100' } };
-        if (r.donorAfter < 14) row.getCell('dAfter').font = { color: { argb: 'FFE53935' }, bold: true };
+        if (!noD && r.donorAfter < 14) row.getCell('dAfter').font = { color: { argb: 'FFE53935' }, bold: true };
         if (r.avs) row.getCell('avs').font = { color: { argb: 'FFE53935' }, bold: true };
         row.getCell('cost').numFmt = '# ##0';
         row.getCell('utoTotal').numFmt = '# ##0';
@@ -2910,6 +3058,7 @@ async function trExportCandidatesExcel() {
     ws.addRow({});
     const byDonor = new Map();
     for (const r of rows) {
+        if (!r.donor || r.noDonor) continue; // 🛠 v2.13.6: строки без донора не попадают в итоги
         if (!byDonor.has(r.donor.store)) byDonor.set(r.donor.store, { qty: 0, cost: 0, cnt: 0 });
         const d = byDonor.get(r.donor.store);
         d.qty += r.give; d.cost += r.cost; d.cnt++;
@@ -3173,41 +3322,54 @@ function renderMstsTable() {
                 + '<div style="font-size:0.52rem; color:#1565c0; font-weight:600;" title="Будущий сток получателя после передачи">после: ' + (r.stock + r.give) + ' шт</div></td>'
                 + '<td style="font-weight:700; color:' + (r.cover <= 7 ? '#e53935' : 'inherit') + ';" title="Покрытие ПОЛУЧАТЕЛЯ, дн: на сколько дней хватит ЕГО остатка при ЕГО продажах (донора не касается). Чем меньше — тем нужнее товар">' + (r.cover >= 999 ? '—' : r.cover.toFixed(1)) + '</td>'
                 + '<td>' + r.sdo.toFixed(1) + '</td>'
-                + '<td style="font-weight:800;color:#2e7d50;">'
-                + '<input type="number" min="1" max="' + r.donor.stock + '" value="' + r.give + '" '
-                + 'onchange="mstsSetGive(\'' + key + '\', this.value)" '
-                + 'style="width:52px; padding:1px 4px; font-weight:800; color:#2e7d50; border:1px solid var(--input-border); border-radius:6px; background:var(--input-bg); font-size:0.62rem;" '
-                + 'title="Можно изменить вручную (не больше запаса донора: ' + r.donor.stock + ' шт). Потребность получателя на горизонт: ' + r.need + ' шт">'
+                + '<td style="font-weight:800;color:#2e7d50;white-space:nowrap;">'
+                + '<button onclick="mstsStepGive(\'' + key.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + '\',-1)" title="−1 шт — строка остаётся на своём месте, таблица не пересортировывается" style="padding:0 6px; border:1px solid var(--input-border); border-radius:6px; cursor:pointer; font-weight:800; background:var(--input-bg); color:#c62828;">−</button>'
+                + '<input type="number" min="1" max="' + r.donor.stock + '" value="' + r.give + '" data-msts-give="' + key.replace(/\\/g, '\\\\').replace(/"/g, '&quot;') + '" '
+                + 'onchange="mstsSetGive(\'' + key.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + '\', this.value)" '
+                + 'style="width:46px; padding:1px 4px; font-weight:800; color:#2e7d50; border:1px solid var(--input-border); border-radius:6px; background:var(--input-bg); font-size:0.62rem; text-align:center;" '
+                + 'title="Можно изменить вручную (не больше запаса донора: ' + r.donor.stock + ' шт) или кнопками −/+. Стоимость пересчитывается на месте, без пересортировки. Потребность получателя на горизонт: ' + r.need + ' шт">'
+                + '<button onclick="mstsStepGive(\'' + key.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + '\',1)" title="+1 шт — строка остаётся на своём месте, таблица не пересортировывается" style="padding:0 6px; border:1px solid var(--input-border); border-radius:6px; cursor:pointer; font-weight:800; background:var(--input-bg); color:#2e7d50;">+</button>'
                 + '</td>'
                 + '<td style="font-weight:700;color:#1565c0;">' + (r.cost > 0 ? r.cost.toLocaleString('ru') + ' ₽' : '—') + '</td>'
                 + '<td><button class="btn-compute" style="padding:2px 8px;font-size:0.6rem;" onclick="toggleMstsBasket(\'' + key.replace(/'/g, "\\'") + '\')" title="Добавить в общую заявку на трансфер (вкладка 🚚 ПУТО/УТО)">' + (inB ? '✅' : '➕') + '</button></td>'
                 + '</tr>';
         }).join('');
     }
-    if (sum) {
-        if (shown.length) {
-            const ms = shown.filter(r => r.mstsType.indexOf('МС') === 0).length;
-            const tsCount = shown.filter(r => r.mstsType.indexOf('ТС') !== -1).length;
-            const frozenSum = shown.reduce((s, r, idx, arr) => {
-                const k = r.donor.store + '|' + r.art;
-                return arr.findIndex(x => (x.donor.store + '|' + x.art) === k) === idx ? s + r.frozenRub : s;
-            }, 0);
-            const costSum = shown.reduce((s, r) => s + (r.cost || 0), 0);
-            const recipients = new Set(shown.map(r => r.store)).size;
-            sum.style.display = 'block';
-            sum.innerHTML = '🔁 Вариантов передачи: <b>' + shown.length + '</b> · позиций МС/ТС у донора: <b>' + new Set(shown.map(r => r.art)).size + '</b> (МС: ' + ms + ' · ТС: ' + tsCount + ')'
-                + ' · получателей: <b>' + recipients + '</b>'
-                + ' · заморожено у донора: <b style="color:#B71C1C;">' + frozenSum.toLocaleString('ru') + ' ₽</b>'
-                + ' · стоимость к перемещению (DPAC): <b style="color:#1565c0;">' + costSum.toLocaleString('ru') + ' ₽</b>'
-                + ' · донор: <b>магазин ' + (shown[0] ? shown[0].donor.store : '') + '</b>'
-                + ' · в заявке: <b>' + trState.basket.size + '</b>';
-        } else {
-            sum.style.display = 'none';
-        }
+    updateMstsSummary();
+}
+
+// 🛠 v2.13.6: сводка вкладки МС/ТС вынесена отдельно — обновляется и при точечной правке
+// «Передать, шт» без полной перерисовки таблицы
+function updateMstsSummary() {
+    const sum = document.getElementById('mstsSummary');
+    if (!sum) return;
+    const shown = mstsSortRows(mstsState.rows);
+    if (shown.length) {
+        const ms = shown.filter(r => r.mstsType.indexOf('МС') === 0).length;
+        const tsCount = shown.filter(r => r.mstsType.indexOf('ТС') !== -1).length;
+        const frozenSum = shown.reduce((s, r, idx, arr) => {
+            const k = r.donor.store + '|' + r.art;
+            return arr.findIndex(x => (x.donor.store + '|' + x.art) === k) === idx ? s + r.frozenRub : s;
+        }, 0);
+        const costSum = shown.reduce((s, r) => s + (r.cost || 0), 0);
+        const recipients = new Set(shown.map(r => r.store)).size;
+        sum.style.display = 'block';
+        sum.innerHTML = '🔁 Вариантов передачи: <b>' + shown.length + '</b> · позиций МС/ТС у донора: <b>' + new Set(shown.map(r => r.art)).size + '</b> (МС: ' + ms + ' · ТС: ' + tsCount + ')'
+            + ' · получателей: <b>' + recipients + '</b>'
+            + ' · заморожено у донора: <b style="color:#B71C1C;">' + frozenSum.toLocaleString('ru') + ' ₽</b>'
+            + ' · стоимость к перемещению (DPAC): <b style="color:#1565c0;">' + costSum.toLocaleString('ru') + ' ₽</b>'
+            + ' · донор: <b>магазин ' + (shown[0] ? shown[0].donor.store : '') + '</b>'
+            + ' · в заявке: <b>' + trState.basket.size + '</b>';
+    } else {
+        sum.style.display = 'none';
     }
 }
 
 // ✍️ ручная правка «Передать, шт» на вкладке МС/ТС (не больше запаса донора)
+// 🛠 v2.13.6 (ОС п.1): строка обновляется НА МЕСТЕ. Раньше любое изменение количества
+// перерисовывало и пересортировывало всю таблицу — строка «пропадала» или улетала
+// в другую часть таблицы (например, при сортировке по «Стоимость»). Теперь пересортировка
+// происходит только по клику на заголовок колонки.
 function mstsSetGive(key, val) {
     const r = mstsState.rows.find(x => (x.store + '|' + x.art) === key);
     if (!r) return;
@@ -3218,7 +3380,146 @@ function mstsSetGive(key, val) {
     r.cost = Math.round(n * r.dpac);
     r.donorAfterStock = Math.max(0, r.donor.stock - n);
     if (trState.basket.has(key) && trState.snapshot) trState.snapshot.set(key, r); // обновить заявку
-    renderMstsTable();
+    if (!mstsUpdateGiveRowInPlace(key, r)) renderMstsTable();
+    updateMstsSummary();
+}
+
+// 🛠 v2.13.6 (ОС п.1): кнопки −/+ для «Передать, шт» — шаг на 1 шт без пересортировки таблицы
+function mstsStepGive(key, delta) {
+    const r = mstsState.rows.find(x => (x.store + '|' + x.art) === key);
+    if (!r) return;
+    mstsSetGive(key, (r.give || 0) + delta);
+}
+
+// 🛠 v2.13.6 (ОС п.1): точечное обновление ячеек строки МС/ТС («после: N шт» и «Стоимость, ₽»).
+// Возвращает false, если строка не найдена в DOM (тогда полная перерисовка).
+function mstsUpdateGiveRowInPlace(key, r) {
+    try {
+        const sel = 'input[data-msts-give="' + key.replace(/\\/g, '\\\\').replace(/"/g, '&quot;') + '"]';
+        const input = document.querySelector(sel);
+        if (!input) return false;
+        input.value = r.give;
+        const tr = input.closest('tr');
+        if (!tr) return true;
+        const tds = tr.children;
+        if (tds.length >= 12) {
+            // 6 — «Остаток получателя, шт» (с «после: N шт»), 10 — «Стоимость, ₽ (DPAC)»
+            const stockTd = tds[6];
+            if (stockTd) {
+                const afterDiv = stockTd.querySelector('div');
+                if (afterDiv) afterDiv.textContent = 'после: ' + (r.stock + r.give) + ' шт';
+            }
+            const costTd = tds[10];
+            if (costTd) costTd.textContent = (r.cost > 0 ? r.cost.toLocaleString('ru') + ' ₽' : '—');
+        }
+        return true;
+    } catch (e) { return false; }
+}
+
+// 🆕 v2.13.6 (ОС): выгрузка заявки МС/ТС в Excel — формат «📦 Быстрой сборки» с ПУТО/УТО:
+// позиции, набранные «➕», сгруппированы по магазинам-донорам, у каждого донора подытог,
+// в конце общий итог; второй лист — «Сводка по донорам» для быстрого просмотра.
+async function exportMstsExcel() {
+    if (typeof ExcelJS === 'undefined') { showToast('ExcelJS не загружен', 'error'); return; }
+    const mstsItems = trBasketItems().filter(r => r.mstsType); // только позиции, набранные на вкладке МС/ТС
+    if (!mstsItems.length) { showToast('В заявке нет позиций МС/ТС — добавьте их кнопкой «➕» на вкладке МС/ТС', 'warning', 5000); return; }
+    trSaveHistoryEntry(); // 🕘 фиксируем заявку в истории (как при «🧾 Сопроводиловке»)
+
+    const wb = new ExcelJS.Workbook();
+    const ws = wb.addWorksheet('Заявка МС-ТС'); // ⚠️ «/» в имени листа Excel запрещено
+    ws.columns = [
+        { header: 'Донор (откуда забираем)', key: 'donor', width: 12 },
+        { header: '→ Получатель', key: 'store', width: 12 },
+        { header: 'Артикул', key: 'art', width: 13 },
+        { header: 'Штрихкод', key: 'barcode', width: 15 },
+        { header: 'Наименование', key: 'name', width: 40 },
+        { header: 'Гамма', key: 'gamma', width: 10 },
+        { header: 'Тип стока', key: 'mstsType', width: 10 },
+        { header: 'Передать, шт', key: 'give', width: 11 },
+        { header: 'Стоимость ₽ (DPAC)', key: 'cost', width: 15 },
+        { header: 'Остаток получателя, шт', key: 'stock', width: 12 },
+        { header: 'После передачи, шт', key: 'after', width: 12 },
+        { header: 'Покрытие получателя, дн', key: 'cover', width: 12 },
+        { header: 'AVS', key: 'avs', width: 12 }
+    ];
+    const head = ws.getRow(1);
+    head.font = { bold: true, size: 10 };
+    head.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    head.height = 30;
+    head.eachCell(c => { c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFF3E0' } }; c.border = { bottom: { style: 'thin', color: { argb: 'FF999999' } } }; });
+
+    // группировка по донорам (как в «📦 Быстрой сборке»): сначала доноры с наибольшей суммой
+    const byDonor = new Map();
+    for (const r of mstsItems) {
+        const k = String(r.donor.store);
+        if (!byDonor.has(k)) byDonor.set(k, []);
+        byDonor.get(k).push(r);
+    }
+    const donors = [...byDonor.entries()].sort((a, b) => b[1].reduce((s, r) => s + (r.cost || 0), 0) - a[1].reduce((s, r) => s + (r.cost || 0), 0));
+
+    for (const [dStore, list] of donors) {
+        for (const r of list) {
+            const row = ws.addRow({
+                donor: dStore, store: r.store, art: r.art, barcode: r.barcode || '', name: r.name, gamma: r.gamma || '',
+                mstsType: r.mstsType, give: r.give, cost: r.cost || 0, stock: r.stock,
+                after: (r.stock + (r.give || 0)), cover: Math.round(r.cover * 10) / 10, avs: r.avs || ''
+            });
+            row.getCell('cost').numFmt = '# ##0';
+            if (r.avs) row.getCell('avs').font = { color: { argb: 'FFE53935' }, bold: true };
+        }
+        // 🟡 подытог по донору (как в «📦 Быстрой сборке»)
+        const dQty = list.reduce((s, r) => s + (r.give || 0), 0);
+        const dCost = list.reduce((s, r) => s + (r.cost || 0), 0);
+        const sub = ws.addRow({ name: 'ИТОГО донор ' + dStore + ' (' + list.length + ' поз.)', give: dQty, cost: dCost });
+        sub.font = { bold: true, size: 10 };
+        sub.eachCell(c => { c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFF9C4' } }; });
+        sub.getCell('cost').numFmt = '# ##0';
+    }
+    const tot = ws.addRow({ name: 'ВСЕГО по заявке: ' + donors.length + ' донор(ов), ' + mstsItems.length + ' поз.', give: mstsItems.reduce((s, r) => s + (r.give || 0), 0), cost: mstsItems.reduce((s, r) => s + (r.cost || 0), 0) });
+    tot.font = { bold: true, size: 11 };
+    tot.eachCell(c => { c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE3F2FD' } }; });
+    tot.getCell('cost').numFmt = '# ##0';
+
+    // ── лист 2: сводка по донорам (быстрый просмотр: кто, сколько и на какую сумму отдаёт)
+    const ws2 = wb.addWorksheet('Сводка по донорам');
+    ws2.columns = [
+        { header: 'Донор', key: 'donor', width: 10 },
+        { header: 'Позиций', key: 'cnt', width: 9 },
+        { header: 'Шт', key: 'qty', width: 9 },
+        { header: '₽ DPAC', key: 'cost', width: 13 },
+        { header: 'Получателей', key: 'rec', width: 13 },
+        { header: 'МС поз.', key: 'ms', width: 9 },
+        { header: 'ТС поз.', key: 'ts', width: 9 }
+    ];
+    const h2 = ws2.getRow(1);
+    h2.font = { bold: true, size: 10 };
+    h2.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+    h2.height = 26;
+    h2.eachCell(c => { c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFF3E0' } }; c.border = { bottom: { style: 'thin', color: { argb: 'FF999999' } } }; });
+    for (const [dStore, list] of donors) {
+        const row2 = ws2.addRow({
+            donor: dStore, cnt: list.length,
+            qty: list.reduce((s, r) => s + (r.give || 0), 0),
+            cost: list.reduce((s, r) => s + (r.cost || 0), 0),
+            rec: new Set(list.map(r => r.store)).size,
+            ms: list.filter(r => String(r.mstsType).indexOf('МС') === 0).length,
+            ts: list.filter(r => String(r.mstsType).indexOf('ТС') !== -1).length
+        });
+        row2.getCell('cost').numFmt = '# ##0';
+    }
+    const tot2 = ws2.addRow({ donor: 'ВСЕГО', cnt: mstsItems.length, qty: mstsItems.reduce((s, r) => s + (r.give || 0), 0), cost: mstsItems.reduce((s, r) => s + (r.cost || 0), 0), rec: new Set(mstsItems.map(r => r.store)).size });
+    tot2.font = { bold: true, size: 11 };
+    tot2.eachCell(c => { c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE3F2FD' } }; });
+    tot2.getCell('cost').numFmt = '# ##0';
+
+    const d = new Date();
+    const buf = await wb.xlsx.writeBuffer();
+    const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'мс-тс_заявка_' + d.toLocaleDateString('ru-RU') + '.xlsx';
+    document.body.appendChild(a); a.click(); a.remove();
+    showToast('⬇️ Заявка МС/ТС выгружена: ' + donors.length + ' донор(ов), ' + mstsItems.length + ' позиций, ' + mstsItems.reduce((s, r) => s + (r.cost || 0), 0).toLocaleString('ru') + ' ₽', 'success');
 }
 
 // ➕/✅ добавление позиции МС/ТС в ОБЩУЮ заявку на трансфер (пандус ПУТО/УТО)
@@ -3311,6 +3612,26 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ha) ha.addEventListener('change', () => { if (trState.allRows.length) trApplyStoreFilter(); });
     const pr = document.getElementById('trPackRound');
     if (pr) pr.addEventListener('change', () => { if (trState.allRows.length) computeTransferRecommendations(); });
+    // 🛠 v2.13.6 (ОС п.3): флажки УТО / ПУТО / «Показывать остаток 0» — работают без пересчёта
+    const tu = document.getElementById('trUseUto');
+    const tp = document.getElementById('trUsePuto');
+    const tz = document.getElementById('trShowZero');
+    const flagRefilter = () => {
+        if (!trState.allRows.length) return;
+        const u = tu ? tu.checked : true;
+        const p = tp ? tp.checked : true;
+        if (!u && !p) { showToast('⚠️ Нужен хотя бы один флажок: УТО или ПУТО', 'warning'); if (tu) tu.checked = true; }
+        trApplyStoreFilter();
+    };
+    if (tu) tu.addEventListener('change', flagRefilter);
+    if (tp) tp.addEventListener('change', flagRefilter);
+    if (tz) tz.addEventListener('change', () => {
+        if (!trState.allRows.length) return;
+        // строки без донора генерируются при расчёте; если включили галочку после расчёта без них — предлагаем пересчитать
+        const hasNoDonor = trState.allRows.some(r => r.noDonor);
+        if (tz.checked && !hasNoDonor) showToast('ℹ️ Чтобы появились позиции с остатком 0, нажмите «🧮 РАССЧИТАТЬ» ещё раз', 'info', 5000);
+        trApplyStoreFilter();
+    });
     // 🔽 клики по заголовкам таблицы трансферов — сортировка
     const hr = document.getElementById('trHeadRow');
     if (hr) {
@@ -3323,6 +3644,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==================== 🔁 v2.13.1: слушатели вкладки МС/ТС ====================
     const cm = document.getElementById('computeMstsBtn');
     if (cm) cm.addEventListener('click', mstsRecalc);
+    // 🆕 v2.13.6 (ОС): «⬇️ Excel заявки» на вкладке МС/ТС — как «📦 Быстрая сборка» на ПУТО/УТО
+    const exM = document.getElementById('exportMstsExcelBtn');
+    if (exM) exM.addEventListener('click', exportMstsExcel);
     const md = document.getElementById('mstsDonor');
     if (md) md.addEventListener('change', () => { if (cachedData.fullData.length) computeMstsCandidates(); });
     ['mstsType', 'mstsHorizon', 'mstsMaxCover', 'mstsOnlySelling', 'mstsOnlyLocal'].forEach(id => {
@@ -4645,7 +4969,15 @@ function calculateRow(gammaItem) {
     const stil = String(gammaItem["Стиль"] || "").trim();
     
     const supplierCodeForSrok = supplier || String(gammaItem["Номер поставщика"] || gammaItem["№ Поставщика"] || "").trim();
-    const srokPostavki = postavkiSrokMap.get(`${store}|${supplierCodeForSrok}`) || "";
+    let srokPostavki = postavkiSrokMap.get(`${store}|${supplierCodeForSrok}`) || "";
+    // 🛠 v2.13.6 (ОС п.5): СТМ-поставщики. Номер поставщика СТМ в отчётах не помечен как СТМ,
+    // поэтому признак — название поставщика латиницей. Если в «Детали поставки» срок не найден
+    // и название содержит латинские буквы — срок поставки по умолчанию 5 дн
+    // (подставляется в колонку «Срок поставки в магазин» и используется в MIN-подстраховке и ПУТО).
+    if (!srokPostavki) {
+        const _supName = String(gammaItem["Имя поставщика"] || "").trim();
+        if (_supName && /[A-Za-z]/.test(_supName)) srokPostavki = 5;
+    }
     
     const items = reservyMap.get(mapKey) || [];
 
@@ -4930,8 +5262,15 @@ function calculateRow(gammaItem) {
         "Доп. презентация": cleanValue(dopPrezentaciya, "Доп. презентация"),
         "Наибольший резерв MIN": naibolshiyRezervMin,
         "Наибольший резерв MIN (число)": naibolshiyRezervMinNumber,
-                "Вид минимума": activeMinType,
-        "Кол-во проектов": activeMinCount > 0 ? activeMinCount : "",
+        // 🛠 v2.13.6 (ОС п.4): «Вид минимума» / «Кол-во проектов» заполняются ТОЛЬКО применённой
+        // правкой (✅ на вкладке МИНЫ или ручной ввод в онлайн-режиме). Раньше сюда автоматически
+        // подтягивался действующий резерв из отчёта («През. минимум», «Авто min» и т.п.) — из-за этого
+        // при выгрузке в части строк появлялись «присвоенные» мины, которых никто не ставил, причём
+        // у одного артикула числом (441/500), у другого «словесно» (През. и т.п.). Это расчётные данные,
+        // а не правки — поэтому «🗑 СБРОСИТЬ ВСЕ ИЗМЕНЕНИЯ» их и не убирал. Теперь колонки пустые,
+        // пока пользователь сам что-то не присвоил; действующий MIN по-прежнему виден в «Наибольший резерв MIN».
+        "Вид минимума": (_appliedEd && _appliedEd.видМинимума) ? String(_appliedEd.видМинимума) : "",
+        "Кол-во проектов": (_appliedEd && String(_appliedEd.колВоПроектов ?? "") !== "") ? String(_appliedEd.колВоПроектов) : "",
         // 🆕 рекомендации заполняются ВСЕГДА (как в рабочем коде); применённое — приоритетно и идёт в выгрузку
         "Рекомендуемый MIN": (_hasApplied && _appliedQty > 0) ? _appliedQty : (recommendedMinData.recommended > 0 ? recommendedMinData.recommended : ""),
         "MIN 441 (реком.)": (_hasApplied && _appliedQty > 0 && _appliedType === "441") ? _appliedQty : (recommendedMinData.min441 > 0 ? recommendedMinData.min441 : ""),
@@ -6212,7 +6551,7 @@ input.title = "Введите количество проектов. -1 = отм
         const limitText = truncated 
             ? `📺 показано ${effectiveLimit} из ${totalFiltered}` 
             : `📺 все ${totalFiltered}`;
-        statsDiv.innerHTML = `📊 Всего: ${totalFiltered} товаров | ${limitText} | ✏️ Изменено: ${editedCount}`;
+        statsDiv.innerHTML = `📊 Всего: ${totalFiltered} товаров | ${limitText} | ✏️ Изменено: ${editedCount}` + rangeFilterHint();
     }
 }
 
@@ -6275,6 +6614,27 @@ function applyRecommendedMin(rowKey, recMin, details) {
     saveState();
     showToast(`✅ Применён MIN ${minType} = ${recMin} для ${rowKey.split('|')[1]}`, 'success');
 }
+// 🛠 v2.13.6 (ОС п.2): почему в онлайн-режиме строк меньше, чем в базовом.
+// В ОНЛАЙН-режиме к таблице применяются фильтры-диапазоны «Запас, дн.» и «В пути, дн.»
+// (панель «Дополнительные фильтры»), в базовом — нет. Значения этих полей сохраняются
+// между сессиями (localStorage), поэтому после прошлых экспериментов онлайн мог показывать,
+// например, 82 186 строк из 84 451 — данные на месте, их «срезают» диапазоны.
+// Теперь активные диапазоны видны прямо в строке статистики.
+function rangeFilterHint() {
+    try {
+        if (typeof isOnlineMode === 'undefined' || !isOnlineMode) return '';
+        const g = (id) => parseInt((document.getElementById(id) || {}).value, 10);
+        let sMin = g('stockMinInput'); let sMax = g('stockMaxInput');
+        let tMin = g('transitMinInput'); let tMax = g('transitMaxInput');
+        if (isNaN(sMin)) sMin = 0; if (isNaN(sMax)) sMax = 999;
+        if (isNaN(tMin)) tMin = 0; if (isNaN(tMax)) tMax = 999;
+        const parts = [];
+        if (sMin !== 0 || sMax !== 999) parts.push('Запас, дн: ' + sMin + '–' + sMax);
+        if (tMin !== 0 || tMax !== 999) parts.push('В пути, дн: ' + tMin + '–' + tMax);
+        return parts.length ? ' | 🎚️ фильтры онлайн-режима: ' + parts.join(', ') + ' (сбросьте в 0–999, чтобы увидеть все строки)' : '';
+    } catch (e) { return ''; }
+}
+
 // 🆕 v2.7: обновление statsInfo без пересборки таблицы
 function updateEditedCount() {
     const statsDiv = document.getElementById('statsInfo');
@@ -6291,7 +6651,7 @@ function updateEditedCount() {
         ? `📺 показано ${effectiveLimit} из ${totalFiltered}` 
         : `📺 все ${totalFiltered}`;
     
-    statsDiv.innerHTML = `📊 Всего: ${totalFiltered} товаров | ${limitText} | ✏️ Изменено: ${editedCount}`;
+    statsDiv.innerHTML = `📊 Всего: ${totalFiltered} товаров | ${limitText} | ✏️ Изменено: ${editedCount}` + rangeFilterHint();
 }
 
 function fixStickyColumns() {
@@ -7808,12 +8168,13 @@ async function exportAllData() {
                 let value = row[col];
                 if (value === undefined || value === null) value = '';
                 if (EDITABLE_COLUMNS.includes(col)) {
+                    // 🛠 v2.13.6 (ОС п.4): в выгрузку попадают ТОЛЬКО реально применённые правки
+                    // (✅ на МИНАХ или ручной ввод). Если правки нет — ячейка пустая, даже если при
+                    // «ВЫЧИСЛИТЬ» в строку попало рассчитанное значение: раньше оно «выживало»
+                    // после «🗑 СБРОСИТЬ ВСЕ ИЗМЕНЕНИЯ», потому что хранилось в кеше строк.
                     const key = `${row["№ магазина"]}|${row["Артикул"]}`;
                     const edited = editedRows.get(key);
-                    if (edited) {
-                        if (col === "Вид минимума") value = edited.видМинимума || '';
-                        if (col === "Кол-во проектов") value = edited.колВоПроектов || '';
-                    }
+                    value = edited ? (col === "Вид минимума" ? (edited.видМинимума || '') : String(edited.колВоПроектов ?? '')) : '';
                 }
                 rowData.push(value);
             }
@@ -9169,6 +9530,128 @@ const MIN_CALC_DEFAULTS = { p441: 90, d500: 14, d500Pri: 22, season: 1, peak: tr
 let minCalcSettings = Object.assign({}, MIN_CALC_DEFAULTS);
 let minCalcResults = [];
 
+// ==================== 📥 v2.13.5: «Выгрузка минимумов» — ручные даты ====================
+// Панель: даты С/ДО по типам мина (441/500/401/902). Таблица: свои даты по строкам (приоритетнее).
+const minRecDates = new Map(); // 'store|art' → { from: 'ГГГГ-ММ-ДД', to: 'ГГГГ-ММ-ДД' }
+function dateToInputVal(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function inputDateToRu(v) {
+    const p = String(v || '').split('-');
+    return (p.length === 3 && p[0] && p[1] && p[2]) ? (p[2] + '.' + p[1] + '.' + p[0]) : '';
+}
+// Даты по умолчанию для типа: С = сегодня; ДО — как в getEndDate (441 → 31.12.2049, 401 → +1 мес, 500/902 → +140 дн)
+function minTypeDefaultDates(type) {
+    const endRu = String(getEndDate(type) || '').split('.');
+    const endYear = (endRu.length === 3) ? +endRu[2] : NaN;
+    const endDate = (!isNaN(endYear) && endYear > 1900) ? new Date(endYear, +endRu[1] - 1, +endRu[0]) : addDays(new Date(), 140);
+    return { from: dateToInputVal(new Date()), to: dateToInputVal(endDate) };
+}
+// Действующие даты типа: из панели «Выгрузка минимумов», пустое поле = дефолт
+function getMinTypeDatesFromPanel(type) {
+    const def = minTypeDefaultDates(type);
+    const f = document.getElementById('minExpFrom_' + type);
+    const to = document.getElementById('minExpTo_' + type);
+    return {
+        from: (f && f.value) ? f.value : def.from,
+        to: (to && to.value) ? to.value : def.to
+    };
+}
+// Счётчик изменённых минимумов + автозаполнение пустых полей панели дефолтами
+function updateMinExportBadge() {
+    // 🛠 v2.13.7: счётчик = сколько строк попадёт в шаблон (рекомендации с изменениями),
+    // построчных правок дат больше нет — даты задаются по типам в «🎯 Настройках рекомендаций MIN»
+    const cnt = document.getElementById('minExportCount');
+    if (cnt) {
+        let changed = 0;
+        try { changed = minCalcResults.filter(function (r) { return r.action !== 'Без изменений'; }).length; } catch (e) {}
+        cnt.textContent = String(changed);
+    }
+    for (const t of ['441', '500', '401', '902']) {
+        const def = minTypeDefaultDates(t);
+        const f = document.getElementById('minExpFrom_' + t);
+        const to = document.getElementById('minExpTo_' + t);
+        if (f && !f.value) f.value = def.from;
+        if (to && !to.value) to.value = def.to;
+    }
+}
+
+// 🛠 v2.13.7 (ОС): правила срока действия мина по типу.
+// 441 → до 31.12.2049; 401 → «С» + 1 месяц; 500 и 902 → «С» + 140 дней.
+// Возвращает максимум для поля «ДО» в формате input[type=date] (ГГГГ-ММ-ДД), '' — нет ограничения.
+function minTypeMaxTo(type, fromVal) {
+    if (String(type) === '441') return '2049-12-31';
+    const p = String(fromVal || '').split('-');
+    if (p.length !== 3 || !p[0] || !p[1] || !p[2]) return '';
+    const d = new Date(+p[0], +p[1] - 1, +p[2]);
+    if (isNaN(d.getTime())) return '';
+    if (String(type) === '401') d.setMonth(d.getMonth() + 1);
+    else d.setDate(d.getDate() + 140); // 500 и 902
+    return dateToInputVal(d);
+}
+// Смена даты в панели «🎯 Настройки рекомендаций MIN»:
+// «С» → «ДО» пересчитывается автоматически по правилу типа (если «ДО» пустое или больше максимума);
+// «ДО» вручную → уменьшить можно, увеличить сверх правила нельзя (календарь ограничен max + контроль).
+function setMinTypeDate(type, which, val) {
+    const f = document.getElementById('minExpFrom_' + type);
+    const to = document.getElementById('minExpTo_' + type);
+    if (!f || !to) return;
+    const maxTo = minTypeMaxTo(type, f.value);
+    if (maxTo) to.max = maxTo; // календарь «ДО» не откроется дальше правила
+    if (which === 'from') {
+        if (val && maxTo && (!to.value || to.value > maxTo)) to.value = maxTo;
+    } else if (val && maxTo && val > maxTo) {
+        to.value = maxTo;
+        const ruleTxt = (String(type) === '401') ? 'С + 1 месяц' : (String(type) === '441' ? '31.12.2049' : 'С + 140 дней');
+        showToast('📅 MIN ' + type + ': срок действия — не более ' + ruleTxt + ' от даты «С». Установлено ' + inputDateToRu(maxTo), 'warning', 5000);
+    }
+    updateMinExportBadge();
+}
+// Правка даты по строке рекомендаций
+function setMinRecDate(idx, which, val) {
+    const r = minCalcResults[idx];
+    if (!r) return;
+    const key = r.store + '|' + r.article;
+    const def = getMinTypeDatesFromPanel(r.type);
+    const cur = minRecDates.get(key) || { from: '', to: '' };
+    cur[which] = val;
+    if ((!cur.from || cur.from === def.from) && (!cur.to || cur.to === def.to)) {
+        minRecDates.delete(key); // вернули значения типа — оверрайд не нужен
+    } else {
+        minRecDates.set(key, cur);
+    }
+    updateMinExportBadge();
+    renderMinTable();
+}
+// «Очистить» в панели: даты типов → дефолт, правки строк → убрать
+function resetMinExportDates() {
+    if (!minRecDates.size) {
+        let hadTypeDates = false;
+        for (const t of ['441', '500', '401', '902']) {
+            const def = minTypeDefaultDates(t);
+            const f = document.getElementById('minExpFrom_' + t);
+            const to = document.getElementById('minExpTo_' + t);
+            if (f && f.value !== def.from) hadTypeDates = true;
+            if (to && to.value !== def.to) hadTypeDates = true;
+            if (f) f.value = def.from;
+            if (to) to.value = def.to;
+        }
+        showToast(hadTypeDates ? '🧹 Даты типов возвращены к значениям по умолчанию' : 'Даты не менялись', 'info', 1500);
+        return;
+    }
+    minRecDates.clear();
+    for (const t of ['441', '500', '401', '902']) {
+        const def = minTypeDefaultDates(t);
+        const f = document.getElementById('minExpFrom_' + t);
+        const to = document.getElementById('minExpTo_' + t);
+        if (f) f.value = def.from;
+        if (to) to.value = def.to;
+    }
+    updateMinExportBadge();
+    renderMinTable();
+    showToast('🧹 Даты сброшены к значениям по умолчанию', 'info');
+}
+
 function restoreMinSettings() {
     try {
         const saved = JSON.parse(localStorage.getItem('stockwise_mincalc'));
@@ -9215,6 +9698,8 @@ function computeMinRecommendations() {
     const st = readMinSettings();
     const data = filteredCalculatedResult.length ? filteredCalculatedResult : cachedData.fullData;
     minCalcResults = [];
+    minRecDates.clear(); // 📥 v2.13.5: новый расчёт — правки дат по строкам сбрасываются
+    updateMinExportBadge();
 
     for (const row of data) {
         const store = row["№ магазина"] || '';
@@ -9342,7 +9827,7 @@ function renderMinTable() {
     if (!tbody) return;
     tbody.innerHTML = '';
     if (!minCalcResults.length) {
-        tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;color:var(--text-muted);padding:10px;">Нажмите «🧮 РАССЧИТАТЬ» после вычисления сводной таблицы</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="13" style="text-align:center;color:var(--text-muted);padding:10px;">Нажмите «🧮 РАССЧИТАТЬ» после вычисления сводной таблицы</td></tr>';
         return;
     }
     let sorted = minCalcResults.filter(function (r) { return r.action !== "Без изменений"; });
@@ -9378,6 +9863,9 @@ function renderMinTable() {
             + (transferLink ? ' <span style="color:#1565c0;font-weight:700;">🚚 уже в заявке на трансфер (вкл. ПУТО/УТО) — возможно, MIN не нужен</span>' : '');
         // 📊 эффект MIN: сколько дней продаж покроет рекомендуемое количество
         const effect = (r.qty > 0 && r.dayAvg > 0) ? ' <span style="color:var(--text-muted);font-weight:400;font-size:0.55rem;">≈ ' + Math.round(r.qty / r.dayAvg) + ' дн</span>' : '';
+        // 🛠 v2.13.7 (ОС): построчные даты «С / ДО» убраны из таблицы — даты задаются один раз
+        // по типам мина в панели «🎯 Настройки рекомендаций MIN» (с автоправилами и ограничением
+        // календаря) и попадают в колонки «Действует с/по» шаблона.
         tr.innerHTML =
             '<td class="rank">' + (idx + 1) + '</td>' +
             '<td>' + r.store + '</td>' +
@@ -9476,7 +9964,13 @@ function exportMinTemplate() {
 
     source.forEach(function (r) {
         // Пары (0-based индексы в массиве значений): 2/3 — артикульный уровень, 4/5 — Бест, 6/7 — 20/80, 8/9 — 80/20
-        const rowVals = ["", "", "", "", "", "", "", "", "", "", dateFrom, dateTo];
+        // 📥 v2.13.5: даты строки — правка из таблицы рекомендаций → даты типа из панели «Выгрузка минимумов» → дефолт
+        const dKey = r.store + '|' + r.article;
+        const dOv = minRecDates.get(dKey) || null;
+        const tDates = getMinTypeDatesFromPanel(r.type);
+        const rowFrom = (dOv && dOv.from) ? inputDateToRu(dOv.from) : inputDateToRu(tDates.from);
+        const rowTo = (dOv && dOv.to) ? inputDateToRu(dOv.to) : inputDateToRu(tDates.to);
+        const rowVals = ["", "", "", "", "", "", "", "", "", "", rowFrom, rowTo];
         rowVals[0] = r.store;
         rowVals[1] = r.article;
         if (r.qty > 0) {
@@ -9513,7 +10007,10 @@ function exportMinTemplate() {
         link.click();
         document.body.removeChild(link);
         URL.revokeObjectURL(link.href);
-        showToast('✅ Шаблон MIN выгружен: ' + source.length + ' строк (действует по ' + dateTo + ')', 'success');
+        const customCnt = source.filter(function (x) { return minRecDates.has(x.store + '|' + x.article); }).length;
+        showToast('✅ Шаблон MIN выгружен: ' + source.length + ' строк'
+            + (customCnt ? ' (со своими датами: ' + customCnt + ')' : '')
+            + ' — даты типов из панели «Выгрузка минимумов»', 'success');
     }).catch(function (err) {
         console.error(err);
         showToast('Ошибка: ' + err.message, 'error');
@@ -9521,11 +10018,18 @@ function exportMinTemplate() {
 }
 window.exportMinTemplate = exportMinTemplate;
 window.applySingleMinRec = applySingleMinRec;
+window.setMinRecDate = setMinRecDate;         // 📥 v2.13.5: ручные даты С/ДО в рекомендациях MIN
+window.resetMinExportDates = resetMinExportDates;
+window.updateMinExportBadge = updateMinExportBadge;
+window.setMinTypeDate = setMinTypeDate;        // 🛠 v2.13.7: даты типов в «🎯 Настройках рекомендаций MIN»
 
 // ==================== ИНИЦИАЛИЗАЦИЯ ====================
 document.addEventListener('DOMContentLoaded', function() {
     // ⚡ ПУНКТ 5: инициализируем кэш DOM
     initDomCache();
+
+    // 📥 v2.13.5: панель «Выгрузка минимумов» — заполняем пустые даты дефолтами
+    try { updateMinExportBadge(); } catch (e) {}
 
     // 🆕 v2.6: восстанавливаем мультивыбор подотделов
     if (appState.selectedSubdepartments && appState.selectedSubdepartments.length) {
@@ -9885,9 +10389,227 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('🆕 v2.13.1: новая вкладка "🔁 МС/ТС" — обмен мёртвым/токсичным стоком между магазинами (замена макроса); «➕» добавляет в общую заявку ПУТО/УТО');
     console.log('🛠 v2.13.3: багфикс «Мин» — целевой день = ЗАВТРА с перескоком через выходные (в пт/сб ищем ПН, а не СБ/ВС); матчатся любые сочетания дней из отчёта («СР», «ПН,СР», «ПН,СР,ПТ», «ВТ,ЧТ» …); регистронезависимо; повторный клик по чипу пересчитывает список');
     console.log('🆕 v2.13.4: «Наибольший резерв MIN» показывает срок действия мина — «441 ПМ (23) (до 02.03.2027)»; голубая подсветка признака ПУТО = 1 в основной таблице; в МС/ТС колонки переименованы (остаток/покрытие получателя + будущий сток «после: N шт»); исправлена ошибка sum is not defined');
+    console.log('🆕 v2.13.5: каскад-панель «📥 Выгрузка минимумов» — даты С/ДО по типам 441/500/401/902 + счётчик изменённых и кнопки «Очистить/Выгрузить»; в таблице рекомендаций MIN редактируемые даты по строкам (приоритетнее дат типа); выбранные даты попадают в «Действует с/по» шаблона минов; для «снять» (0/-1) — даты типа как есть');
+    console.log('🆕 v2.13.6 (ОС коллег): 1) МС/ТС и ПУТО/УТО — кнопки −/+ у «Передать, шт», строка обновляется на месте без пересортировки (больше не «улетает»); 2) статистика показывает активные фильтры-диапазоны онлайн-режима (причина разницы 82 186 vs 84 451 строк); 3) ПУТО/УТО — УТО и ПУТО разнесены по разным столбцам, флажки УТО/ПУТО и «Показывать остаток 0» в панели правил (работают до и после расчёта), остаток 0 остаётся в таблице даже без донора; остаток получателя тянется из «Запас, шт.» (уже за вычетом ЭКСПО и Брака); 4) «Вид минимума»/«Кол-во проектов» заполняются только применёнными правками — авто-подстановка резервов убрана, сброс теперь очищает полностью; 5) СТМ: если срока поставки нет в «Детали поставки», а имя поставщика латиницей — срок по умолчанию 5 дн; 6) МС/ТС — кнопка «⬇️ Excel заявки»: выгрузка набранных позиций в Excel с группировкой по донорам и подытогами (формат «📦 Быстрой сборки») + лист «Сводка по донорам».');
+    console.log('🆕 v2.13.7 (ОС коллег): 1) ПУТО/УТО — столбец УТО подсвечивается фиолетовым (ПУТО — голубым); 2) МИНЫ — построчная колонка «📅 Даты С / ДО» убрана, даты действия по типам мина (441/500/401/902) перенесены в панель «🎯 Настройки рекомендаций MIN»: без изменений всё автоматически (С — сегодня; ДО: 441 → 31.12.2049, 401 → С + 1 мес, 500/902 → С + 140 дн), при смене «С» дата «ДО» пересчитывается сама, календарь «ДО» не даёт поставить дальше правила, уменьшить можно вручную; счётчик «Изменённые минимумы» = число строк в шаблоне.');
     console.log('🆕 v2.4: "Наименование" компактнее (0.55rem, max 190px, обрезка с ...)');
     console.log('🆕 v2.4: Ускорение фильтрации — debounce 150мс, прогресс-бар 5→25→35→65→80→100%, кэш DOM');
+    console.log('🎄 v2.14: новогодний релиз (отдельный файл) — всё из v2.13.7 + праздничное оформление: снег, гирлянда, ёлка-салют (клик), выключатель 🎄 слева внизу. Изолированный блок — на расчёты не влияет.');
 });
+</script>
+<!-- ==== 🎄 v2.14: новогоднее оформление — ИЗОЛИРОВАННЫЙ блок, основной код не затронут.
+     Снег + гирлянда + ёлка (клик = салют) + выключатель 🎄 слева внизу (запоминается).
+     Все слои pointer-events:none (кроме ёлки и кнопки), ниже модальных окон, при скрытой вкладке анимация останавливается. ==== -->
+<style id="festiveStyle">
+#festiveGarland{position:fixed;top:0;left:0;right:0;height:20px;z-index:9000;pointer-events:none;display:flex;justify-content:space-evenly;align-items:flex-start;overflow:hidden}
+#festiveGarland:before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#2e7d32,#fdd835,#2e7d32);opacity:.5;border-radius:0 0 3px 3px}
+#festiveGarland .fb{width:9px;height:12px;border-radius:50%/40% 40% 60% 60%;margin-top:4px;animation:fBlink 1.8s ease-in-out infinite}
+@keyframes fBlink{0%,100%{opacity:.95;filter:brightness(1.25)}50%{opacity:.3;filter:brightness(.8)}}
+#festiveSnow{position:fixed;inset:0;z-index:8990;pointer-events:none}
+#festiveConfetti{position:fixed;inset:0;z-index:9500;pointer-events:none}
+#festiveTree{position:fixed;right:14px;bottom:12px;font-size:46px;line-height:1;z-index:9100;cursor:pointer;user-select:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));animation:fSway 4.5s ease-in-out infinite;transform-origin:50% 0}
+#festiveTree:hover{filter:drop-shadow(0 3px 8px rgba(0,0,0,.45)) brightness(1.15)}
+@keyframes fSway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+#festiveToggle{position:fixed;left:14px;bottom:12px;z-index:9110;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);cursor:pointer;font-size:17px;line-height:1;padding:0;opacity:.85}
+#festiveToggle:hover{opacity:1;transform:scale(1.08)}
+#festiveCountdown{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9105;background:rgba(20,20,20,.55);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:5px 14px;font-size:0.72rem;font-weight:700;letter-spacing:.02em;cursor:pointer;user-select:none;backdrop-filter:blur(3px);white-space:nowrap}
+#festiveCountdown small{font-weight:400;opacity:.85;font-variant-numeric:tabular-nums}
+#festiveCountdown.min{padding:5px 10px}
+#festiveGift{position:fixed;right:74px;bottom:16px;font-size:36px;line-height:1;z-index:9100;cursor:pointer;user-select:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));transition:transform .15s}
+#festiveGift:hover{transform:scale(1.15) rotate(-6deg)}
+#festiveWish{position:fixed;right:56px;bottom:72px;z-index:9120;background:linear-gradient(135deg,#1B5E20,#2e7d32);color:#fff;border-radius:12px;padding:8px 14px;font-size:0.72rem;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.3);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none;max-width:280px;text-align:center}
+#festiveWish.show{opacity:1;transform:translateY(0)}
+#festiveHat{position:absolute;top:-10px;right:-7px;width:17px;height:11px;background:#e53935;border-radius:60% 70% 0 0/100% 100% 0 0;transform:rotate(24deg);box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+#festiveHat:before{content:'';position:absolute;left:-2px;bottom:-2px;width:21px;height:4px;background:#fff;border-radius:3px}
+#festiveHat:after{content:'';position:absolute;right:-4px;top:-5px;width:7px;height:7px;background:#fff;border-radius:50%}
+body.festive-off #festiveGarland,body.festive-off #festiveSnow,body.festive-off #festiveConfetti,body.festive-off #festiveTree,body.festive-off #festiveCountdown,body.festive-off #festiveGift,body.festive-off #festiveWish,body.festive-off #festiveHat{display:none!important}
+body.festive-off #festiveToggle{filter:grayscale(1);opacity:.5}
+</style>
+<div id="festiveGarland" aria-hidden="true"></div>
+<canvas id="festiveSnow" aria-hidden="true"></canvas>
+<canvas id="festiveConfetti" aria-hidden="true"></canvas>
+<div id="festiveTree" role="button" title="С Новым годом! Кликни — салют 🎉">🎄</div>
+<div id="festiveCountdown" role="button" title="Обратный отсчёт до Нового года (клик — свернуть/развернуть)">🎄</div>
+<div id="festiveGift" role="button" title="Открыть подарок 🎁">🎁</div>
+<div id="festiveWish" aria-hidden="true"></div>
+<button id="festiveToggle" type="button">🎄</button>
+<script>
+(function () {
+    'use strict';
+    if (window.__stockwiseFestive) return;
+    try {
+        var KEY = 'stockwise_festive_v1';
+        var reduced = false;
+        try { reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+        var saved = null;
+        try { saved = localStorage.getItem(KEY); } catch (e) {}
+        var on = (saved === null) ? !reduced : (saved === '1');
+        var garland = document.getElementById('festiveGarland');
+        var snowC = document.getElementById('festiveSnow');
+        var confC = document.getElementById('festiveConfetti');
+        var tree = document.getElementById('festiveTree');
+        var toggle = document.getElementById('festiveToggle');
+        if (!garland || !snowC || !confC || !tree || !toggle) return;
+        var cols = ['#e53935', '#fdd835', '#43a047', '#1e88e5', '#8e24aa', '#fb8c00'];
+        var gHtml = '';
+        for (var i = 0; i < 18; i++) {
+            gHtml += '<span class="fb" style="background:' + cols[i % cols.length] + ';box-shadow:0 0 6px ' + cols[i % cols.length] + ';animation-delay:' + (i * 0.13).toFixed(2) + 's"></span>';
+        }
+        garland.innerHTML = gHtml;
+        var snowCtx = snowC.getContext('2d');
+        var confCtx = confC.getContext('2d');
+        var W = 0, H = 0, flakes = [], conf = [], snowRaf = 0, confRaf = 0, confEnd = 0;
+        function size() {
+            W = window.innerWidth; H = window.innerHeight;
+            snowC.width = W; snowC.height = H; confC.width = W; confC.height = H;
+        }
+        function mkFlakes() {
+            flakes = [];
+            var n = Math.min(60, Math.max(28, Math.round(W / 32)));
+            for (var i = 0; i < n; i++) {
+                flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 0.8 + Math.random() * 1.9, v: 0.3 + Math.random() * 0.9, ph: Math.random() * 6.2832, sw: 0.4 + Math.random() * 1.1 });
+            }
+        }
+        function snowStep() {
+            snowCtx.clearRect(0, 0, W, H);
+            snowCtx.fillStyle = '#ffffff';
+            for (var i = 0; i < flakes.length; i++) {
+                var f = flakes[i];
+                f.y += f.v; f.ph += 0.012; f.x += Math.sin(f.ph) * f.sw * 0.35;
+                if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+                if (f.x > W + 4) f.x = -4; else if (f.x < -4) f.x = W + 4;
+                snowCtx.globalAlpha = 0.45 + 0.4 * Math.sin(f.ph * 0.7 + i);
+                snowCtx.beginPath(); snowCtx.arc(f.x, f.y, f.r, 0, 6.2832); snowCtx.fill();
+            }
+            snowCtx.globalAlpha = 1;
+            snowRaf = requestAnimationFrame(snowStep);
+        }
+        var CCOL = ['#e53935', '#fdd835', '#43a047', '#1e88e5', '#8e24aa', '#fb8c00', '#ff8a80', '#b9f6ca'];
+        function burst(x, y) {
+            for (var i = 0; i < 130; i++) {
+                var a = Math.random() * 6.2832, sp = 2 + Math.random() * 6.5;
+                conf.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2.2, w: 4 + Math.random() * 5, h: 3 + Math.random() * 4, rot: Math.random() * 6.2832, vr: (Math.random() - 0.5) * 0.3, col: CCOL[i % CCOL.length], life: 1 });
+            }
+            confEnd = Date.now() + 2600;
+            if (!confRaf) confRaf = requestAnimationFrame(confStep);
+        }
+        function confStep() {
+            confCtx.clearRect(0, 0, W, H);
+            for (var i = conf.length - 1; i >= 0; i--) {
+                var p = conf[i];
+                p.vy += 0.11; p.vx *= 0.992; p.vy *= 0.995; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 0.007;
+                if (p.life <= 0 || p.y > H + 12) { conf.splice(i, 1); continue; }
+                confCtx.save(); confCtx.translate(p.x, p.y); confCtx.rotate(p.rot);
+                confCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
+                confCtx.fillStyle = p.col; confCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); confCtx.restore();
+            }
+            confCtx.globalAlpha = 1;
+            if (conf.length && Date.now() < confEnd + 4000) { confRaf = requestAnimationFrame(confStep); }
+            else { confRaf = 0; confCtx.clearRect(0, 0, W, H); conf = []; }
+        }
+        function apply() {
+            document.body.classList.toggle('festive-off', !on);
+            toggle.title = on ? 'Новогоднее оформление: ВКЛ (нажмите, чтобы выключить)' : 'Новогоднее оформление: ВЫКЛ (нажмите, чтобы включить)';
+            if (on) {
+                size(); mkFlakes();
+                if (!snowRaf) snowRaf = requestAnimationFrame(snowStep);
+            } else {
+                if (snowRaf) { cancelAnimationFrame(snowRaf); snowRaf = 0; }
+                if (confRaf) { cancelAnimationFrame(confRaf); confRaf = 0; }
+                try { snowCtx.clearRect(0, 0, W, H); confCtx.clearRect(0, 0, W, H); } catch (e) {}
+                conf = [];
+            }
+        }
+        var rsT = 0;
+        window.addEventListener('resize', function () {
+            if (!on) return;
+            clearTimeout(rsT);
+            rsT = setTimeout(function () { size(); mkFlakes(); }, 180);
+        });
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) {
+                if (snowRaf) { cancelAnimationFrame(snowRaf); snowRaf = 0; }
+                if (confRaf) { cancelAnimationFrame(confRaf); confRaf = 0; }
+            } else if (on && !snowRaf) {
+                snowRaf = requestAnimationFrame(snowStep);
+            }
+        });
+        tree.addEventListener('click', function () {
+            if (!on) return;
+            var r = tree.getBoundingClientRect();
+            burst(r.left + r.width / 2, r.top + r.height / 3);
+            showWish();
+        });
+        toggle.addEventListener('click', function () {
+            on = !on;
+            try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+            apply();
+        });
+        // ⏳ v2.14+: обратный отсчёт до Нового года (клик — свернуть в 🎄 и обратно).
+        // 1–7 января: «С Новым годом»; после 7 января плашка прячется сама.
+        var cd = document.getElementById('festiveCountdown');
+        var gift = document.getElementById('festiveGift');
+        var wish = document.getElementById('festiveWish');
+        var cdMini = false, wishT = 0;
+        var WISH = [
+            'Успехов в новом году! 🎉',
+            'Минимум остатков — максимум продаж! 📊',
+            'Пусть MIN всегда сходится с фактом! 😉',
+            'Счастья, здоровья и точных отчётов! 🧾',
+            'Лёгких инвентаризаций и нулевых пересортов! 📦',
+            'Пусть СДО радует, а брак молчит! ✨',
+            'С Новым годом! 🎄✨'
+        ];
+        function pad2(n) { return (n < 10 ? '0' : '') + n; }
+        function showWish() {
+            if (!wish) return;
+            wish.textContent = WISH[Math.floor(Math.random() * WISH.length)];
+            wish.classList.add('show');
+            clearTimeout(wishT);
+            wishT = setTimeout(function () { wish.classList.remove('show'); }, 2600);
+        }
+        function tickCd() {
+            if (!cd) return;
+            var now = new Date();
+            if (now.getMonth() === 0 && now.getDate() <= 7) { cd.innerHTML = '🎉 С Новым годом, коллеги!'; return; }
+            if (now.getMonth() === 0 && now.getDate() > 7) { cd.style.display = 'none'; return; }
+            if (cdMini) { cd.textContent = '🎄'; return; }
+            var ms = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0) - now;
+            var d = Math.floor(ms / 864e5);
+            var h = Math.floor(ms % 864e5 / 36e5);
+            var m = Math.floor(ms % 36e5 / 6e4);
+            var s = Math.floor(ms % 6e4 / 1e3);
+            cd.innerHTML = '🎄 До Нового года: <small>' + d + ' д ' + pad2(h) + ':' + pad2(m) + ':' + pad2(s) + '</small>';
+        }
+        if (cd) {
+            setInterval(tickCd, 1000);
+            tickCd();
+            cd.addEventListener('click', function () { cdMini = !cdMini; cd.classList.toggle('min', cdMini); tickCd(); });
+        }
+        if (gift) {
+            gift.addEventListener('click', function () {
+                if (!on) return;
+                var r = gift.getBoundingClientRect();
+                burst(r.left + r.width / 2, r.top + r.height / 2);
+                showWish();
+            });
+        }
+        // 🎅 шапка Санты на бейдже версии в шапке
+        try {
+            var h1 = document.querySelector('h1');
+            var badge = h1 ? h1.querySelector('span') : null;
+            if (badge) {
+                badge.style.position = 'relative';
+                var hat = document.createElement('i');
+                hat.id = 'festiveHat';
+                badge.appendChild(hat);
+            }
+        } catch (e) {}
+        apply();
+        window.__stockwiseFestive = true;
+        console.log('🎄 v2.14: новогоднее оформление ' + (on ? 'ВКЛЮЧЕНО' : 'выключено') + ' — переключатель 🎄 слева внизу, салют по клику на ёлку и подарок 🎁 (с пожеланиями), обратный отсчёт внизу по центру (клик — свернуть), шапка Санты на бейдже версии');
+    } catch (e) { try { console.warn('🎄 новогоднее оформление отключено:', e); } catch (e2) {} }
+})();
 </script>
 </body>
 </html>
