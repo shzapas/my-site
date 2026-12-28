@@ -609,7 +609,7 @@
         .cascade-report-item.active-cascade .cascade-content { max-height: 80px; padding: 6px 10px; border-top: 1px solid var(--border-color); }
         .upload-status { display: inline-flex; align-items: center; margin-left: 6px; font-size: 12px; }
         .links-cascade { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; background: var(--bg-card); border-radius: 12px; margin-top: 8px; }
-        .links-cascade.open { max-height: 500px; padding: 10px; border: 1px solid var(--border-color); }
+        .links-cascade.open { max-height: 600px; padding: 10px; border: 1px solid var(--border-color); }
         .report-link-item { display: block; padding: 4px 10px; margin: 4px 0; background: var(--bg-panel); border-radius: 30px; text-decoration: none; color: var(--text-primary); font-size: 0.65rem; font-weight: 500; border-left: 4px solid #FF8C00; transition: 0.2s; }
         .report-link-item:hover { background: var(--table-hover); }
         
@@ -854,6 +854,10 @@
         .quick-filter-btn.puto-active.active { background: #1e88e5; color: white; border-color: #1e88e5; }
         
         .quick-filter-status { font-size: 0.5rem; color: #1a5e1a; margin-top: 2px; text-align: center; }
+        /* 🆕 v2.14 PBI: контекстная подсказка быстрых фильтров (появляется через ~1.2с наведения) */
+        .qf-tooltip { position: fixed; z-index: 9999; max-width: 290px; background: #1f2d1e; color: #fff; font-size: 0.64rem; line-height: 1.5; padding: 9px 12px; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+        .qf-tooltip.show { opacity: 1; }
+        .qf-tooltip b { color: #ffd54f; }
         
         .column-toggle-group { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; max-height: 80px; overflow-y: auto; }
         .column-toggle-item { display: flex; align-items: center; gap: 3px; font-size: 0.5rem; background: var(--bg-panel); padding: 1px 6px; border-radius: 10px; border: 1px solid var(--border-light); color: var(--text-primary); }
@@ -1611,6 +1615,8 @@
                     <a class="report-link-item" href="https://clck.ru/3U5TyF" target="_blank">8️⃣ Недопоставки</a>
                     <a class="report-link-item" href="https://clck.ru/3U5TzJ" target="_blank">9️⃣ Коррекции запасов магазинов</a>
                     <a class="report-link-item" href="https://clck.ru/3U5U25" target="_blank">🔟 Отчёт по поставщикам Алмаз</a>
+                    <a class="report-link-item" href="https://clck.ru/3XqnC7" target="_blank" style="border-left-color:#26A69A;">1️⃣1️⃣ Доступность артикулов на проект</a>
+                    <a class="report-link-item" href="https://clck.ru/3XqnCh" target="_blank" style="border-left-color:#66BB6A;">1️⃣2️⃣ Теоретическая доступность ТОП100 профи</a>
                 </div>
             </div>
             
@@ -1684,6 +1690,7 @@
                     <button class="quick-filter-btn puto-active" data-filter="puto" id="filterPutoBtn">📌 ПУТО</button>
                 </div>
                 <div id="quickFilterStatus" class="quick-filter-status">🔍 Показаны все товары</div>
+                <div id="qfTooltip" class="qf-tooltip" role="tooltip"></div>
                 
                 <div class="info-note" style="color:#1a5e1a;">Выберите подотдел для полного списка</div>
                 <div style="margin-top:10px; padding:9px 10px; background:rgba(255,140,0,0.08); border-radius:10px; border:1px solid rgba(255,140,0,0.2); display:none;">
@@ -2367,7 +2374,8 @@
                         3️⃣ <b>«Передать, шт»</b> — сколько донор может отдать: min(запас донора; горизонт×СДО получателя − его запас − в пути), но не меньше 1. Число можно править вручную.<br>
                         4️⃣ Кнопка «➕» добавляет позицию в <b>общую заявку на трансфер</b> (вкладка 🚚 ПУТО/УТО) — дальше «📦 Быстрая сборка» и «🧾 Сопроводиловка» работают как обычно, донором будет магазин с МС/ТС. Набрали «что куда отправить» — жмите <b>«⬇️ Excel заявки»</b> прямо здесь: Excel с группировкой по донорам, подытогами и листом «Сводка по донорам» (формат «📦 Быстрой сборки»).<br>
                         5️⃣ У мёртвого стока донора нет продаж, поэтому его покрытие после передачи показывается как «∞» — товар у него всё равно лежит без движения.<br>
-                        6️⃣ Это замена ручного макроса «прогнать список МС/ТС по всем магазинам и посмотреть, где запас меньше» — теперь всё считается одной кнопкой.
+                        6️⃣ Это замена ручного макроса «прогнать список МС/ТС по всем магазинам и посмотреть, где запас меньше» — теперь всё считается одной кнопкой.<br>
+                        7️⃣ <b>Фильтры панели работают и здесь</b>: донор берётся из отфильтрованной сводной — поставили ТОП=1 (или подотделы, тип, запас) → к трансферу предлагаются только эти товары. Экспо-гамма исключается автоматически: товары с признаками <b>ТОП=2 / LOC=2</b> (распределённый сток, весь товар на экспо) не предлагаются ни как донор, ни как получатель — их малый запас является нормой.
                     </div>
                 </details>
 
@@ -3134,7 +3142,7 @@ function trOpenAssembly() {
 // ==================== 🔁 v2.13.1: вкладка МС/ТС — обмен мёртвым/токсичным стоком ====================
 // Замена ручного макроса: для товаров с метками МС/ТС в магазине-доноре ищем другие магазины,
 // где тот же артикул продаётся (СДО>0) и запас меньше — кандидатов, куда передать сток.
-const mstsState = { rows: [], sortKey: 'cost', sortDir: -1 };
+const mstsState = { rows: [], sortKey: 'cost', sortDir: -1, expoSkipped: 0 };
 const MST_SORT_NUMERIC = new Set(['donorStock','stock','cover','sdo','give','cost']);
 
 function mstsSetSort(k) {
@@ -3212,7 +3220,11 @@ function computeMstsCandidates() {
     const onlyLocal = document.getElementById('mstsOnlyLocal') ? document.getElementById('mstsOnlyLocal').checked : false;
     const localSet = new Set(String((document.getElementById('trLocalGroup') || {}).value || '').split(',').map(x => x.trim()).filter(Boolean));
 
-    const base = cachedData.fullData || [];
+    // 🛠 v2.14 PBI (ОС): доноры и получатели — из ОТФИЛЬТРОВАННОЙ сводной:
+    // фильтры левой панели (ТОП, подотделы, тип, запас, поиск, быстрые фильтры) теперь работают и здесь
+    const base = (typeof filteredCalculatedResult !== 'undefined' && filteredCalculatedResult.length)
+        ? filteredCalculatedResult
+        : (cachedData.fullData || []);
 
     // индекс артикулов по всем остальным магазинам (потенциальные получатели)
     const byArt = new Map();
@@ -3228,6 +3240,7 @@ function computeMstsCandidates() {
     // 1) МС/ТС-товары донора → 2) получатели с меньшим запасом
     const out = [];
     const seenPairs = new Set();
+    let skippedExpo = 0; // 🛠 v2.14 PBI (ОС): сколько экспо-позиций (ТОП2/LOC2) исключено у донора
     for (const d of base) {
         if (String(d["№ магазина"] ?? '').trim() !== donor) continue;
         const mc = toNumber(d["МС"], 0) > 0;
@@ -3235,6 +3248,11 @@ function computeMstsCandidates() {
         if (!mc && !ts) continue;
         if (typeSel === 'ms' && !mc) continue;
         if (typeSel === 'ts' && !ts) continue;
+        // 🛠 v2.14 PBI (ОС): ТОП=2 или LOC=2 — распределённая гамма (весь товар на экспо).
+        // Это и есть ТС/МС по механике, но к трансферу его предлагать не нужно — исключаем.
+        const dTop = toNumber(d["ТОП"], 0);
+        const dLoc2 = String(d["LOC"] ?? '').toUpperCase().includes('LOC2');
+        if (dTop === 2 || dLoc2) { skippedExpo++; continue; }
         const art = String(d["Артикул"] ?? '').trim();
         if (!art) continue;
         const dStock = Math.max(0, toNumber(d["Запас, шт."], 0));
@@ -3254,8 +3272,12 @@ function computeMstsCandidates() {
             const stock = Math.max(0, toNumber(r["Запас, шт."], 0));
             const onWay = Math.max(0, toNumber(r["В пути, шт."], 0));
             const cover = sdo > 0 ? stock / sdo : 999;
-            return { st, sdo, stock, onWay, cover };
+            // 🛠 v2.14 PBI (ОС): получатель с ТОП=2/LOC=2 — тоже экспо-гамма, его малый запас
+            // является нормой (распределённый сток) — не отбираем у него товар
+            const top2loc2 = toNumber(r["ТОП"], 0) === 2 || String(r["LOC"] ?? '').toUpperCase().includes('LOC2');
+            return { st, sdo, stock, onWay, cover, top2loc2 };
         })
+        .filter(c => !c.top2loc2)
         .filter(c => !onlySelling || c.sdo > 0)
         .filter(c => c.cover <= maxCover)
         .filter(c => !onlyLocal || localSet.has(c.st))
@@ -3282,8 +3304,9 @@ function computeMstsCandidates() {
 
     out.sort((a, b) => (b.frozenRub - a.frozenRub) || (a.cover - b.cover));
     mstsState.rows = out;
+    mstsState.expoSkipped = skippedExpo; /* 🛠 v2.14 PBI (ОС) */
     renderMstsTable();
-    if (out.length) showToast('🔁 МС/ТС: найдено ' + out.length + ' вариантов передачи (донор — магазин ' + donor + ')', 'success');
+    if (out.length) showToast('🔁 МС/ТС: найдено ' + out.length + ' вариантов передачи (донор — магазин ' + donor + (skippedExpo ? '; исключено экспо ТОП2/LOC2: ' + skippedExpo : '') + ')', 'success');
 }
 
 function renderMstsTable() {
@@ -3300,7 +3323,7 @@ function renderMstsTable() {
         });
     }
     if (!shown.length) {
-        body.innerHTML = '<tr><td colspan="12" style="text-align:center; padding:24px; color:var(--text-secondary);">Позиций не найдено: выберите магазин-донор с метками МС/ТС (или ослабьте фильтры получателя)</td></tr>';
+        body.innerHTML = '<tr><td colspan="12" style="text-align:center; padding:24px; color:var(--text-secondary);">Позиций не найдено: проверьте магазин-донор с метками МС/ТС, фильтры панели (ТОП, запас, подотделы) и настройки получателя</td></tr>';
     } else {
         body.innerHTML = shown.map((r, i) => {
             const key = r.store + '|' + r.art;
@@ -3359,7 +3382,8 @@ function updateMstsSummary() {
             + ' · заморожено у донора: <b style="color:#B71C1C;">' + frozenSum.toLocaleString('ru') + ' ₽</b>'
             + ' · стоимость к перемещению (DPAC): <b style="color:#1565c0;">' + costSum.toLocaleString('ru') + ' ₽</b>'
             + ' · донор: <b>магазин ' + (shown[0] ? shown[0].donor.store : '') + '</b>'
-            + ' · в заявке: <b>' + trState.basket.size + '</b>';
+            + ' · в заявке: <b>' + trState.basket.size + '</b>'
+            + (mstsState.expoSkipped ? '<div style="font-size:0.6rem; color:var(--text-secondary); margin-top:4px;">🚫 Исключено экспо-позиций донора (ТОП=2 / LOC=2, распределённая гамма): <b>' + mstsState.expoSkipped + '</b> · донор берётся из отфильтрованной сводной — фильтры панели (ТОП, подотделы, тип, запас) учтены</div>' : '');
     } else {
         sum.style.display = 'none';
     }
@@ -4120,6 +4144,8 @@ function isMinOrderDay(daysString) {
 // ==================== БАЗОВЫЕ КОЛОНКИ ====================
 const BASE_COLUMNS = [
     "№ магазина","Артикул","Наименование","BEST гамма","BEST NEXT","Гамма","ТОП","LOC","Статус","CPQ","Новинка",
+    "Сейчас в сезоне", /* 🆕 v2.14: флаг из отчёта ГАММА — 1 = товар в сезонном периоде */
+    "Проекты","Топ-100 профи", /* 🆕 v2.14 PBI: флаги из отчётов «Проекты» (Представленность проектов) и «Топ-100 профи» (Доступность стока) — 1 = артикул найден в отчёте */
     "% разницы РРЦ и ПЦ","max дн.","Авто min","min ЦО Проект","min ЦО ПАК-Подиум","min ЦО коорд","min 401 NEW","min 441 ПМ","min 500 Проект","min 902 B2B",
     "max шт.","Брак","ЭКСПО","През. минимум","ТЖ/ПАК","Подиум магазина","Улич. Торг", "Доп. презентация","Наибольший резерв MIN","Наибольший резерв MIN (число)",
     "Вид минимума","Кол-во проектов",
@@ -4262,7 +4288,10 @@ const reportFilePatterns = {
     "ЭКСПО": ["экспо", "expo", "EXPO"],
     "Детали поставки": ["детали-поставки", "детали поставки", "детали"],
     "Коррекции": ["коррекции", "korrek"],
-    "Недопоставки": ["недопоставки", "nedopostav"]
+    "Недопоставки": ["недопоставки", "nedopostav"],
+    /* 🆕 v2.14 PBI: «топ-100» раньше «проекты», чтобы «Топ-100-профи.xlsx» не поймался как «проекты» */
+    "Топ-100 профи": ["топ-100", "топ100", "топ-100-профи", "top-100"],
+    "Проекты": ["проекты", "проект", "projekty"]
 };
 
 // ==================== Определение отчёта по СОДЕРЖИМОМУ (колонкам), а не по имени ====================
@@ -4305,6 +4334,9 @@ function detectRoleByColumns(headers) {
     if (hs.has('Схема поставки оптимальна?')) return 'Детали поставки';
     if (hs.has('Недопоставки') || hs.has('Кол-во недопоставок')) return 'Недопоставки';
     if (hs.has('ЭКСПО')) return 'ЭКСПО';
+    // 🆕 v2.14 PBI: отчёты «Проекты» и «Топ-100 профи» — по уникальным колонкам
+    if (hs.has('Потребность на проект') && hs.has('Проект')) return 'Проекты';
+    if (hs.has('Доступно для продажи') && hs.has('Лог ТОП')) return 'Топ-100 профи';
     return null;
 }
 
@@ -4326,6 +4358,7 @@ function freshnessText(ts) {
 const excelHeaderColors = {
     "№ магазина": "FFB347", "Артикул": "FFB347", "Наименование": "FFB347",
     "BEST гамма": "FFF8E1", "BEST NEXT": "FFF8E1", "Гамма": "FFB347",
+    "Проекты": "FFB2EBDF", "Топ-100 профи": "FFC8E6C9", /* 🆕 v2.14 PBI: бирюзовый / зелёный */
     "ТОП": "FFB347", "LOC": "FFB347", "Статус": "FFB347", "CPQ": "FFB347",
     "Новинка": "FFF8E1",
     "% разницы РРЦ и ПЦ": "E3F2FD",
@@ -4476,10 +4509,12 @@ function getGradientColor(value, min, max) {
 
 // ==================== ДАННЫЕ И КЕШИ ====================
 let gammaData = [], reservyData = [], utoData = [], bestsData = [], avtoMinData = [], maxData = [], ekspoData = [], postavkiData = [], korrekciiData = [], nedopostavkiData = [];
+// 🆕 v2.14 PBI: отчёты «Проекты» (Представленность проектов) и «Топ-100 профи» (Доступность стока)
+let projektyData = [], top100Data = [];
 let storesSet = new Set(), departmentsSet = new Set(), subdepartmentsSet = new Set(), typesSet = new Set();
 let gammaSet = new Set(), topSet = new Set();
 let loadedReports = { "Гамма": false, "Резервы": false, "УТО": false, "БЭСТ": false, "Автоминимумы": false, "Максы": false, "ЭКСПО": false, "Детали поставки": false, "Коррекции": false, "Недопоставки": false };
-const reportsNames = ["Гамма", "Резервы", "УТО", "БЭСТ", "Автоминимумы", "Максы", "ЭКСПО", "Детали поставки", "Коррекции", "Недопоставки"];
+const reportsNames = ["Гамма", "Резервы", "УТО", "БЭСТ", "Автоминимумы", "Максы", "ЭКСПО", "Детали поставки", "Коррекции", "Недопоставки", "Проекты", "Топ-100 профи"];
 let currentCalculation = null;
 let articleFilterList = null;
 let barcodeSearchTerm = '';
@@ -4499,6 +4534,9 @@ const postavkiSrokMap = new Map();
 const korrekciiMap = new Map();
 const nedopostavkiMap = new Map();
 const ekspoMap = new Map();
+// 🆕 v2.14 PBI: карты флагов «Проекты» / «Топ-100 профи» — ключ «магазин|артикул» (как у БЭСТ)
+const projektyMap = new Map();
+const top100Map = new Map();
 
 function getStoreValue(item, possibleKeys = []) {
     for (const key of possibleKeys) {
@@ -4774,6 +4812,34 @@ function buildMaps() {
         } 
     }
     
+    // 🆕 v2.14 PBI: карты «Проекты» и «Топ-100 профи» — 1, если ЛМ (артикул) встречается в отчёте.
+    // Колонка магазина в «Проекты» называется «"GreenPlum"[Магазин]» — ищем по вхождению «Магазин».
+    projektyMap.clear();
+    for (const item of projektyData) {
+        let store = "";
+        for (const key of Object.keys(item)) {
+            if (key.includes("Магазин") || key.includes("Store")) {
+                store = extractStoreNumber(item[key]);
+                if (store) break;
+            }
+        }
+        const art = String(item["Артикул"] ?? "").trim();
+        if (store && art) projektyMap.set(`${store}|${art}`, "1");
+    }
+    top100Map.clear();
+    for (const item of top100Data) {
+        let store = "";
+        for (const key of Object.keys(item)) {
+            if (key.includes("Магазин") || key.includes("Store")) {
+                store = extractStoreNumber(item[key]);
+                if (store) break;
+            }
+        }
+        const art = String(item["Артикул"] ?? "").trim();
+        if (store && art) top100Map.set(`${store}|${art}`, "1");
+    }
+    console.log(`🆕 PBI-флаги: Проекты ${projektyMap.size} артикулов, Топ-100 профи ${top100Map.size} артикулов`);
+    
     ekspoMap.clear();
     for (const item of ekspoData) { 
         const store = getStoreValue(item, ["№ Магазина", "Магазин"]);
@@ -4941,6 +5007,9 @@ function calculateRow(gammaItem) {
     const sumMertviyStok = toNumber(gammaItem["Сумма Мертвый сток"]);
     const bestGamma = (sumBestSeller + sumMertviyStok >= 1) ? 1 : "";
     const bestNext = bestsMap.has(mapKey) ? 1 : "";
+    // 🆕 v2.14 PBI: флаги из отчётов «Проекты» / «Топ-100 профи» — 1, если ЛМ встречается в отчёте
+    const projektyFlag = projektyMap.has(mapKey) ? 1 : "";
+    const top100Flag = top100Map.has(mapKey) ? 1 : "";
     const gammaValue = String(gammaItem["Гамма"] || "").trim();
     const typeValue = String(gammaItem["Тип"] || "").trim();
     
@@ -5296,6 +5365,12 @@ function calculateRow(gammaItem) {
         "Кол-во дней в перебое": cleanValue(pereboiDays, "Кол-во дней в перебое"),
         "20/80": gammaItem["Сумма 20/80"] || "",
         "ТС": gammaItem["Токсичный сток"] || "",
+        // 🆕 v2.14 (ОС): флаг сезонности из отчёта ГАММА — колонка «Сейчас в сезоне»
+        // (1 = товар сейчас в сезоне, пусто/иное = вне сезона). Храним как число 1/0.
+        "Сейчас в сезоне": (String(gammaItem["Сейчас в сезоне"] ?? "").trim() === "1" || String(gammaItem["Сейчас в сезоне"] ?? "").trim().toLowerCase() === "да") ? 1 : 0,
+        // 🆕 v2.14 PBI: флаги из отчётов «Проекты» / «Топ-100 профи» (1 = артикул в отчёте)
+        "Проекты": projektyFlag,
+        "Топ-100 профи": top100Flag,
         "МС": gammaItem["Сумма Мертвый сток"] || "",
         "Корекции": cleanValue(korrekcii, "Корекции"),
         "Недопоставки": nedopostavki > 0 ? nedopostavki : "",
@@ -5498,6 +5573,48 @@ function invalidatePeakSalesCache() {
     peakSalesCache = null;
 }
 // ==================== БЫСТРЫЕ ФИЛЬТРЫ ====================
+// ==================== 🆕 v2.14 PBI: контекстные подсказки быстрых фильтров ====================
+// Наводите на кнопку фильтра ~1.2 секунды — всплывает описание фильтра и его условия.
+const QF_HINTS = {
+    'all':  { t: '📋 Все товары', d: 'Без отбора: показываются все строки, прошедшие фильтры панели (магазин, отдел, подотдел, запас, поиск и т.д.)' },
+    'uto':  { t: '📊 УТО — упущенная торговая наценка', d: 'Условие: «УТО, руб.» > 0 ИЛИ «УТО, шт.» > 0 — спрос был, товара не хватило (перебой), потерянная выручка' },
+    'best': { t: '⭐ Бест', d: 'Условие: заполнен «BEST гамма» (Best Seller + мёртвый сток) ИЛИ «BEST NEXT» — топовые позиции для обмена/продвижения' },
+    'min':  { t: '📋 Мины — заказ на завтра', d: 'Условие: «Дни выхода заказа поставщика» совпадают с целевым днём (заказ на завтра; в пт/сб → понедельник)' },
+    'puto': { t: '📌 ПУТО — предперебой', d: 'Условие: запас 1–20 дн (запас < 21) И товара нет в пути («В пути, шт.» = 0 или «В пути, дн.» = 0) — риск пустой полки' }
+};
+let qfTipTimer = null;
+function initQuickFilterHints() {
+    const tip = document.getElementById('qfTooltip');
+    if (!tip) return;
+    const hide = () => { clearTimeout(qfTipTimer); qfTipTimer = null; tip.classList.remove('show'); };
+    document.querySelectorAll('.quick-filter-btn').forEach(btn => {
+        const key = btn.dataset.filter;
+        btn.addEventListener('mouseenter', () => {
+            const hint = QF_HINTS[key];
+            if (!hint) return;
+            clearTimeout(qfTipTimer);
+            qfTipTimer = setTimeout(() => {
+                tip.innerHTML = '<b>' + hint.t + '</b><br>' + hint.d;
+                const r = btn.getBoundingClientRect();
+                tip.style.visibility = 'hidden';
+                tip.classList.add('show');
+                const tw = tip.offsetWidth, th = tip.offsetHeight;
+                let x = r.left + r.width / 2 - tw / 2;
+                x = Math.max(8, Math.min(x, window.innerWidth - tw - 8));
+                let y = r.bottom + 8;
+                if (y + th > window.innerHeight - 8) y = r.top - th - 8; // не влезает снизу — показываем сверху
+                tip.style.left = x + 'px';
+                tip.style.top = y + 'px';
+                tip.style.visibility = 'visible';
+            }, 1200);
+        });
+        btn.addEventListener('mouseleave', hide);
+        btn.addEventListener('click', hide);
+        btn.addEventListener('blur', hide);
+    });
+    window.addEventListener('scroll', hide, true);
+}
+
 function applyQuickFilter(filter) {
     if (activeQuickFilter === filter && cachedData.filteredData.length) {
         document.querySelectorAll('.quick-filter-btn').forEach(btn => {
@@ -6425,7 +6542,40 @@ input.title = "Введите количество проектов. -1 = отм
                 const barcode = row["Штрихкод"] || '';
                 td.textContent = barcode;
                 td.title = barcode || 'Нет штрихкода';
-                
+
+            } else if (col === "Сейчас в сезоне") {
+                // 🆕 v2.14 (ОС): флаг сезонности из отчёта ГАММА («Сейчас в сезоне» = 1)
+                // 🛠 v2.14 PBI: если флага нет — ячейка визуально пустая (как при выгрузке), без «—»
+                if (toNumber(row["Сейчас в сезоне"], 0) === 1) {
+                    td.innerHTML = '<span style="color:#1B5E20; font-weight:700;">✔ сезон</span>';
+                    td.title = 'Сейчас в сезоне = 1 в отчёте ГАММА — товар в сезонном периоде';
+                } else {
+                    td.textContent = '';
+                    td.title = 'Вне сезона (в отчёте ГАММА флаг не проставлен)';
+                }
+
+            } else if (col === "Проекты") {
+                // 🆕 v2.14 PBI: флаг из отчёта «Проекты» (Представленность проектов) — бирюзовая метка
+                // 🛠 v2.14 PBI: если флага нет — ячейка визуально пустая (как при выгрузке), без «—»
+                if (toNumber(row["Проекты"], 0) === 1) {
+                    td.innerHTML = '<span style="display:inline-block; background:#B2EBDF; color:#00695C; font-weight:700; border-radius:6px; padding:1px 6px;">✔ проект</span>';
+                    td.title = 'Артикул встречается в отчёте «Проекты» (Магазин → Отдел → Представленность проектов)';
+                } else {
+                    td.textContent = '';
+                    td.title = 'Артикула нет в отчёте «Проекты»';
+                }
+
+            } else if (col === "Топ-100 профи") {
+                // 🆕 v2.14 PBI: флаг из отчёта «Топ-100 профи» (Доступность стока) — зелёная метка
+                // 🛠 v2.14 PBI: если флага нет — ячейка визуально пустая (как при выгрузке), без «—»
+                if (toNumber(row["Топ-100 профи"], 0) === 1) {
+                    td.innerHTML = '<span style="display:inline-block; background:#C8E6C9; color:#1B5E20; font-weight:700; border-radius:6px; padding:1px 6px;">✔ ТОП-100</span>';
+                    td.title = 'Артикул встречается в отчёте «Топ-100 профи» (Магазин → Отдел → Доступность стока)';
+                } else {
+                    td.textContent = '';
+                    td.title = 'Артикула нет в отчёте «Топ-100 профи»';
+                }
+
             } else {
                                 let value = row[col];
                 if (value === undefined || value === null) value = '';
@@ -7340,6 +7490,7 @@ async function autoLoadFromFolder(files) {
     gammaData = []; reservyData = []; utoData = []; bestsData = []; 
     avtoMinData = []; maxData = []; ekspoData = []; postavkiData = []; 
     korrekciiData = []; nedopostavkiData = [];
+    projektyData = []; top100Data = []; /* 🆕 v2.14 PBI */
     
     for (let reportName of reportsNames) {
         loadedReports[reportName] = false;
@@ -7402,6 +7553,8 @@ async function autoLoadFromFolder(files) {
                 case "Детали поставки": targetArray = postavkiData; break;
                 case "Коррекции": targetArray = korrekciiData; break;
                 case "Недопоставки": targetArray = nedopostavkiData; break;
+                case "Проекты": targetArray = projektyData; break;
+                case "Топ-100 профи": targetArray = top100Data; break;
                 default: continue;
             }
             const success = await loadExcelFileFromFile(foundFile, reportName, targetArray);
@@ -8097,6 +8250,11 @@ async function exportAllData() {
         const HEADER_GROUP_COLORS = {
             // Новинка — оранжевый
             "Новинка": "FE7E00",
+            // 🆕 v2.14: Сейчас в сезоне — зелёный (группа флагов)
+            "Сейчас в сезоне": "2AD580",
+            // 🆕 v2.14 PBI: Проекты — бирюзовый, Топ-100 профи — зелёный (группа флагов)
+            "Проекты": "40E0D0",
+            "Топ-100 профи": "2AD580",
             // % разницы РРЦ и ПЦ — бежево-коричневый
             "% разницы РРЦ и ПЦ": "CD9575",
             // max дн. — жёлто-горчичный
@@ -8167,6 +8325,10 @@ async function exportAllData() {
             for (const col of visibleCols) {
                 let value = row[col];
                 if (value === undefined || value === null) value = '';
+                // 🆕 v2.14 (ОС): флаг сезонности — в выгрузку как в отчёте ГАММА: 1 или пусто
+                if (col === "Сейчас в сезоне") value = (toNumber(value, 0) === 1) ? 1 : '';
+                // 🆕 v2.14 PBI: флаги «Проекты» / «Топ-100 профи» — 1 или пусто
+                if (col === "Проекты" || col === "Топ-100 профи") value = (toNumber(value, 0) === 1) ? 1 : '';
                 if (EDITABLE_COLUMNS.includes(col)) {
                     // 🛠 v2.13.6 (ОС п.4): в выгрузку попадают ТОЛЬКО реально применённые правки
                     // (✅ на МИНАХ или ручной ввод). Если правки нет — ячейка пустая, даже если при
@@ -8253,6 +8415,22 @@ async function exportAllData() {
                 // ===== ПУТО =====
                 if (col === "ПУТО" && numVal === 1) {
                     fillArgb = 'FFFFE0B2'; fontColor = 'FFE65100'; isBold = true;
+                }
+                
+                // ===== 🆕 v2.14: Сейчас в сезоне — зелёная метка =====
+                if (col === "Сейчас в сезоне") {
+                    if (numVal === 1) { fillArgb = 'FFC8E6C9'; fontColor = 'FF1B5E20'; isBold = true; }
+                    else { fillArgb = 'FFF5F5F5'; fontColor = 'FFBBBBBB'; }
+                }
+                
+                // ===== 🆕 v2.14 PBI: Проекты — бирюзовая метка, Топ-100 профи — зелёная =====
+                if (col === "Проекты") {
+                    if (numVal === 1) { fillArgb = 'FF40E0D0'; fontColor = 'FF00695C'; isBold = true; }
+                    else { fillArgb = 'FFF5F5F5'; fontColor = 'FFBBBBBB'; }
+                }
+                if (col === "Топ-100 профи") {
+                    if (numVal === 1) { fillArgb = 'FF66BB6A'; fontColor = 'FFFFFFFF'; isBold = true; }
+                    else { fillArgb = 'FFF5F5F5'; fontColor = 'FFBBBBBB'; }
                 }
                 
                 // ===== BEST =====
@@ -8458,7 +8636,7 @@ function buildCascade() {
     if (!container) return;
     container.innerHTML = "";
     
-    const orderedReports = ["Гамма", "Резервы", "УТО", "БЭСТ", "Автоминимумы", "Максы", "ЭКСПО", "Недопоставки", "Коррекции", "Детали поставки"];
+    const orderedReports = ["Гамма", "Резервы", "УТО", "БЭСТ", "Автоминимумы", "Максы", "ЭКСПО", "Недопоставки", "Коррекции", "Детали поставки", "Проекты", "Топ-100 профи"];
     
     const reportTips = {
         "Гамма": "📌 Магазин → Отдел → вкладка Details",
@@ -8470,7 +8648,9 @@ function buildCascade() {
         "ЭКСПО": "📌 Магазин → Отдел → вкладка EXPO > 0",
         "Недопоставки": "📌 Магазин → Отдел → вкладка По неделям",
         "Коррекции": "📌 Магазин → Отдел → вкладка Детально по артикулам, код C1 и C3",
-        "Детали поставки": "📌 Магазин → Отдел → вкладка Детали поставок"
+        "Детали поставки": "📌 Магазин → Отдел → вкладка Детали поставок",
+        "Проекты": "📌 Магазин → Отдел → вкладка Представленность проектов — доступность артикулов на проект",
+        "Топ-100 профи": "📌 Магазин → Отдел → вкладка Доступность стока — теоретическая доступность ТОП-100 профи"
     };
     
     orderedReports.forEach((name, idx) => {
@@ -8507,6 +8687,8 @@ function buildCascade() {
                 case "Недопоставки": targetArray = nedopostavkiData; break;
                 case "Коррекции": targetArray = korrekciiData; break;
                 case "Детали поставки": targetArray = postavkiData; break;
+                case "Проекты": targetArray = projektyData; break;
+                case "Топ-100 профи": targetArray = top100Data; break;
                 default: return;
             }
             await loadExcelFile(name, targetArray);
@@ -10353,6 +10535,7 @@ document.addEventListener('DOMContentLoaded', function() {
    
     updateRangeLabels();
     buildCascade();
+    initQuickFilterHints(); /* 🆕 v2.14 PBI: контекстные подсказки фильтров */
     renderFullTableWithFilter();
     generateColumnToggles();
     
@@ -10395,6 +10578,8 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('🆕 v2.4: "Наименование" компактнее (0.55rem, max 190px, обрезка с ...)');
     console.log('🆕 v2.4: Ускорение фильтрации — debounce 150мс, прогресс-бар 5→25→35→65→80→100%, кэш DOM');
     console.log('🎄 v2.14: новогодний релиз (отдельный файл) — всё из v2.13.7 + праздничное оформление: снег, гирлянда, ёлка-салют (клик), выключатель 🎄 слева внизу. Изолированный блок — на расчёты не влияет.');
+    console.log('🆕 v2.14+: в сводную таблицу добавлена колонка «Сейчас в сезоне» — флаг подтягивается из отчёта ГАММА (1 = товар в сезонном периоде): в таблице зелёная метка «✔ сезон», в Excel-выгрузке 1/пусто с зелёной заливкой.');
+    console.log('🆕 v2.14 PBI: добавлены отчёты «Проекты» (Доступность артикулов на проект — Магазин → Отдел → Представленность проектов) и «Топ-100 профи» (Теоретическая доступность ТОП100 профи — Магазин → Отдел → Доступность стока): колонки «Проекты» (бирюзовая метка «✔ проект») и «Топ-100 профи» (зелёная метка «✔ ТОП-100») — 1, если ЛМ встречается в отчёте; ссылки в «📊 Отчеты Power BI»; в Excel-выгрузке 1/пусто с бирюзовой/зелёной заливкой.');
 });
 </script>
 <!-- ==== 🎄 v2.14: новогоднее оформление — ИЗОЛИРОВАННЫЙ блок, основной код не затронут.
